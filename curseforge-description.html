@@ -1,351 +1,139 @@
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Heroes/03-curseforge-hero.jpg" alt="Still Watching Core V1.0.0 cinematic hero artwork for Minecraft 1.20.1 Forge" style="width: 100%;" /></p>
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Heroes/03-curseforge-hero.jpg" alt="Still Watching Core cinematic hero artwork for Minecraft 1.20.1 Forge" style="width: 100%; max-width: 100%; height: auto;" /></p>
 
-<p><strong>Minecraft Java Edition 1.20.1 &middot; Forge &middot; V1.0.0 &middot; Native Quest &amp; Survival Progression Framework</strong></p>
+<p><strong>V1.0.1 &middot; Minecraft 1.20.1 &middot; Forge &middot; Native Quest Engine</strong></p>
 
 <blockquote>
 <p><strong>Survival has a purpose. Fear has a progression.</strong></p>
 </blockquote>
 
-<p><strong>Still Watching Core</strong> is the foundational progression and systems mod built by <strong>SoumyajitXD</strong> for the Still Watching horror-survival universe. Designed from the ground up with its own native quest engine, <strong>V1.0.0</strong> delivers a complete <strong>128-quest campaign</strong> across <strong>four chapters</strong>, an interactive <strong>Survivor&rsquo;s Archive</strong>, persistent progression, event-driven objective tracking, server-authoritative rewards, and targeted pack compatibility systems&mdash;with zero dependency on FTB Quests.</p>
+<p><strong>Still Watching Core</strong>, developed by <strong>SoumyajitXD</strong>, is the progression and systems backbone of the Still Watching horror-survival universe. Built around its own independent native quest engine, it delivers a structured <strong>128-quest campaign</strong> across <strong>four chapters</strong>, an interactive <strong>Survivor&rsquo;s Archive</strong>, persistent player progression, and focused compatibility tooling&mdash;with <strong>no dependency on FTB Quests</strong>.</p>
 
-<p><em>Artwork Notice: The cinematic illustrations on this page are AI-generated conceptual artwork, not gameplay screenshots or depictions of the actual in-game interface.</em></p>
-
-<hr />
-
-<h2>V1.0.0 at a Glance</h2>
-
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 34%; border: 1px solid #3a3a3a; text-align: left;">Feature</th>
-      <th style="width: 66%; border: 1px solid #3a3a3a; text-align: left;">Implemented in V1.0.0</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>128 Native Quests</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">89 mandatory assignments and 39 optional objectives structured as a cohesive survival journey.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Four Campaign Chapters</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">32 quests per chapter, guiding players from first-night survival to endgame proof.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>The Survivor&rsquo;s Archive</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Interactive in-game quest graph, chapter sidebar, search, HUD tracking, and reward claiming (<code>J</code>).</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Independent Quest Engine</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Purpose-built quest architecture with no FTB Quests or Architectury dependency.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Persistent Progression</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Versioned world save format (schema <code>v1</code>) preserving player progress across sessions.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Event-Driven Objectives</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">11 native objective types connecting gathering, crafting, exploration, combat, and endurance to quest progress.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Integrated Rewards</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Server-validated <strong>Claim</strong> and <strong>Claim All</strong> delivery with duplicate-claim and inventory rollback safeguards.</td>
-    </tr>
-    <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Targeted Compatibility</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Quiet Arrival chat hygiene, 4 version-gated pack repairs, and Overwatch diagnostic commands.</td>
-    </tr>
-  </tbody>
-</table>
+<p><em>Artwork Notice: Conceptual illustrations on this page are AI-generated artwork and do not depict actual in-game screenshots or the implemented user interface.</em></p>
 
 <hr />
-
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/06-survivors-archive.jpg" alt="Conceptual artwork of the Survivor's Archive desk and maps" style="width: 100%;" /></p>
 
 <h2>The Survivor&rsquo;s Archive</h2>
 
-<p><em>The world watches. The Archive remembers.</em></p>
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/06-survivors-archive.jpg" alt="The Survivor's Archive concept artwork" style="width: 100%; max-width: 100%; height: auto;" /></p>
 
-<p>Press <strong><code>J</code></strong> in-game to open the <strong>Survivor&rsquo;s Archive</strong>&mdash;the central interface where players navigate chapters, inspect quest dependencies, track active objectives, and claim earned rewards.</p>
+<p>The world gives you fear. The Archive gives you direction. Press <code>J</code> (rebindable in Controls) to open <strong>The Survivor&rsquo;s Archive</strong>&mdash;a responsive in-game interface designed to turn desperate survival into a readable, purposeful expedition without reducing gameplay to disconnected chores.</p>
 
 <ul>
-  <li><strong>Interactive Quest Trees:</strong> Pan and zoom across each chapter&rsquo;s node graph with per-chapter viewport memory and state filters (<em>All</em>, <em>Active</em>, <em>Unclaimed</em>, <em>Complete</em>).</li>
-  <li><strong>Chapter Navigation:</strong> A proportional sidebar displays chapter icons, wrapped chapter titles, completion counts, and progress bars.</li>
-  <li><strong>Distinct Node Roles:</strong> Milestone nodes, Boss/Finale assignments, and clearly marked <em>Optional</em> objectives are visually differentiated alongside locked (<code>?</code>) and unclaimed-reward (<code>!</code>) indicators.</li>
-  <li><strong>Dependency Visualization:</strong> Directional connection lines, focused-selection highlighting, and clickable prerequisite links in the detail panel make every unlock path clear.</li>
-  <li><strong>Search, Tracking &amp; Notifications:</strong> Search quests by title or description, pin active objectives to the HUD overlay, and receive coalesced completion notifications.</li>
-  <li><strong>Reward Claiming &amp; Accessibility:</strong> Claim individual rewards with <strong>Claim</strong>, collect all eligible rewards at once with <strong>Claim All</strong>, or reopen the visual-effects notice anytime via the header <strong><code>?</code></strong> control.</li>
+  <li><strong>Interactive Quest Graphs:</strong> Pan and zoom through connected nodes across four campaign chapters with clear prerequisite paths.</li>
+  <li><strong>Mandatory &amp; Optional Assignments:</strong> Follow the core survival spine or pursue optional objectives for extra preparation.</li>
+  <li><strong>Live Objective Tracking:</strong> Pin active assignments to your HUD overlay and inspect detailed objective requirements at a glance.</li>
+  <li><strong>Progression Notifications &amp; Claiming:</strong> Receive subtle dossier-style alerts on unlocks and completions, and claim rewards directly from the Archive.</li>
 </ul>
 
 <hr />
 
-<h2>A Complete 128-Quest Survival Campaign</h2>
+<h2>128 Quests. One Connected Journey.</h2>
 
-<p>Survival progression should feel like an escalating journey of preparation, discovery, and endurance&mdash;not a checklist of disconnected chores. Still Watching Core V1.0.0 ships with <strong>128 data-driven quests</strong> (89 mandatory, 39 optional) divided evenly across four chapters:</p>
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/09-interconnected-quests.jpg" alt="Interconnected progression across 128 quests" style="width: 100%; max-width: 100%; height: auto;" /></p>
 
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 28%; border: 1px solid #3a3a3a; text-align: left;">Chapter</th>
-      <th style="width: 18%; border: 1px solid #3a3a3a; text-align: left;">Quests</th>
-      <th style="width: 54%; border: 1px solid #3a3a3a; text-align: left;">Campaign Focus</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="width: 28%; border: 1px solid #3a3a3a;"><strong>1. First Night, No Excuses</strong></td>
-      <td style="width: 18%; border: 1px solid #3a3a3a;">32 (24 mandatory, 8 optional)</td>
-      <td style="width: 54%; border: 1px solid #3a3a3a;">Desperate survival, fragile light, and making it to dawn.</td>
-    </tr>
-    <tr>
-      <td style="width: 28%; border: 1px solid #3a3a3a;"><strong>2. Overworld Control Room</strong></td>
-      <td style="width: 18%; border: 1px solid #3a3a3a;">32 (23 mandatory, 9 optional)</td>
-      <td style="width: 54%; border: 1px solid #3a3a3a;">Mapping the dark, fortifying outposts, and reclaiming territory.</td>
-    </tr>
-    <tr>
-      <td style="width: 28%; border: 1px solid #3a3a3a;"><strong>3. Nether Logistics Department</strong></td>
-      <td style="width: 18%; border: 1px solid #3a3a3a;">32 (22 mandatory, 10 optional)</td>
-      <td style="width: 54%; border: 1px solid #3a3a3a;">Industrial survival in a hostile infernal dimension.</td>
-    </tr>
-    <tr>
-      <td style="width: 28%; border: 1px solid #3a3a3a;"><strong>4. Endgame Receipts</strong></td>
-      <td style="width: 18%; border: 1px solid #3a3a3a;">32 (20 mandatory, 12 optional)</td>
-      <td style="width: 54%; border: 1px solid #3a3a3a;">Cosmic horror, void expeditions, and final proof you survived.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Optional objectives reward deeper preparation and side challenges without blocking core campaign advancement.</p>
-
-<hr />
-
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/09-interconnected-quests.jpg" alt="Conceptual artwork representing interconnected quest pathways" style="width: 100%;" /></p>
-
-<h2>Interconnected Progression</h2>
-
-<p>Every objective has a purpose, and every milestone brings you closer. Quests are linked through explicit prerequisite graphs so completing foundational tasks unlocks connected assignments across your current chapter and beyond. Players can always inspect what a locked quest requires and trace the exact steps needed to reach the next milestone.</p>
-
-<hr />
-
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/07-native-quest-engine.jpg" alt="Conceptual artwork representing the native quest engine" style="width: 100%;" /></p>
-
-<h2>The Native Quest Engine</h2>
-
-<p>Instead of relying on FTB Quests, Still Watching Core implements its own purpose-built quest framework from the inside out:</p>
-
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 30%; border: 1px solid #3a3a3a; text-align: left;">Subsystem</th>
-      <th style="width: 70%; border: 1px solid #3a3a3a; text-align: left;">Responsibility</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Quest Definitions</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Data-driven chapters, prerequisites, objectives, and rewards validated at load time.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Objective Detection</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Event-driven evaluation across 11 native gameplay objective types.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Progression Engine</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Prerequisite graph evaluation, quest unlocking, and completion state transitions.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Persistence</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Per-player UUID state saved in Overworld storage under schema <code>v1</code>.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Reward Service</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Server-authoritative claim validation, duplicate-claim protection, and inventory rollback safeguards.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Networking</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Client/server state synchronization with packet bounds and server-side rate limiting.</td>
-    </tr>
-    <tr>
-      <td style="width: 30%; border: 1px solid #3a3a3a;"><strong>Archive &amp; HUD</strong></td>
-      <td style="width: 70%; border: 1px solid #3a3a3a;">Native graphical interface, tracked-objective HUD, and coalesced notification cards.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>The V1.0.0 release build passed an automated FTB-independence verification gate with zero FTB Quests or Architectury references in the packaged JAR.</p>
-
-<hr />
-
-<h2>Your Actions Drive Progression</h2>
-
-<p>Still Watching Core connects real gameplay milestones directly to quest progress across <strong>11 native objective types</strong>:</p>
+<p>Every objective has a purpose, and every milestone brings you closer to enduring the dark. The campaign spans <strong>128 handcrafted quests</strong> (32 per chapter) linked by prerequisite-based unlocking:</p>
 
 <ul>
-  <li><strong>Gathering &amp; Inventory (<code>inventory_count</code>):</strong> Collect specific items, tagged resources, potions, or enchanted gear.</li>
-  <li><strong>Equipment (<code>equipment</code>):</strong> Equip armor or gear in designated equipment slots.</li>
-  <li><strong>Crafting &amp; Smelting (<code>craft_item</code>, <code>smelt_item</code>):</strong> Craft essential tools and stations or smelt survival materials.</li>
-  <li><strong>Exploration (<code>visit_dimension</code>):</strong> Cross into new dimensions such as the Nether or the End.</li>
-  <li><strong>Advancements (<code>advancement</code>):</strong> Earn key Minecraft progression advancements.</li>
-  <li><strong>Combat &amp; Endurance (<code>kill_entity</code>, <code>survive</code>):</strong> Defeat qualifying hostile mobs (including night-only or dimension-specific targets) and survive timed endurance intervals.</li>
-  <li><strong>Building &amp; Interaction (<code>place_block</code>, <code>break_block</code>, <code>interact_action</code>):</strong> Place or break blocks, repair at an anvil, trade with villagers, sleep in a bed, or interact with key blocks.</li>
+  <li><strong>Chapter 1 &mdash; First Night, No Excuses:</strong> Desperate survival, fragile light, and making it to dawn.</li>
+  <li><strong>Chapter 2 &mdash; Overworld Control Room:</strong> Mapping the dark, fortifying outposts, and reclaiming territory.</li>
+  <li><strong>Chapter 3 &mdash; Nether Logistics Department:</strong> Industrial survival in a hostile infernal dimension.</li>
+  <li><strong>Chapter 4 &mdash; Endgame Receipts:</strong> Cosmic horror, void expeditions, and final proof you survived.</li>
 </ul>
 
 <hr />
 
-<h2>Rewards and Persistent Progression</h2>
+<h2>An Engine of Its Own</h2>
 
-<p>Completed quests grant <strong>item</strong> and <strong>experience</strong> rewards that can be claimed individually via <strong>Claim</strong> or collected together via <strong>Claim All</strong>. All reward contents are resolved server-side from the active quest registry&mdash;never trusted from client packets.</p>
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Features/07-native-quest-engine.jpg" alt="Native Quest Engine concept artwork" style="width: 100%; max-width: 100%; height: auto;" /></p>
 
-<p><em>Technical Integrity Note:</em> Before delivering item rewards, the server verifies quest completion, checks that the reward has not already been claimed, and pre-checks main inventory capacity. If an inventory cannot fit a reward stack, an atomic inventory snapshot rollback prevents partial item loss. Player progress is stored under save schema <code>v1</code> with read-only preservation guards for unrecognized or future data, ensuring completed milestones persist cleanly across sessions without replaying old notifications.</p>
-
-<hr />
-
-<h2>Quiet Arrival</h2>
-
-<p>Horror-survival modpacks often greet new worlds with overlapping promotional banners and setup prompts. <strong>Quiet Arrival</strong> keeps world entry atmospheric by filtering known, nonessential startup messages during the initial join window while leaving everything important intact:</p>
+<p>Still Watching Core is powered by a custom, self-contained quest engine built specifically for Minecraft 1.20.1 Forge:</p>
 
 <ul>
-  <li><strong>Pack-Scoped by Default:</strong> Active automatically alongside Still Watching horror mods, and pass-through on unrelated standalone installations.</li>
-  <li><strong>Config-First Approach:</strong> Pairs official mod configuration (such as SecurityCraft&rsquo;s <code>sayThanksMessage = false</code> in the pack integration bundle) with narrowly targeted startup message filtering.</li>
-  <li><strong>Visual-Effects Notice:</strong> Replaces Anomaly Rephased&rsquo;s 4-line chat warning with a dedicated first-run <strong>Visual Effects &amp; Audio Notice</strong> screen, reopenable anytime from the Archive&rsquo;s <strong><code>?</code></strong> button.</li>
-  <li><strong>Important Messages Preserved:</strong> Ordinary player chat, security warnings, advancements, death messages, unrecognized system messages, and Simple Voice Chat&rsquo;s <code>V</code> onboarding wizard and microphone privacy controls remain untouched.</li>
+  <li><strong>Data-Driven Definitions:</strong> Chapters and quests are loaded and validated from structured JSON definitions.</li>
+  <li><strong>Event-Driven Detection:</strong> Gameplay actions, crafting, exploration, combat, and survival milestones update objectives automatically.</li>
+  <li><strong>Dependency Evaluation &amp; Persistent State:</strong> Prerequisite chains and player progress are managed natively and saved per world.</li>
+  <li><strong>Native Networking &amp; Integrated UI:</strong> Client-server synchronization and reward management run directly through the mod&rsquo;s own protocol and Archive interface.</li>
+  <li><strong>FTB Quests Independent:</strong> No FTB Quests or Architectury installation is required.</li>
 </ul>
 
 <hr />
 
-<h2>Compatibility by Design</h2>
+<h2>Your Progress Matters</h2>
 
-<p>Still Watching Core V1.0.0 includes <strong>four built-in, version-gated compatibility packs</strong> loaded automatically through Forge when matching third-party mod versions are present&mdash;without modifying any original third-party JARs or archives:</p>
+<p>When survival is unforgiving, your milestones must be reliable. As you complete supported gameplay objectives, connected assignments unlock automatically and your progress is retained across sessions using the versioned persistence schema (<code>v1</code>).</p>
 
-<table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 32%; border: 1px solid #3a3a3a; text-align: left;">Target Mod &amp; Version</th>
-      <th style="width: 68%; border: 1px solid #3a3a3a; text-align: left;">Built-In Compatibility Repair</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>The Knocker (1.5.x)</strong></td>
-      <td style="width: 68%; border: 1px solid #3a3a3a;">Overrides <code>minecraft:enchantable/durability</code> to remove the invalid <code>the_knocker:knife</code> tag reference for the intended pack.</td>
-    </tr>
-    <tr>
-      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Watching (1.9.x)</strong></td>
-      <td style="width: 68%; border: 1px solid #3a3a3a;">Replaces the invalid <code>watching:check</code> function with a valid no-op.</td>
-    </tr>
-    <tr>
-      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Valhelsia Structures (1.1.x)</strong></td>
-      <td style="width: 68%; border: 1px solid #3a3a3a;">Supplies missing stripped lapidified jungle post blockstate, block, and item model resources.</td>
-    </tr>
-    <tr>
-      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Anomaly Rephased (2.0.x)</strong></td>
-      <td style="width: 68%; border: 1px solid #3a3a3a;">Fixes the missing <code>anomaly_rephased:</code> namespace on the unlit wall torch display-settings particle texture.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><em>Scope Note:</em> These repairs are narrowly targeted for the Still Watching pack ecosystem and are not a universal compatibility guarantee. In unrelated modpacks, The Knocker&rsquo;s durability tag override may affect other contributors to that tag unless adjusted in config. Harmless upstream log quirks&mdash;such as <em>The Man from the Fog</em>&rsquo;s unused uppercase animation filename and six missing zombie ambient sound files in <em>TZP</em>&mdash;are intentionally left untouched.</p>
+<p>Rewards can be collected individually or via <strong>Claim All</strong>, backed by <strong>server-authoritative validation</strong>, <strong>duplicate-claim protection</strong>, and <strong>inventory rollback safeguards</strong> so earned supplies are never lost or duplicated.</p>
 
 <hr />
 
-<h2>Overwatch Diagnostics</h2>
+<h2>More Than a Quest Engine</h2>
 
-<p>Server operators and modpack maintainers can inspect runtime state, compatibility modules, and quest data integrity directly in-game using <code>/stillwatchingcore</code> (or <code>/swcore</code>):</p>
+<p>Beyond progression, Still Watching Core provides targeted utilities to keep the pack environment clean, observable, and configurable:</p>
 
 <ul>
-  <li><code>/stillwatchingcore status</code> &mdash; Displays active quest engine status, loaded chapter/quest counts, and configuration summary.</li>
-  <li><code>/stillwatchingcore compatibility</code> &mdash; Reports the state of all compatibility modules and version-gated built-in packs.</li>
-  <li><code>/stillwatchingcore validate</code> &mdash; Runs validation checks across loaded quest definitions and progression resources.</li>
+  <li><strong>Quiet Arrival:</strong> Reduces nonessential startup chat clutter in the intended pack environment while preserving important system messages, paired with an accessible first-run visual-effects notice.</li>
+  <li><strong>Overwatch Diagnostics:</strong> Built-in diagnostic and validation commands for server operators and pack maintainers: <code>/stillwatchingcore status</code>, <code>/stillwatchingcore compatibility</code>, and <code>/stillwatchingcore validate</code> (also available under <code>/swcore</code>).</li>
+  <li><strong>Compatibility Infrastructure:</strong> Version-gated integrations and configurable compatibility behavior, including the existing version-gated integration for <strong>Watching (From The Fog, C2)</strong> and opt-in compatibility configuration for <strong>The Knocker (C1)</strong> (disabled by default; enable only where appropriate). Previous replacement resources for <strong>Valhelsia Structures (C4)</strong> and <strong>Anomaly Rephased (C5)</strong> have been removed in V1.0.1.</li>
 </ul>
 
-<p>Additional subcommands (<code>quests</code>, <code>detectors</code>, <code>player &lt;target&gt;</code>, <code>health</code>, and <code>diagnostics</code>) are available for deeper troubleshooting.</p>
-
 <hr />
 
-<h2>Built on Independent Architecture</h2>
+<h2>What&rsquo;s New in V1.0.1?</h2>
 
-<p>Still Watching Core unites its quest engine, Survivor&rsquo;s Archive interface, event-driven objective detectors, versioned persistence, server-validated rewards, Quiet Arrival, version-gated compatibility packs, and Overwatch diagnostics into one coordinated framework. Every subsystem is built to work together cleanly without duplicating external optimization or rendering pipelines.</p>
+<p><strong>V1.0.1</strong> is a focused maintenance and compatibility refinement release:</p>
+
+<ul>
+  <li>Preserved all <strong>128 quests</strong> and <strong>four campaign chapters</strong> byte for byte.</li>
+  <li>Refined compatibility configuration and made <strong>The Knocker (C1)</strong> compatibility repair opt-in (disabled by default).</li>
+  <li>Removed the previous <strong>Valhelsia Structures (C4)</strong> and <strong>Anomaly Rephased (C5)</strong> replacement resources.</li>
+  <li>Retained the existing <code>v1</code> progression persistence schema and <strong>Watching (C2)</strong> version-gated integration.</li>
+  <li>Expanded build and static verification: automated test suite (53 tests across 18 suites), FTB-independence gate, and static resource validation.</li>
+</ul>
 
 <hr />
-
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Promotion/14-still-watching-universe.jpg" alt="Still Watching and Still Watching Core universe conceptual artwork" style="width: 100%;" /></p>
 
 <h2>The Still Watching Universe</h2>
 
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Promotion/14-still-watching-universe.jpg" alt="The Still Watching Universe" style="width: 100%; max-width: 100%; height: auto;" /></p>
+
+<blockquote>
 <p><strong>Still Watching &mdash; The world you fear.</strong><br />
 <strong>Still Watching Core &mdash; The journey you endure.</strong></p>
+</blockquote>
 
-<p>Still Watching Core provides the native quest campaign, Archive interface, progression, and compatibility backbone for the <a href="https://www.curseforge.com/minecraft/modpacks/still-watching">Still Watching modpack on CurseForge</a>. While Still Watching Core runs standalone with zero mandatory third-party mod dependencies, it does not independently bundle the horror entities, biomes, or external mods that make up the full Still Watching modpack.</p>
+<p>While the full <a href="https://www.curseforge.com/minecraft/modpacks/still-watching"><strong>Still Watching</strong></a> horror-survival modpack supplies the creatures, world generation, and atmosphere of dread, <strong>Still Watching Core</strong> provides the structured progression, Survivor&rsquo;s Archive, reward systems, and diagnostic backbone that guide players through it.</p>
 
 <hr />
 
-<h2>Installation and Requirements</h2>
+<h2>Installation, Compatibility &amp; Support</h2>
 
 <table style="width: 100%;">
-  <thead>
-    <tr>
-      <th style="width: 34%; border: 1px solid #3a3a3a; text-align: left;">Requirement</th>
-      <th style="width: 66%; border: 1px solid #3a3a3a; text-align: left;">V1.0.0 Specification</th>
-    </tr>
-  </thead>
   <tbody>
     <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Minecraft Version</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Minecraft Java Edition <code>1.20.1</code></td>
+      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Platform</strong></td>
+      <td style="width: 68%; border: 1px solid #3a3a3a;">Minecraft Java Edition <code>1.20.1</code> &middot; Forge (<code>47+</code>; V1.0.0 tested on <code>47.4.29</code>) &middot; Java <code>17</code></td>
     </tr>
     <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Mod Loader</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Forge (<code>[47,)</code> &mdash; developer-tested on <strong>Forge 47.4.29</strong>)</td>
+      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Dependencies</strong></td>
+      <td style="width: 68%; border: 1px solid #3a3a3a;">Minecraft 1.20.1 and Forge only. <strong>No FTB Quests required.</strong></td>
     </tr>
     <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Java Version</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Java 17</td>
+      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Archive Keybind</strong></td>
+      <td style="width: 68%; border: 1px solid #3a3a3a;">Press <code>J</code> in-game to open The Survivor&rsquo;s Archive (rebindable in Controls).</td>
     </tr>
     <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Mandatory Dependencies</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">None (FTB Quests is <strong>not</strong> required)</td>
+      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Client &amp; Server</strong></td>
+      <td style="width: 68%; border: 1px solid #3a3a3a;">Designed for singleplayer and dedicated servers. Always back up your world and config before upgrading.</td>
     </tr>
     <tr>
-      <td style="width: 34%; border: 1px solid #3a3a3a;"><strong>Archive Control</strong></td>
-      <td style="width: 66%; border: 1px solid #3a3a3a;">Press <strong><code>J</code></strong> in-game (configurable in Controls under <em>Still Watching Core</em>)</td>
+      <td style="width: 32%; border: 1px solid #3a3a3a;"><strong>Links &amp; License</strong></td>
+      <td style="width: 68%; border: 1px solid #3a3a3a;"><a href="https://github.com/SoumyajitXD/Still-Watching-Core">GitHub Repository</a> &middot; <a href="https://github.com/SoumyajitXD/Still-Watching-Core/issues">Issue Tracker</a> &middot; <a href="https://github.com/SoumyajitXD/Still-Watching-Core/blob/main/LICENSE">Apache License 2.0</a></td>
     </tr>
   </tbody>
 </table>
 
-<ol>
-  <li>Back up your existing worlds, <code>mods/</code>, and <code>config/</code> directories before installing or upgrading.</li>
-  <li>Remove any earlier development <code>StillWatchingCore-*.jar</code> builds from your <code>mods/</code> folder to avoid duplicate mod IDs.</li>
-  <li>Place <code>StillWatchingCore-1.0.0.jar</code> into your instance&rsquo;s <code>mods/</code> folder.</li>
-  <li>If installing into the Still Watching modpack, apply the corresponding pack integration configs as documented in the release notes.</li>
-</ol>
-
 <hr />
 
-<h2>Release Quality &amp; Verification</h2>
-
-<p><strong>Still Watching Core V1.0.0</strong> is the first official release build:</p>
-
-<ul>
-  <li><strong>Automated Test Suite:</strong> 52 / 52 tests passed across 18 test suites.</li>
-  <li><strong>FTB-Independence Gate:</strong> Passed with zero FTB or Architectury references in the packaged JAR.</li>
-  <li><strong>Resource Validation:</strong> Completed with zero reported errors or warnings across quest data and built-in compatibility packs.</li>
-  <li><strong>Manual Client Runtime Testing:</strong> Passed in the developer-tested configuration (Minecraft 1.20.1, Forge 47.4.29, Java 17).</li>
-</ul>
-
-<p><em>Qualification Note:</em> Dedicated-server runtime qualification and Oculus-specific shader runtime qualification have not been independently established.</p>
-
-<hr />
-
-<h2>Licensing, Support, and Repository</h2>
-
-<ul>
-  <li><strong>Project Repository:</strong> <a href="https://github.com/SoumyajitXD/Still-Watching-Core">Still Watching Core on GitHub</a> (hosts V1.0.0 release binaries, documentation, and branding; source publication is managed separately).</li>
-  <li><strong>License:</strong> Original project contributions are licensed under the <a href="https://github.com/SoumyajitXD/Still-Watching-Core/blob/main/LICENSE">Apache License 2.0</a>; applicable third-party notices and licensing obligations remain preserved.</li>
-  <li><strong>Issue Tracker:</strong> Report reproducible bugs on the <a href="https://github.com/SoumyajitXD/Still-Watching-Core/issues">GitHub Issue Tracker</a>. Please include your Minecraft, Forge, and mod versions, reproduction steps, mod list, and relevant logs with any private information removed.</li>
-  <li><strong>Official Modpack:</strong> <a href="https://www.curseforge.com/minecraft/modpacks/still-watching">Still Watching on CurseForge</a>.</li>
-</ul>
-
-<hr />
+<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Promotion/18-end-banner.jpg" alt="The World Is Still Watching" style="width: 100%; max-width: 100%; height: auto;" /></p>
 
 <p><strong>THE WORLD IS STILL WATCHING.</strong></p>
-
-<p><img src="https://raw.githubusercontent.com/SoumyajitXD/Still-Watching-Core/main/Branding/V1.0.0/Promotion/18-end-banner.jpg" alt="The world is still watching closing banner" style="width: 100%;" /></p>
