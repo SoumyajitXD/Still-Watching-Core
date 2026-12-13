@@ -6,7 +6,7 @@ Official native progression, quest engine, and survival-horror companion mod for
 
 Starting in `1.0.0`, Still Watching Core is **100% independent** of FTB Quests, FTB Library, FTB Teams, and Architectury API. It provides its own server-authoritative quest engine, 128-quest horror-survival progression book across 4 chapters, custom investigation-dossier UI, event-driven gameplay detectors, Overworld `SavedData` persistence (schema v1), and versioned Forge networking.
 
-V1.0.1 is a licensing and compatibility remediation candidate; automated builds, unit tests, FTB-independence verification, and offline resource validation pass, while developer manual runtime testing is pending.
+V1.0.1 is the current release version, with revised compatibility configuration and updated resource provenance. The final build report records 53 passing tests across 18 suites, successful FTB-independence and resource validation, and an isolated empty-cache Gradle check. The developer reports successful final manual client runtime testing. Dedicated-server and Oculus-specific runtime qualification are not yet established.
 
 ## Environment
 
@@ -15,7 +15,7 @@ V1.0.1 is a licensing and compatibility remediation candidate; automated builds,
 - **Java**: `17`
 - **External Runtime Dependencies**: None
 
-## Key Features (`1.0.1-candidate`)
+## Key Features (`1.0.1`)
 
 - **Native Quest Engine**: Data-driven JSON chapters and 128 unique playable quests across 4 chapters under `data/stillwatchingcore/quests/` with strict schema validation, cycle detection, and atomic reloads.
 - **11 Native Objective Types**: `inventory_count`, `equipment`, `kill_entity`, `craft_item`, `smelt_item`, `visit_dimension`, `advancement`, `place_block`, `break_block`, `interact_action`, and `survive` — zero fake confirmation buttons.
