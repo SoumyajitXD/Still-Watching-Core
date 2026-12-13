@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:barricade_protocol",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Barricade Protocol",
+  "subtitle": "One door is a trap. Two exits is a plan.",
+  "description": "After this dossier unlocks, place two doors and six torches or lanterns. Choose their positions carefully; the archive does not inspect your shelter.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/barricade_protocol.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:shelter_with_a_pulse"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_doors",
+      "type": "stillwatchingcore:place_block",
+      "block_tag": "minecraft:doors",
+      "count": 2,
+      "label": "Place 2 Doors"
+    },
+    {
+      "id": "place_lights",
+      "type": "stillwatchingcore:place_block",
+      "block_tag": "stillwatchingcore:light_sources",
+      "count": 6,
+      "label": "Place 6 Torches or Lanterns"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:oak_door",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 4.2,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "58D826A19D957B31"
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:shelter_with_a_pulse",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Shelter With a Pulse",
+  "subtitle": "Four walls, a roof, and a locked door.",
+  "description": "Gather solid building blocks and craft a door so you can enclose a starter shelter before nightfall.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/shelter_with_a_pulse.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:spawnpoint_insurance"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_door",
+      "type": "stillwatchingcore:craft_item",
+      "item_tag": "minecraft:doors",
+      "count": 1,
+      "label": "Craft a Door"
+    },
+    {
+      "id": "gather_wall_blocks",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "stillwatchingcore:building_blocks",
+      "count": 32,
+      "consume": false,
+      "label": "Gather 32 solid building blocks"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 2.0,
+    "y": -3.2,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "65A40D6D02B2E9F7"
+}

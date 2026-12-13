@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:village_contact",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Village Contact",
+  "subtitle": "Survivors—or at least trading partners.",
+  "description": "Locate a Village and complete your first trade with a villager.",
+  "icon": {
+    "item": "minecraft:bell"
+  },
+  "dependencies": [
+    "stillwatchingcore:navigation_tools"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:adventure/trade",
+      "count": 1,
+      "label": "Trade with a villager"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 4.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "0EE858E891F0CBFE"
+}

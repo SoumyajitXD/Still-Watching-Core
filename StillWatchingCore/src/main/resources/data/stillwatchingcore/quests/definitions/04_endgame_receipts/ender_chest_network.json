@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ender_chest_network",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Ender Chest Network",
+  "subtitle": "Keep your lifeline across dimensions.",
+  "description": "Craft 2 Ender Chests so your critical supplies are accessible at both base and expedition camps.",
+  "icon": {
+    "item": "minecraft:ender_chest"
+  },
+  "dependencies": [
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_chest",
+      "count": 2,
+      "consume": false,
+      "label": "Possess 2x Ender Chest"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:obsidian",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:blaze_powder",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 7.2,
+    "y": -0.9,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "7029F27C58E2DCC8"
+}

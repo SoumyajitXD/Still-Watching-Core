@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bastion_recon",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Bastion Recon",
+  "subtitle": "Brutes hit harder than anything in the Overworld.",
+  "description": "Locate and enter a Bastion Remnant. Brutes hit harder than anything in the Overworld—escape with your life.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/bastion_recon.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:piglin_business"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/find_bastion",
+      "count": 1,
+      "label": "Discover a bastion remnant"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ancient_debris",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 1.4,
+    "y": -1.6,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "05B9ABBCC4CB23B3"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_wart_run",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Nether Wart Run",
+  "subtitle": "The red root of every real potion.",
+  "description": "Harvest 8 Nether Wart from a Fortress stairwell.",
+  "icon": {
+    "item": "minecraft:nether_wart"
+  },
+  "dependencies": [
+    "stillwatchingcore:fortress_reconnaissance"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:nether_wart",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16x Nether Wart"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:blaze_powder",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:soul_sand",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -0.8,
+    "y": 3.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "38CBD899E9048F39"
+}

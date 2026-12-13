@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ranch_starter",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Ranch Starter",
+  "subtitle": "Leather, wool, and steady protein.",
+  "description": "Fence off a pen and breed your first pair of livestock so your food supply never relies on luck.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/ranch_starter.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:crop_engine"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:husbandry/breed_an_animal",
+      "count": 1,
+      "label": "Breed two animals"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lead",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:wheat",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -0.2,
+    "y": -3.9,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "4C365105DE841572"
+}

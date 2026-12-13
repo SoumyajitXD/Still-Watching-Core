@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:timber_protocol",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Timber Protocol",
+  "subtitle": "No wood, no shelter, no morning.",
+  "description": "Have 16 logs of any type in your inventory at once. Trees are your first lifeline; watch the treeline while gathering them.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/timber_protocol.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_first_warning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "collect_logs",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "minecraft:logs",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16 logs of any type"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:stick",
+      "count": 12
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 0.8,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "76645DB2A44D8CCE"
+}

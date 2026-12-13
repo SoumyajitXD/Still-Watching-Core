@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:something_is_outside",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Something Is Outside",
+  "subtitle": "Do not open the door just because it knocked.",
+  "description": "Face the darkness after sundown and eliminate at least 1 qualifying nocturnal hostile.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/something_is_outside.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:shield_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "night_hostile_kill",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "night_only": true,
+      "count": 1,
+      "label": "Defeat a hostile threat at night"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 4.5,
+    "y": 5.5,
+    "size": 1.15,
+    "style": "milestone"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "15B9AB5773D0CD0F"
+}

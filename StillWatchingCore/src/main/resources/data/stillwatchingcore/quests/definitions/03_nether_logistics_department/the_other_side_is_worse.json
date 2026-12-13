@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_other_side_is_worse",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "The Other Side Is Worse",
+  "subtitle": "Your portal bunker is too far when a Ghast spots you.",
+  "description": "Construct a forward Nether waystation along your expedition route with blast-resistant walls, chests, and clear path markers.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/the_other_side_is_worse.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:heat_management"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_nether_chest",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:chest",
+      "dimension": "minecraft:the_nether",
+      "count": 1,
+      "label": "Place a Chest in the Nether"
+    },
+    {
+      "id": "carry_nether_stone",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:cobblestone",
+      "count": 32,
+      "label": "Carry 32 Cobblestone"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cobblestone",
+      "count": 32
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 12
+    }
+  ],
+  "layout": {
+    "x": -0.2,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "01F16C3BECD021C4"
+}

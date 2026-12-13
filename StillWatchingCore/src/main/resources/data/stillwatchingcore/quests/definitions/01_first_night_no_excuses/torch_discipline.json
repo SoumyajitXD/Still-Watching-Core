@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:torch_discipline",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Torch Discipline",
+  "subtitle": "Push back the shadows.",
+  "description": "Craft 16 Torches. Darkness in Still Watching is never empty.",
+  "icon": {
+    "item": "minecraft:torch"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_first_warning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_torches",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:torch",
+      "count": 16,
+      "label": "Craft 16 Torches"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lantern",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "2267FC5AAE4A2F93"
+}

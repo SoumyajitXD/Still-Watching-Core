@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:infernal_supply_cache",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Infernal Supply Cache",
+  "subtitle": "Stock the forward chests before pushing deeper.",
+  "description": "Gather 8 Soul Torches for your Nether forward cache, alongside Nether-sourced planks for temporary shelter.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/infernal_supply_cache.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:piglin_business"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:soul_torch",
+      "count": 8,
+      "consume": false,
+      "label": "Possess 8x Soul Torch"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:obsidian",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 1.8,
+    "y": -0.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "69B2E4D1809A47DC"
+}

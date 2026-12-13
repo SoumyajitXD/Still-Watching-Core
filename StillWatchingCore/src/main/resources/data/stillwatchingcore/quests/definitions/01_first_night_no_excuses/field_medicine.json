@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:field_medicine",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "First Aid Kit",
+  "subtitle": "Keep emergency golden rations on hand.",
+  "description": "Prepare an optional emergency healing reserve by carrying a golden apple.",
+  "icon": {
+    "item": "minecraft:golden_apple"
+  },
+  "dependencies": [
+    "stillwatchingcore:field_medic"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_item_golden_apple",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:golden_apple",
+      "count": 1,
+      "consume": false,
+      "label": "Carry a golden apple"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 0.85,
+    "y": -2.18,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

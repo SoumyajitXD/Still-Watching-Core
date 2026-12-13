@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ashen_survey",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Ashen Survey",
+  "subtitle": "Chart every Nether biome across the infernal wastes.",
+  "description": "Explore all five Nether biomes.",
+  "icon": {
+    "item": "minecraft:nether_star"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/explore_nether",
+      "label": "Explore all five Nether biomes"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -7.68,
+    "y": -1.15,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

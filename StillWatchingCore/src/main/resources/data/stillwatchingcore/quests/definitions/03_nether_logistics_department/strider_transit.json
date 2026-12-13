@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:strider_transit",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Strider Transit",
+  "subtitle": "Cross open lava lakes on a boosted strider.",
+  "description": "While riding a strider, use a warped fungus on a stick to boost it.",
+  "icon": {
+    "item": "minecraft:saddle"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/ride_strider",
+      "label": "Boost a strider with a warped fungus on a stick"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -5.92,
+    "y": 1.15,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

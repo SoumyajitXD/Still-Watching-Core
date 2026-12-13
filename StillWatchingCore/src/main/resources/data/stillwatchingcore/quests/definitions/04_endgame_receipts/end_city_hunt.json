@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:end_city_hunt",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "End City Hunt",
+  "subtitle": "Purpur towers floating over nothing.",
+  "description": "Spot and approach an End City in the outer islands.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/end_city_hunt.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:beyond_the_island"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "find_end_city",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:end/find_end_city",
+      "count": 1,
+      "label": "Discover an End City"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp_bonus",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 100
+    },
+    {
+      "id": "rocket_assist",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 3.2,
+    "y": -3.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "0D029ABE5252B90F"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:fireproof_planning",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Fireproof Planning",
+  "subtitle": "Eight minutes of not burning to death.",
+  "description": "Brew Fire Resistance potions and keep one on your hotbar.",
+  "icon": {
+    "item": "minecraft:magma_cream"
+  },
+  "dependencies": [
+    "stillwatchingcore:awkward_chemistry"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_fire_res",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "potion": "minecraft:fire_resistance",
+      "count": 3,
+      "label": "Possess 3 Potions of Fire Resistance"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 2.6,
+    "y": 4.7,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "30829C593B7E132E"
+}

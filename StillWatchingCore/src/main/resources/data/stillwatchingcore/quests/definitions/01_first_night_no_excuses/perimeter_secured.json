@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:perimeter_secured",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Perimeter Secured",
+  "subtitle": "Mark your safe zone with fences and torchlight.",
+  "description": "Place 8 fences. Place 8 torches.",
+  "icon": {
+    "item": "minecraft:oak_fence"
+  },
+  "dependencies": [
+    "stillwatchingcore:barricade_protocol"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_oak_fence",
+      "type": "stillwatchingcore:place_block",
+      "count": 8,
+      "label": "Place 8 fences of any type",
+      "block_tag": "minecraft:fences"
+    },
+    {
+      "id": "place_torch",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:torch",
+      "count": 8,
+      "label": "Place 8 torches"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 5.08,
+    "y": -4.35,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

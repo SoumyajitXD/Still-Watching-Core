@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bookshelf_ring",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Bookshelf Ring",
+  "subtitle": "Fifteen shelves for full-power glyphs.",
+  "description": "Craft 15 Bookshelves and arrange them around your Enchanting Table for full-power glyphs.",
+  "icon": {
+    "item": "minecraft:book"
+  },
+  "dependencies": [
+    "stillwatchingcore:enchanting_table_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bookshelf",
+      "count": 15,
+      "consume": false,
+      "label": "Possess 15x Bookshelf"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 32
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:leather",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": 4.0,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "532F6FD7728DD2C6"
+}

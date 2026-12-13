@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_light_stays_on",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "The Light Stays On",
+  "subtitle": "You cannot see what is waiting in the dark. That does not mean it cannot see you.",
+  "description": "Craft at least 2 Lanterns (or establish bright perimeter lighting around your camp) so your safe zone never goes pitch-black.",
+  "icon": {
+    "item": "minecraft:lantern"
+  },
+  "dependencies": [
+    "stillwatchingcore:torch_discipline"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:lantern",
+      "count": 2,
+      "consume": false,
+      "label": "Possess 2x Lantern"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 6
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "023DB5386B336F7F"
+}

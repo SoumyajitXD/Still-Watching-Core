@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:gold_dress_code",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Gold Dress Code",
+  "subtitle": "Piglins respect shiny metal more than your life.",
+  "description": "Wear at least one piece of Gold Armor before wandering Nether wastes.",
+  "icon": {
+    "item": "minecraft:golden_helmet"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_check_in"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "equip_gold_armor",
+      "type": "stillwatchingcore:equipment",
+      "slot": "ANY_ARMOR",
+      "item_tag": "stillwatchingcore:gold_armor",
+      "count": 1,
+      "label": "Equip any piece of Gold Armor"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 12
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": 0.0,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "0D3F546FD4865B8A"
+}

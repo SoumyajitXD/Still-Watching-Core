@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:first_real_enchant",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "First Real Enchant",
+  "subtitle": "Protection and sharpness save lives.",
+  "description": "Apply an enchantment to your gear at the Enchanting Table.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/first_real_enchant.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:bookshelf_ring"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:story/enchant_item",
+      "count": 1,
+      "label": "Enchant an item"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:anvil",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": 5.7,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "4FBDF181F570425E"
+}

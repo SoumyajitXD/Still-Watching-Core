@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:storage_with_standards",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Storage With Standards",
+  "subtitle": "Drop the panic-chest habit.",
+  "description": "Craft 2 Chests and organize your emergency supplies so you can grab gear without thinking.",
+  "icon": {
+    "item": "minecraft:chest"
+  },
+  "dependencies": [
+    "stillwatchingcore:field_medic",
+    "stillwatchingcore:crafting_braincell"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:chest",
+      "count": 2,
+      "label": "Craft 2x Chest"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:barrel",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:item_frame",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 4.2,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "5E50C08E66405F42"
+}

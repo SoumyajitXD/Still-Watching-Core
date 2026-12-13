@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:wart_farm_online",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Wart Farm Online",
+  "subtitle": "Never raid a fortress twice just for wart.",
+  "description": "Plant a Soul Sand Nether Wart patch inside a safe base.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/wart_farm_online.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_wart_run"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "harvest_nether_wart",
+      "type": "stillwatchingcore:break_block",
+      "block": "minecraft:nether_wart",
+      "count": 16,
+      "label": "Harvest 16 Nether Wart"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass_bottle",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:blaze_powder",
+      "count": 12
+    }
+  ],
+  "layout": {
+    "x": 1.6,
+    "y": 3.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "08F8D7FD0036A7C1"
+}

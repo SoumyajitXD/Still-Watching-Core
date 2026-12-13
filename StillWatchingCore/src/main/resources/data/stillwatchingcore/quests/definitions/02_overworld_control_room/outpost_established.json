@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:outpost_established",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Outpost Established",
+  "subtitle": "Assemble a heavy iron defender for your outpost.",
+  "description": "Summon an iron golem.",
+  "icon": {
+    "item": "minecraft:iron_ingot"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_watchtower"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:adventure/summon_iron_golem",
+      "label": "Summon an iron golem"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": -0.18,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

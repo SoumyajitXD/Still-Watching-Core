@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:storage_spine",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Storage Spine",
+  "subtitle": "Sort your gear before you need it in a panic.",
+  "description": "Craft 8 Chests and 4 Hoppers to build an organized base storage spine.",
+  "icon": {
+    "item": "minecraft:barrel"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_stockpile"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:chest",
+      "count": 8,
+      "label": "Craft 8x Chest"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:barrel",
+      "count": 4,
+      "label": "Craft 4x Barrel"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:hopper",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:item_frame",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -5.4,
+    "y": 2.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "69F33A1C12E659D6"
+}

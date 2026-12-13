@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:against_all_odds",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Against All Odds",
+  "subtitle": "Cheat fatal damage with an undying totem.",
+  "description": "Use a totem of undying to survive fatal damage.",
+  "icon": {
+    "item": "minecraft:totem_of_undying"
+  },
+  "dependencies": [
+    "stillwatchingcore:nothing_left_to_fear"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:adventure/totem_of_undying",
+      "label": "Use a totem of undying to survive fatal damage"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 2.55,
+    "y": 1.92,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

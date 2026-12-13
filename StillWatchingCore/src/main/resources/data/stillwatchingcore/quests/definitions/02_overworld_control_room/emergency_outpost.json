@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:emergency_outpost",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Emergency Outpost",
+  "subtitle": "Never be more than half a day's sprint from locked walls.",
+  "description": "Build a secondary fortified safehouse far from your main base, stocked with a spare bed, chest, and emergency food.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/emergency_outpost.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:redstone_spark",
+    "stillwatchingcore:the_watchtower"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_outpost_chest",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:chest",
+      "count": 1,
+      "label": "Place a supply Chest"
+    },
+    {
+      "id": "carry_outpost_bread",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bread",
+      "count": 16,
+      "label": "Carry 16 Bread"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": 2.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "113E6D9EC4C014B7"
+}

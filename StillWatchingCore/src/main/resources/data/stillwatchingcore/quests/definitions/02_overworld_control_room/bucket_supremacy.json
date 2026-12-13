@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bucket_supremacy",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Bucket Supremacy",
+  "subtitle": "Lava control, fall-save, and farm irrigation.",
+  "description": "Craft 2 Buckets. Never enter a deep ravine or cave system without water on your hotbar.",
+  "icon": {
+    "item": "minecraft:bucket"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_stockpile"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:bucket",
+      "count": 2,
+      "label": "Craft 2x Bucket"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:flint_and_steel",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:obsidian",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -2.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "1A1780547C8CBDE1"
+}

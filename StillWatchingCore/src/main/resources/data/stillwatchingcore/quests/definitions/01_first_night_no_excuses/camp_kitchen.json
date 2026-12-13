@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:camp_kitchen",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Camp Kitchen",
+  "subtitle": "Hot rations keep you moving when the forest closes in.",
+  "description": "Smelt 8 cooked chicken.",
+  "icon": {
+    "item": "minecraft:campfire"
+  },
+  "dependencies": [
+    "stillwatchingcore:furnace_first"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "smelt_item_cooked_chicken",
+      "type": "stillwatchingcore:smelt_item",
+      "item": "minecraft:cooked_chicken",
+      "count": 8,
+      "label": "Smelt 8 cooked chicken"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 2.45,
+    "y": -0.08,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

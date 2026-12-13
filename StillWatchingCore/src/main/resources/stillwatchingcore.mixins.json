@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.soumyajitxd.stillwatchingcore.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "stillwatchingcore.refmap.json",
+  "mixins": [],
+  "client": [
+    "LocalPlayerChatMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

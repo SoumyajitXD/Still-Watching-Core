@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ghast_tear_claim",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Ghast Tear Claim",
+  "subtitle": "Return to sender, or precision archery.",
+  "description": "Collect a Ghast Tear from the Nether skies.",
+  "icon": {
+    "item": "minecraft:ghast_tear"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ghast_tear",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Ghast Tear"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 24
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -1.5,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "76BB868A2A7913CF"
+}

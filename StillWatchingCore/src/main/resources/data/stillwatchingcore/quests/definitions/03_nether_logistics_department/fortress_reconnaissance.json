@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:fortress_reconnaissance",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Fortress Reconnaissance",
+  "subtitle": "Narrow bridges, Wither Skeletons, and fire in the ceiling.",
+  "description": "Breach the Nether Fortress interior, block off dangerous intersections, and survive the initial Wither Skeleton & Blaze patrols.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/fortress_reconnaissance.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:fortress_found"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "kill_fortress_mobs",
+      "type": "stillwatchingcore:kill_entity",
+      "entities": [
+        "minecraft:blaze",
+        "minecraft:wither_skeleton"
+      ],
+      "count": 5,
+      "label": "Defeat 5 Blazes or Wither Skeletons"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -2.0,
+    "y": 1.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "332A51320128AD82"
+}

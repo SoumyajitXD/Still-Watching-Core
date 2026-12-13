@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:emergency_evacuation",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Emergency Evacuation",
+  "subtitle": "Keep river transport and rations ready to flee.",
+  "description": "Prepare emergency transport: carry a chest boat or chest raft and provisions.",
+  "icon": {
+    "item": "minecraft:oak_chest_boat"
+  },
+  "dependencies": [
+    "stillwatchingcore:emergency_outpost"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_item_oak_chest_boat",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "minecraft:chest_boats",
+      "count": 1,
+      "consume": false,
+      "label": "Carry a chest boat or chest raft"
+    },
+    {
+      "id": "food",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bread",
+      "count": 8,
+      "consume": false,
+      "label": "Carry 8 bread"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 3.08,
+    "y": 1.15,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_first_warning",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "The First Warning",
+  "subtitle": "You are not alone in these woods.",
+  "description": "Stay alive for one full second while you take stock of the treeline and scan for a retreat route.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/the_first_warning.png"
+  },
+  "dependencies": [],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "orient_in_world",
+      "type": "stillwatchingcore:survive",
+      "duration_ticks": 20,
+      "label": "Survive for 1 second"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": 0.0,
+    "size": 1.25,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "5D42A1217D835939"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:end_arrival",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "End Arrival",
+  "subtitle": "No sky, no horizon, no way back until she falls.",
+  "description": "Step into the End dimension.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/end_arrival.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:stronghold_breach"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:visit_dimension",
+      "dimension": "minecraft:the_end",
+      "count": 1,
+      "label": "Visit minecraft:the_end"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:end_stone",
+      "count": 32
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:chorus_fruit",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": -1.6,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "19775DE8E5F0A88C"
+}

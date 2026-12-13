@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:wither_down",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Wither Down",
+  "subtitle": "Three heads, one crater, one star.",
+  "description": "Summon and defeat the Wither, and claim its Nether Star.",
+  "icon": {
+    "item": "minecraft:nether_star"
+  },
+  "dependencies": [
+    "stillwatchingcore:wither_materials"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:wither",
+      "count": 1,
+      "label": "Defeat 1x Wither"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:nether_star",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Nether Star"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_block",
+      "count": 9
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    }
+  ],
+  "layout": {
+    "x": -4.4,
+    "y": 3.2,
+    "size": 1.65,
+    "style": "boss"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "62E713ECD5BDB9C3"
+}

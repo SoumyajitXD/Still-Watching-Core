@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:extraction_complete",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Extraction Complete",
+  "subtitle": "Bring Nether reagents safely back to base.",
+  "description": "After returning to the Overworld, secure blaze rods and Nether wart from the expedition.",
+  "icon": {
+    "item": "minecraft:warped_fungus_on_a_stick"
+  },
+  "dependencies": [
+    "stillwatchingcore:return_from_hell"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:blaze_rod",
+      "count": 4,
+      "consume": false,
+      "label": "Carry 4 blaze rods"
+    },
+    {
+      "id": "wart",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:nether_wart",
+      "count": 8,
+      "consume": false,
+      "label": "Carry 8 Nether wart"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 6.35,
+    "y": -1.32,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false
+}

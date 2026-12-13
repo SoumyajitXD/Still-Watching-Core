@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:blaze_breaker",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Blaze Breaker",
+  "subtitle": "Fuel for brewing, powder for eyes.",
+  "description": "Collect 8 Blaze Rods from Fortress Blazes.",
+  "icon": {
+    "item": "minecraft:blaze_rod"
+  },
+  "dependencies": [
+    "stillwatchingcore:fortress_reconnaissance"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:blaze_rod",
+      "count": 8,
+      "consume": false,
+      "label": "Possess 8x Blaze Rod"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:brewing_stand",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass_bottle",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 0.0,
+    "y": 1.5,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "3D73AC411B2C0841"
+}

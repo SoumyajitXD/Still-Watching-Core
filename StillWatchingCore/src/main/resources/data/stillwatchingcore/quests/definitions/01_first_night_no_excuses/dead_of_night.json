@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:dead_of_night",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Dead of Night",
+  "subtitle": "Clear the treeline of archers after sundown.",
+  "description": "Defeat 3 skeletons at night in the Overworld.",
+  "icon": {
+    "item": "minecraft:iron_sword"
+  },
+  "dependencies": [
+    "stillwatchingcore:something_is_outside"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "defeat_skeleton",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:skeleton",
+      "count": 3,
+      "label": "Defeat 3 skeletons at night in the Overworld",
+      "night_only": true,
+      "dimension": "minecraft:overworld"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 3.35,
+    "y": 6.38,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

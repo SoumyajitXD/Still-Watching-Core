@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:trophy_wall",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Trophy Wall",
+  "subtitle": "Proof of every boss you outlived.",
+  "description": "Assemble your Trophy Wall: Dragon Head, Beacon, Totem of Undying, and Elytra.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/trophy_wall.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:dragon_cleared",
+    "stillwatchingcore:wither_down",
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "trophy_dragon_head",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:dragon_head",
+      "count": 1,
+      "label": "Possess a Dragon Head"
+    },
+    {
+      "id": "trophy_beacon",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:beacon",
+      "count": 1,
+      "label": "Possess a Beacon"
+    },
+    {
+      "id": "trophy_totem",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:totem_of_undying",
+      "count": 1,
+      "label": "Possess a Totem of Undying"
+    },
+    {
+      "id": "trophy_elytra",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:elytra",
+      "count": 1,
+      "label": "Possess an Elytra"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "id": "reward_3_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 64
+    },
+    {
+      "id": "reward_3_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 64
+    }
+  ],
+  "layout": {
+    "x": 3.6,
+    "y": 1.2,
+    "size": 1.45,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "4AA6D97EC6D3B0B5"
+}

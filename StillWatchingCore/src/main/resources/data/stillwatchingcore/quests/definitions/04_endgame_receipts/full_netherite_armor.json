@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:full_netherite_armor",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Full Netherite Armor",
+  "subtitle": "Built to outlast anything watching.",
+  "description": "Equip a complete set of Netherite Armor.",
+  "icon": {
+    "item": "minecraft:netherite_chestplate"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_netherite_upgrade"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_helmet",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Netherite Helmet"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_chestplate",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Netherite Chestplate"
+    },
+    {
+      "id": "obj_3",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_leggings",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Netherite Leggings"
+    },
+    {
+      "id": "obj_4",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_boots",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Netherite Boots"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    }
+  ],
+  "layout": {
+    "x": -2.8,
+    "y": 1.0,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "186754E8CA7DEB55"
+}

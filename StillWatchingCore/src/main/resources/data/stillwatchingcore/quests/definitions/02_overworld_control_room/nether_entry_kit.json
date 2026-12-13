@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_entry_kit",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Nether Entry Kit",
+  "subtitle": "Check your pockets twice before lighting the frame.",
+  "description": "Assemble a Shield, Flint and Steel, 16 Cooked Beef, and 32 Cobblestone before lighting the portal.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/nether_entry_kit.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:portal_materials",
+    "stillwatchingcore:supply_chain_established"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "has_shield",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:shield",
+      "count": 1,
+      "label": "Carry a Shield"
+    },
+    {
+      "id": "has_flint_and_steel",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:flint_and_steel",
+      "count": 1,
+      "label": "Carry Flint and Steel"
+    },
+    {
+      "id": "has_cooked_beef",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:cooked_beef",
+      "count": 16,
+      "label": "Carry 16 Cooked Beef"
+    },
+    {
+      "id": "has_cobblestone",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:cobblestone",
+      "count": 32,
+      "label": "Carry 32 Cobblestone"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:magma_cream",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cobblestone",
+      "count": 32
+    }
+  ],
+  "layout": {
+    "x": 4.5,
+    "y": -2.1,
+    "size": 1.45,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "718D6C25E5DE6246"
+}

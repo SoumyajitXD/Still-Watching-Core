@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_city_that_shouldnt_exist",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "The City That Shouldn't Exist",
+  "subtitle": "Vertical geometry built for things that do not walk.",
+  "description": "Breach the interior of an End City and reach the upper spire or End Ship dock without falling into the void.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/the_city_that_shouldnt_exist.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:beyond_the_island"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "kill_shulkers",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:shulker",
+      "count": 3,
+      "label": "Defeat 3 Shulkers"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": 1.2,
+    "y": -1.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "0440706BCF2E9F04"
+}

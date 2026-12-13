@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:wither_materials",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Wither Materials",
+  "subtitle": "Three skulls and four blocks of soul sand.",
+  "description": "Gather 3 Wither Skeleton Skulls and prepare a safe underground arena.",
+  "icon": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "dependencies": [],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "wither_skulls",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:wither_skeleton_skull",
+      "count": 3,
+      "label": "Possess 3 Wither Skeleton Skulls"
+    },
+    {
+      "id": "soul_blocks",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "minecraft:soul_fire_base_blocks",
+      "count": 4,
+      "label": "Possess 4 Soul Sand or Soul Soil"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 3
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:blaze_powder",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": 3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "6FE25EF1C998807F"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:emerald_loop",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Emerald Loop",
+  "subtitle": "Turn surplus into gear.",
+  "description": "Complete villager trades and build a modest emerald reserve.",
+  "icon": {
+    "item": "minecraft:emerald"
+  },
+  "dependencies": [
+    "stillwatchingcore:village_contact"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "villager_trades",
+      "type": "stillwatchingcore:interact_action",
+      "action": "villager_trade",
+      "count": 5,
+      "label": "Complete 5 Villager trades"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": 4.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "33D7D7D918815B70"
+}

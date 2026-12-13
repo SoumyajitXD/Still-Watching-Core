@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ocean_monument_raid",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Ocean Monument Raid",
+  "subtitle": "Prismarine halls beneath crushing water.",
+  "description": "Clear an Ocean Monument and collect Prismarine Shards and Sponge.",
+  "icon": {
+    "item": "minecraft:prismarine_shard"
+  },
+  "dependencies": [],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:sponge",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Sponge"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:prismarine_shard",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Prismarine Shard"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:sea_lantern",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:prismarine",
+      "count": 64
+    }
+  ],
+  "layout": {
+    "x": -5.8,
+    "y": 5.1,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "685DEC510B9AA96C"
+}

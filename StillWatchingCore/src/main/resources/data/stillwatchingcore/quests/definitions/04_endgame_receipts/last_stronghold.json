@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:last_stronghold",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Beacon of Defiance",
+  "subtitle": "Power a full-strength beacon at the final citadel.",
+  "description": "Build a full four-level beacon pyramid.",
+  "icon": {
+    "item": "minecraft:beacon"
+  },
+  "dependencies": [
+    "stillwatchingcore:beacon_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/create_full_beacon",
+      "label": "Build a full four-level beacon pyramid"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -0.65,
+    "y": 5.88,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

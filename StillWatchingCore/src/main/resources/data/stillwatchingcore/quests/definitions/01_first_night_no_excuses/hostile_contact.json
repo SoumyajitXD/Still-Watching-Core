@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:hostile_contact",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Hostile Contact",
+  "subtitle": "First blood\u2014hopefully theirs.",
+  "description": "Defeat 5 qualifying hostile entities in direct combat.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/hostile_contact.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_first_warning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "defeat_hostiles",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "count": 5,
+      "label": "Defeat 5 qualifying hostile mobs"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:string",
+      "count": 3
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 4.4,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "7D25959A2EBE2F30"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:fortress_found",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Fortress Found",
+  "subtitle": "Black brick rising out of the ash.",
+  "description": "Locate a Nether Fortress and step inside its brick halls to mark it on your log.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/fortress_found.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/find_fortress",
+      "count": 1,
+      "label": "Discover a Nether fortress"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -3.8,
+    "y": 1.8,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "26699297F4909AC9"
+}

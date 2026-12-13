@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_check_in",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Nether Check-In",
+  "subtitle": "Step through the violet static\u2014and come back.",
+  "description": "Enter the Nether and confirm you survived the crossing.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/nether_check_in.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_entry_kit"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "enter_nether",
+      "type": "stillwatchingcore:visit_dimension",
+      "dimension": "minecraft:the_nether",
+      "count": 1,
+      "label": "Enter the Nether"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cobblestone",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 7.0,
+    "y": -2.1,
+    "size": 2.0,
+    "style": "finale"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "05BF75D5C3C9D986"
+}

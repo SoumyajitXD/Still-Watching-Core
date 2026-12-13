@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:hostile_territory",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Hostile Territory",
+  "subtitle": "Abandoned structures rarely stay abandoned.",
+  "description": "Push into hostile territory and eliminate 10 qualifying hostile entities.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/hostile_territory.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:mob_drop_supply",
+    "stillwatchingcore:emerald_loop"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "clear_hostiles",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "count": 10,
+      "label": "Eliminate 10 qualifying hostile mobs"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": 4.5,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "2ED65CE9357E5019"
+}

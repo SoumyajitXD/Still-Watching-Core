@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:return_coordinates",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Lodestone Bearing",
+  "subtitle": "Lock a compass bearing to a placed lodestone.",
+  "description": "Bind a compass to a lodestone. The lodestone can be in any dimension.",
+  "icon": {
+    "item": "minecraft:lodestone"
+  },
+  "dependencies": [
+    "stillwatchingcore:return_from_hell"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/use_lodestone",
+      "label": "Use a compass on a lodestone"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 6.35,
+    "y": -3.08,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

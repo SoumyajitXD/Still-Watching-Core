@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:elytra_acquired",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Elytra Acquired",
+  "subtitle": "Wings above the abyss.",
+  "description": "Claim an Elytra from an End Ship.",
+  "icon": {
+    "item": "minecraft:elytra"
+  },
+  "dependencies": [
+    "stillwatchingcore:shulker_shell_payday",
+    "stillwatchingcore:void_logistics"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:elytra",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Elytra"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:phantom_membrane",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 5.2,
+    "y": -1.1,
+    "size": 1.45,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "29214910B15F2175"
+}

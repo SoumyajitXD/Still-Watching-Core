@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:eye_of_the_abyss",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Eye of the Abyss",
+  "subtitle": "Stare back into the void long enough and something blinks.",
+  "description": "Complete an optional deep-void exploration or high-altitude Elytra flight over the outer End.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/eye_of_the_abyss.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "end_expedition_dim",
+      "type": "stillwatchingcore:visit_dimension",
+      "dimension": "minecraft:the_end",
+      "count": 1,
+      "label": "Venture into The End"
+    },
+    {
+      "id": "end_chorus_harvest",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:chorus_fruit",
+      "count": 16,
+      "label": "Carry 16 Chorus Fruit"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:shulker_shell",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 7.2,
+    "y": 0.7,
+    "size": 1.15,
+    "style": "milestone"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "093901449D6F084F"
+}

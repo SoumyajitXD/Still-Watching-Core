@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:supply_chain_established",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Supply Chain Established",
+  "subtitle": "Steady food, steady leather, zero starvation.",
+  "description": "Stockpile 16 Bread and 8 Leather from your farms and ranches to sustain long expeditions.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/supply_chain_established.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:ranch_starter"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bread",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16x Bread"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:leather",
+      "count": 8,
+      "consume": false,
+      "label": "Possess 8x Leather"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 6
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": -3.9,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "62226E869F13551D"
+}

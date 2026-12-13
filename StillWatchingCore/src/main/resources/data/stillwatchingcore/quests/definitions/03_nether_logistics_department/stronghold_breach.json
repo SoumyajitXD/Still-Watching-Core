@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:stronghold_breach",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Stronghold Breach",
+  "subtitle": "Follow the eyes underground until the stone turns old.",
+  "description": "Locate the Stronghold and unlock the 'Eye Spy' advancement.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/stronghold_breach.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:eye_factory",
+    "stillwatchingcore:return_from_hell"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:story/follow_ender_eye",
+      "count": 1,
+      "label": "Enter a stronghold"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 7.0,
+    "y": 0.4,
+    "size": 2.0,
+    "style": "finale"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "5D65A303AFBC4DD4"
+}

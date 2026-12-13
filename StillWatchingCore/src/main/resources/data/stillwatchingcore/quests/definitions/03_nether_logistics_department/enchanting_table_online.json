@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:enchanting_table_online",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Enchanting Table Online",
+  "subtitle": "Obsidian, diamonds, and a book.",
+  "description": "Craft an Enchanting Table from Obsidian, Diamonds, and a Book.",
+  "icon": {
+    "item": "minecraft:enchanting_table"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:enchanting_table",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Enchanting Table"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:book",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 4.0,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "3444F17AFEB8DE2D"
+}

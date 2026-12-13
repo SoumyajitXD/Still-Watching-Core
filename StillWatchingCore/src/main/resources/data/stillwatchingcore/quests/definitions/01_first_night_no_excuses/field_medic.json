@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:field_medic",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Field Medic",
+  "subtitle": "Limping back at two hearts is not a plan.",
+  "description": "Prepare basic field supplies: carry a water bucket and cooked food.",
+  "icon": {
+    "item": "minecraft:golden_apple"
+  },
+  "dependencies": [
+    "stillwatchingcore:emergency_rations"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "stock_golden_apple",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:water_bucket",
+      "count": 1,
+      "consume": false,
+      "label": "Carry a water bucket"
+    },
+    {
+      "id": "field_food",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "stillwatchingcore:cooked_foods",
+      "count": 8,
+      "consume": false,
+      "label": "Carry 8 cooked food items"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 2.0,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "781DDE160CF827AA"
+}

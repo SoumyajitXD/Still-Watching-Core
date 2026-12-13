@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:beacon_online",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Beacon Online",
+  "subtitle": "A pillar of light visible from the treeline.",
+  "description": "Construct a Pyramid base and activate a Beacon to claim permanent area buffs.",
+  "icon": {
+    "item": "minecraft:beacon"
+  },
+  "dependencies": [
+    "stillwatchingcore:wither_down"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/create_beacon",
+      "count": 1,
+      "label": "Activate a beacon"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_block",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald_block",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -1.8,
+    "y": 5.0,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "4FEFBE429266F3C8"
+}

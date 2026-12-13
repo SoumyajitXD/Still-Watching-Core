@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:shield_online",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Shield Online",
+  "subtitle": "Block first, ask questions never.",
+  "description": "Craft a Shield. Blocking a sudden ambush buys the second you need to escape.",
+  "icon": {
+    "item": "minecraft:shield"
+  },
+  "dependencies": [
+    "stillwatchingcore:hostile_contact",
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:shield",
+      "count": 1,
+      "label": "Craft 1x Shield"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 24
+    }
+  ],
+  "layout": {
+    "x": 0.2,
+    "y": 4.6,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "70D189624E62D932"
+}

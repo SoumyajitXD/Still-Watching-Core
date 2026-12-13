@@ -5,14 +5,14 @@
 <h1 align="center">Still Watching Core</h1>
 <p align="center"><strong>Survival has a purpose. Fear has a progression.</strong></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-1.0.0-8b2028?style=flat-square" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Release-1.0.1--candidate-8b2028?style=flat-square" alt="Version 1.0.1 Candidate">
   <img src="https://img.shields.io/badge/Minecraft-1.20.1-343434?style=flat-square" alt="Minecraft 1.20.1">
   <img src="https://img.shields.io/badge/Loader-Forge-d58b43?style=flat-square" alt="Forge">
   <img src="https://img.shields.io/badge/Java-17-343434?style=flat-square" alt="Java 17">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-343434?style=flat-square" alt="Apache 2.0"></a>
 </p>
 <p align="center">
-  <a href="Releases/StillWatchingCore-1.0.0.jar?raw=true"><strong>Download V1.0.0</strong></a> ·
+  <a href="StillWatchingCore/"><strong>Browse V1.0.1 Source</strong></a> ·
   <a href="https://www.curseforge.com/minecraft/modpacks/still-watching">Still Watching Modpack</a> ·
   <a href="https://github.com/SoumyajitXD/Still-Watching-Core/issues">Report an Issue</a>
 </p>
@@ -23,7 +23,7 @@
 
 **Still Watching Core** is a Minecraft Java Edition mod developed by **SoumyajitXD** for the Still Watching horror-survival universe. It combines an independently implemented quest engine, an interactive Survivor's Archive, persistent progression, targeted compatibility repairs and pack diagnostics.
 
-V1.0.0 is the first release, with a complete native campaign and no FTB Quests dependency. The developer reports a successful final client runtime test.
+V1.0.1 is a licensing and compatibility remediation candidate built on the V1.0.0 native campaign (128 quests across 4 chapters, persistence schema v1, and zero FTB Quests dependency). Automated builds, unit tests, FTB-independence checks, and offline resource validation pass; developer manual runtime testing for V1.0.1 is pending.
 
 | 128 quests | 4 campaign chapters | Native quest engine | Persistent progression |
 | :---: | :---: | :---: | :---: |
@@ -59,7 +59,7 @@ The quest engine is owned by Still Watching Core, rather than delegated to an ex
 | Reward service | Validated claims, duplicate-claim protection and inventory rollback safeguards |
 | Archive and HUD | Quest navigation, tracking and notifications |
 
-The V1.0.0 build report records a successful FTB-independence gate with no FTB or Architectury references in the packaged JAR. This does not mean every optional pack integration can function without its corresponding third-party mod.
+The V1.0.1 build report records a successful FTB-independence gate with no FTB or Architectury references in the packaged JAR. This does not mean every optional pack integration can function without its corresponding third-party mod.
 
 ## Quiet Arrival
 
@@ -69,22 +69,22 @@ It uses official configuration where available, narrowly scoped filtering where 
 
 ## Compatibility and diagnostics
 
-V1.0.0 includes built-in, version-gated resource or datapack repairs for specific upstream issues:
+V1.0.1 retains targeted, version-gated server data compatibility packs for specific upstream issues while removing disputed third-party compatibility assets:
 
-| Integration | Repair |
+| Integration | V1.0.1 Status |
 | --- | --- |
-| The Knocker (1.5.x) | Durability enchantment tag override for the intended pack |
-| Watching (1.9.x) | Invalid function replaced by a valid no-op |
-| Valhelsia Structures (1.1.x) | Missing stripped lapidified jungle post model resources |
-| Anomaly Rephased (2.0.x) | Incorrect torch particle texture namespace |
+| The Knocker (`1.5.x`, C1) | **Opt-in (disabled by default)**. Enable `compatKnockerTagOverrideEnabled` to apply the shared `minecraft:enchantable/durability` tag replacement; may affect other mods' tag entries. |
+| Watching (`1.9.x`, C2) | **Retained (version-gated)**. Replaces invalid `watching:check` function with a comment-only no-op. |
+| Valhelsia Structures (C4) | **Removed in V1.0.1**. Disputed post model/blockstate resources omitted; note that V1.0.0's `1.1.` prefix gate also did not match `1.20.1-1.1.2`. |
+| Anomaly Rephased (C5) | **Removed in V1.0.1**. Disputed `unlit_torch.json` displaysettings override omitted; particle texture repair is unavailable in V1.0.1. |
 
-These repairs are narrowly targeted, not a blanket compatibility guarantee. The Knocker tag override may affect other contributors to that tag in different modpacks. Third-party archives are not modified.
+These repairs are narrowly targeted, not a blanket compatibility guarantee. Third-party archives are not modified.
 
 Overwatch diagnostics and the `/stillwatchingcore status`, `compatibility` and `validate` commands support troubleshooting.
 
 ## Installation
 
-| Requirement | V1.0.0 |
+| Requirement | V1.0.1 Candidate |
 | --- | --- |
 | Minecraft | Java Edition 1.20.1 |
 | Mod loader | Forge |
@@ -93,8 +93,8 @@ Overwatch diagnostics and the `/stillwatchingcore status`, `compatibility` and `
 | FTB Quests | Not required |
 
 1. Install Minecraft 1.20.1 with the appropriate Forge version and Java 17.
-2. Download [StillWatchingCore-1.0.0.jar](Releases/StillWatchingCore-1.0.0.jar?raw=true).
-3. Place the JAR in the instance's `mods` directory. Remove older development versions to avoid duplicate mod IDs.
+2. Build from `StillWatchingCore/` or install the exported `StillWatchingCore-1.0.1-candidate.jar`.
+3. Place the JAR in the instance's `mods` directory. Remove older versions to avoid duplicate mod IDs.
 4. For Still Watching pack-specific integrations, use the corresponding pack configuration and installation guidance.
 5. Back up existing worlds before upgrading.
 
@@ -102,17 +102,17 @@ The full Still Watching horror experience requires its associated modpack. Core 
 
 ## Release and validation status
 
-| Qualification | V1.0.0 status |
+| Qualification | V1.0.1 Candidate status |
 | --- | --- |
-| Clean Gradle build | Passed (developer build report) |
-| Automated tests | 52/52 passed across 18 suites |
+| Clean Gradle build | Passed (Java 17 toolchain, Forge 47.4.29) |
+| Automated tests | 53/53 passed across 18 suites |
 | FTB-independence verification | Passed |
-| Resource validation | No reported errors or warnings |
-| Final manual client runtime test | Passed, developer-reported |
-| Dedicated-server runtime test | Not independently established |
-| Oculus-specific runtime test | Not independently established |
+| Resource validation | Passed (0 errors, 0 warnings) |
+| Final manual client runtime test | Pending developer verification |
+| Dedicated-server runtime test | Pending developer verification |
+| Oculus-specific runtime test | Pending developer verification |
 
-Known upstream limitations include an invalid animation resource filename in The Man from the Fog and missing sound assets in the TZP resource pack. V1.0.0 does not claim to repair those issues.
+Known upstream limitations include an invalid animation resource filename in The Man from the Fog (C3) and missing sound assets in the TZP resource pack (C6), as well as the omitted C4/C5 repairs. V1.0.1 does not claim to repair those issues.
 
 No measured FPS improvement or universal mod compatibility is claimed.
 
@@ -123,7 +123,7 @@ No measured FPS improvement or universal mod compatibility is claimed.
 - [Branding](Branding/V1.0.0/) — official project artwork.
 - [License](LICENSE) — Apache License 2.0.
 
-The source publication is handled separately from the release binary. Once the buildable source is available in the source directory, use Java 17 and the included Gradle wrapper to build it:
+The V1.0.1 remediation candidate source is published in [`StillWatchingCore/`](StillWatchingCore/). Use Java 17 and the included Gradle wrapper to build it:
 
 ```bash
 cd StillWatchingCore

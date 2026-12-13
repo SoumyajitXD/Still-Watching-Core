@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_samples",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Nether Samples",
+  "subtitle": "Quartz and glowstone for comparators and light.",
+  "description": "Collect 16 Nether Quartz and 8 Glowstone Dust.",
+  "icon": {
+    "item": "minecraft:quartz"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherrack",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Netherrack"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:quartz",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16x Quartz"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:fire_charge",
+      "count": 12
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 0.4,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "1179E786EE6A9F82"
+}

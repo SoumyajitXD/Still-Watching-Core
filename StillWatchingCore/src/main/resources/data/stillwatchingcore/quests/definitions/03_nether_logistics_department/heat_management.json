@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:heat_management",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Heat Management",
+  "subtitle": "The air itself wants your armor melted.",
+  "description": "Gather 4 Magma Cream and 32 Cobblestone to prepare fire-proofing supplies and safe lava-bridging material.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/heat_management.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:portal_bunker"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:magma_cream",
+      "count": 4,
+      "consume": false,
+      "label": "Possess 4x Magma Cream"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:cobblestone",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Cobblestone"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "4052506C03B41CA0"
+}

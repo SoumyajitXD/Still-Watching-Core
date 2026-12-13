@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:rocket_stockpile",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Rocket Stockpile",
+  "subtitle": "Flight without fuel is just falling with style.",
+  "description": "Craft a full stack of 64 Firework Rockets for sustained Elytra flight.",
+  "icon": {
+    "item": "minecraft:firework_rocket"
+  },
+  "dependencies": [
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:firework_rocket",
+      "count": 64,
+      "consume": false,
+      "label": "Possess 64x Firework Rocket"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gunpowder",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 64
+    }
+  ],
+  "layout": {
+    "x": 7.2,
+    "y": -2.7,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "3F2AAAA960F32168"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:portable_operations",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Portable Operations",
+  "subtitle": "Condense late-game logistics into a shulker box.",
+  "description": "Craft a shulker box.",
+  "icon": {
+    "item": "minecraft:shulker_box"
+  },
+  "dependencies": [
+    "stillwatchingcore:shulker_shell_payday"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "craft_item_shulker_box",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:shulker_box",
+      "count": 1,
+      "label": "Craft a shulker box"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 3.95,
+    "y": -3.98,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

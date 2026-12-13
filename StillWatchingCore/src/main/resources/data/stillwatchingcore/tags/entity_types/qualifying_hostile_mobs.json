@@ -1,0 +1,49 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cave_dweller:cave_dweller",
+      "required": false
+    },
+    {
+      "id": "goat_man:goat_man",
+      "required": false
+    },
+    {
+      "id": "siren_head:siren_head",
+      "required": false
+    },
+    {
+      "id": "the_knocker:knocker",
+      "required": false
+    },
+    {
+      "id": "man:manfromthefog",
+      "required": false
+    },
+    {
+      "id": "man:managgresive",
+      "required": false
+    },
+    {
+      "id": "themimic_er:mimicer",
+      "required": false
+    },
+    {
+      "id": "eyesinthedarkness:eyes",
+      "required": false
+    },
+    {
+      "id": "apollyon:the_damned",
+      "required": false
+    },
+    {
+      "id": "apollyon:the_fallen",
+      "required": false
+    },
+    {
+      "id": "apollyon:the_infector",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bastion_intelligence",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Bastion Intelligence",
+  "subtitle": "Crack a Piglin bastion vault without falling.",
+  "description": "Generate loot from a bastion chest.",
+  "icon": {
+    "item": "minecraft:gilded_blackstone"
+  },
+  "dependencies": [
+    "stillwatchingcore:bastion_recon"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/loot_bastion",
+      "label": "Generate loot from a bastion chest"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -0.73,
+    "y": -2.17,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:overworld_control_room",
+  "order_index": 1,
+  "title": "Overworld Control Room",
+  "subtitle": "Mapping the dark, fortifying outposts, and reclaiming territory.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/chapters/ch02.png"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/ch02_motif.png",
+  "banner_texture": "stillwatchingcore:textures/backgrounds/ch02_banner.png"
+}

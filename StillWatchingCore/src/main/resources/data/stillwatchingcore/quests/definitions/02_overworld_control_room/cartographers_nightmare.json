@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:cartographers_nightmare",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Cartographer's Nightmare",
+  "subtitle": "The terrain remembers things the map doesn't show.",
+  "description": "Craft an Empty Map, chart unfamiliar Overworld terrain away from base, and mark at least one safe landmark.",
+  "icon": {
+    "item": "minecraft:filled_map"
+  },
+  "dependencies": [
+    "stillwatchingcore:navigation_tools"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:map",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Map"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:compass",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": 0.6,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "427EC568E52EF2CA"
+}

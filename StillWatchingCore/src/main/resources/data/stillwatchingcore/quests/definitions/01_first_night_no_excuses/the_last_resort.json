@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_last_resort",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "The Last Resort",
+  "subtitle": "Deflect incoming fire before it lands.",
+  "description": "Block a projectile with a shield.",
+  "icon": {
+    "item": "minecraft:shield"
+  },
+  "dependencies": [
+    "stillwatchingcore:shield_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:story/deflect_arrow",
+      "label": "Block a projectile with a shield"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -0.95,
+    "y": 3.72,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

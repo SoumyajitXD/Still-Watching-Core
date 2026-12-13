@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:blackstone_reserve",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Blackstone Reserve",
+  "subtitle": "Reinforce your Nether bunker with fireproof stone.",
+  "description": "Place 16 blackstone blocks.",
+  "icon": {
+    "item": "minecraft:blackstone"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_blackstone",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:blackstone",
+      "count": 16,
+      "label": "Place 16 blackstone blocks"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -3.26,
+    "y": 0.95,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

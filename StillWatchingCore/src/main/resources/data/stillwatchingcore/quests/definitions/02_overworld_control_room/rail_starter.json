@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:rail_starter",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Rail Starter",
+  "subtitle": "Move haul fast between mines and base.",
+  "description": "Craft 16 Rails and a Minecart for subterranean or outpost transit.",
+  "icon": {
+    "item": "minecraft:rail"
+  },
+  "dependencies": [
+    "stillwatchingcore:redstone_spark"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:minecart",
+      "count": 1,
+      "label": "Craft 1x Minecart"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:rail",
+      "count": 32,
+      "label": "Craft 32x Rail"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:powered_rail",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:redstone_block",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -1.4,
+    "y": 1.8,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "2E8422FC747A52FB"
+}

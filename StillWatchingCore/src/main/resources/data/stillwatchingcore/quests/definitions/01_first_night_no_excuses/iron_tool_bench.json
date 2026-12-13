@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_tool_bench",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Iron Tool Bench",
+  "subtitle": "Tools that won't fail mid-breach.",
+  "description": "Craft an Iron Pickaxe, Iron Axe, and Iron Sword.",
+  "icon": {
+    "item": "minecraft:iron_pickaxe"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:iron_pickaxe",
+      "count": 1,
+      "label": "Craft 1x Iron Pickaxe"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:iron_sword",
+      "count": 1,
+      "label": "Craft 1x Iron Sword"
+    },
+    {
+      "id": "obj_3",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:iron_axe",
+      "count": 1,
+      "label": "Craft 1x Iron Axe"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 24
+    }
+  ],
+  "layout": {
+    "x": 2.4,
+    "y": 2.7,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "5E672A6F27B21DED"
+}

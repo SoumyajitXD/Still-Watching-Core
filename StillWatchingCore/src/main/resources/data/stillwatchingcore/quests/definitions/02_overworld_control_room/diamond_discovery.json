@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:diamond_discovery",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Diamond Discovery",
+  "subtitle": "Deep-slate wealth, deep-cave risk.",
+  "description": "Mine or acquire 8 Diamonds from the deep Overworld.",
+  "icon": {
+    "item": "minecraft:diamond"
+  },
+  "dependencies": [
+    "stillwatchingcore:anvil_authority"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:diamond",
+      "count": 3,
+      "consume": false,
+      "label": "Possess 3x Diamond"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:obsidian",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 0.0,
+    "y": -1.0,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "77493C5F6372D69D"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:eye_factory",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Eye Factory",
+  "subtitle": "Twelve eyes to wake a buried ring.",
+  "description": "Craft at least 12 Eyes of Ender from Blaze Powder and Ender Pearls.",
+  "icon": {
+    "item": "minecraft:ender_eye"
+  },
+  "dependencies": [
+    "stillwatchingcore:blaze_breaker",
+    "stillwatchingcore:emergency_extraction"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_eye",
+      "count": 12,
+      "consume": false,
+      "label": "Possess 12x Ender Eye"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_chest",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 2.8,
+    "y": 1.4,
+    "size": 1.45,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "2293986A5CFEAF63"
+}

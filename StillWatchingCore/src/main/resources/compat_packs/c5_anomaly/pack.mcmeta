@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Still Watching Core Compat (C5): Fixes anomaly_rephased:unlit_torch_wall particle namespace"
+  }
+}

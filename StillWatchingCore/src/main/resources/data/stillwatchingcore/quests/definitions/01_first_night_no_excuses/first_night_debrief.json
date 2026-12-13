@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:first_night_debrief",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "First Night Debrief",
+  "subtitle": "Dawn broke. You are still breathing.",
+  "description": "Complete your shelter, barricades, rations, and iron armor. Take stock of what survived the night before expanding into the Overworld.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/first_night_debrief.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:barricade_protocol",
+    "stillwatchingcore:iron_armor_check",
+    "stillwatchingcore:storage_with_standards"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "dawn_survive",
+      "type": "stillwatchingcore:survive",
+      "duration_ticks": 120,
+      "label": "Hold position for 6 seconds after prerequisites"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lantern",
+      "count": 4
+    },
+    {
+      "id": "reward_3",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    }
+  ],
+  "layout": {
+    "x": 6.8,
+    "y": -0.4,
+    "size": 2.0,
+    "style": "finale"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "37BF45307494AA91"
+}

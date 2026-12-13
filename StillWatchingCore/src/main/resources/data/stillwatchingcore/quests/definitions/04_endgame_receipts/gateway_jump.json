@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:gateway_jump",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Gateway Jump",
+  "subtitle": "An Ender Pearl into the void-light.",
+  "description": "Enter an End gateway. The advancement records gateway entry; collect chorus fruit to confirm an outer-island expedition.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/gateway_jump.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:dragon_cleared"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:end/enter_end_gateway",
+      "count": 1,
+      "label": "Enter an End gateway"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:end_stone",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -0.6,
+    "y": -1.6,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "29F7E5D41D1CF103"
+}

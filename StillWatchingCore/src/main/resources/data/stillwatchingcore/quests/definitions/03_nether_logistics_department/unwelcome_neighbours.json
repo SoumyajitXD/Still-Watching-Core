@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:unwelcome_neighbours",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Unwelcome Neighbours",
+  "subtitle": "Turn a ghast volley back on its sender.",
+  "description": "Destroy a ghast with its own fireball.",
+  "icon": {
+    "item": "minecraft:ghast_tear"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/return_to_sender",
+      "label": "Destroy a ghast with its own fireball"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -7.68,
+    "y": 1.15,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

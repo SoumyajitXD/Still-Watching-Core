@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:portal_materials",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Portal Materials",
+  "subtitle": "Ten blocks of volcanic glass.",
+  "description": "Harvest 10 Obsidian. You are building a door to somewhere much worse.",
+  "icon": {
+    "item": "minecraft:obsidian"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_discovery",
+    "stillwatchingcore:bucket_supremacy"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:obsidian",
+      "count": 10,
+      "consume": false,
+      "label": "Possess 10x Obsidian"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:flint_and_steel",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": -1.5,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "7B4A31A5F2D8DE16"
+}

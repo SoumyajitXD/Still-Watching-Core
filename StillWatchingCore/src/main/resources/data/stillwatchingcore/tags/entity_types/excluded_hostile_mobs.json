@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "siren_head:despawn_beacon",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_cave_sounds",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_footsteps",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_lurker_footsteps",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_shadow",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_static",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:invisible_animal_killer",
+      "required": false
+    }
+  ]
+}

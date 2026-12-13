@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_armor_check",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Iron Armor Check",
+  "subtitle": "Put steel between you and the teeth.",
+  "description": "Equip a full set of Iron Armor (Helmet, Chestplate, Leggings, Boots).",
+  "icon": {
+    "item": "minecraft:iron_chestplate"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_tool_bench"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "equip_full_iron",
+      "type": "stillwatchingcore:equipment",
+      "equipment_slots": {
+        "HEAD": "minecraft:iron_helmet",
+        "CHEST": "minecraft:iron_chestplate",
+        "LEGS": "minecraft:iron_leggings",
+        "FEET": "minecraft:iron_boots"
+      },
+      "count": 1,
+      "label": "Equip all 4 Iron Armor pieces"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 4.5,
+    "y": 2.7,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "4E72B33E02831C3A"
+}

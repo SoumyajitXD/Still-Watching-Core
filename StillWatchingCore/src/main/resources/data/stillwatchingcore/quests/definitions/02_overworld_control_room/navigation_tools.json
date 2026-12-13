@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:navigation_tools",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Navigation Tools",
+  "subtitle": "Getting lost at dusk is a death sentence.",
+  "description": "Craft a Compass and a Clock so you always know home direction and daylight.",
+  "icon": {
+    "item": "minecraft:compass"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_stockpile"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:compass",
+      "count": 1,
+      "label": "Craft 1x Compass"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:map",
+      "count": 1,
+      "label": "Craft 1x Map"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 24
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": 0.9,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "4A64FD28A904A1E0"
+}

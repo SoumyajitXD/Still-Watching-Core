@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:book_materials",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Book Materials",
+  "subtitle": "Paper and leather for field records\u2014and enchanting.",
+  "description": "Gather 16 Paper and 8 Leather to prepare books for enchanting and cartography.",
+  "icon": {
+    "item": "minecraft:bookshelf"
+  },
+  "dependencies": [
+    "stillwatchingcore:supply_chain_established"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:sugar_cane",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Sugar Cane"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:leather",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16x Leather"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:book",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 4.6,
+    "y": -4.4,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "38BB0819D37D8DBC"
+}

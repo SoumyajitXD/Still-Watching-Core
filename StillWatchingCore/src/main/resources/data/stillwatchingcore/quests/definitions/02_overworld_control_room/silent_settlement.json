@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:silent_settlement",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Silent Settlement",
+  "subtitle": "Trade with local survivors while supplies hold.",
+  "description": "Make peaceful contact by trading with a villager.",
+  "icon": {
+    "item": "minecraft:crossbow"
+  },
+  "dependencies": [
+    "stillwatchingcore:emerald_loop"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:adventure/trade",
+      "label": "Trade with a villager"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -1.25,
+    "y": 5.38,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

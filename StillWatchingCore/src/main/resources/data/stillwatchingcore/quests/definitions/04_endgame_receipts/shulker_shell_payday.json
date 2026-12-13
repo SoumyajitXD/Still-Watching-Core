@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:shulker_shell_payday",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Shulker Shell Payday",
+  "subtitle": "Portable storage forged from levitation.",
+  "description": "Collect 4 Shulker Shells.",
+  "icon": {
+    "item": "minecraft:shulker_shell"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_city_hunt"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:shulker_shell",
+      "count": 2,
+      "consume": false,
+      "label": "Possess 2x Shulker Shell"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:shulker_box",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 5.1,
+    "y": -3.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "4FB8EB31ECE1C837"
+}

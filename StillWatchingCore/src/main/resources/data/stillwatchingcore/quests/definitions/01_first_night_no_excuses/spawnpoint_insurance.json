@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:spawnpoint_insurance",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Spawnpoint Insurance",
+  "subtitle": "If you fall, wake up indoors.",
+  "description": "Craft and place a Bed of any color to anchor your spawnpoint before venturing out.",
+  "icon": {
+    "item": "minecraft:red_bed"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_light_stays_on"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_bed",
+      "type": "stillwatchingcore:place_block",
+      "block_tag": "minecraft:beds",
+      "count": 1,
+      "label": "Place a Bed of any color"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:white_wool",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:oak_planks",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -0.2,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "05A385F7509ECD41"
+}

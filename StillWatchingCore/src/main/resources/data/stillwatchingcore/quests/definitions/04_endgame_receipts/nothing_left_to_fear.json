@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nothing_left_to_fear",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Nothing Left to Fear",
+  "subtitle": "You stopped hiding behind wooden doors.",
+  "description": "Complete an endgame combat trial: survive a full night or apex threat in full Netherite without retreating.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/nothing_left_to_fear.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:full_netherite_armor",
+    "stillwatchingcore:wither_down"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "netherite_equipped",
+      "type": "stillwatchingcore:equipment",
+      "equipment_slots": {
+        "HEAD": "minecraft:netherite_helmet",
+        "CHEST": "minecraft:netherite_chestplate",
+        "LEGS": "minecraft:netherite_leggings",
+        "FEET": "minecraft:netherite_boots"
+      },
+      "count": 1,
+      "label": "Equip full Netherite Armor"
+    },
+    {
+      "id": "apex_kills",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "count": 10,
+      "label": "Defeat 10 qualifying hostile mobs"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:enchanted_golden_apple",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": 1.4,
+    "y": 2.8,
+    "size": 1.65,
+    "style": "boss"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "105FA6C0BF9B2D62"
+}

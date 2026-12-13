@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:respawn_anchor_setup",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Respawn Anchor Setup",
+  "subtitle": "Insurance in a dimension that hates beds.",
+  "description": "Craft, place, and charge a Respawn Anchor with Glowstone for deep Nether operations.",
+  "icon": {
+    "item": "minecraft:respawn_anchor"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_other_side_is_worse"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:nether/charge_respawn_anchor",
+      "count": 1,
+      "label": "Charge a respawn anchor"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:crying_obsidian",
+      "count": 6
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glowstone_dust",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -0.2,
+    "y": -4.8,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "6682CACA1E577F68"
+}

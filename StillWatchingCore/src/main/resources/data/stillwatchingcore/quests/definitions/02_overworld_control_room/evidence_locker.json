@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:evidence_locker",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Evidence Locker",
+  "subtitle": "Log what you find out there before no one believes you.",
+  "description": "Collect 4 Bones, 4 Spider Eyes, and 1 Name Tag (or modded field evidence/photos) and archive them in your base.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/evidence_locker.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_watchtower"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bone",
+      "count": 4,
+      "consume": false,
+      "label": "Possess 4x Bone"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:spider_eye",
+      "count": 4,
+      "consume": false,
+      "label": "Possess 4x Spider Eye"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:writable_book",
+      "count": 1
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 3
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": 0.6,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "7275F8759AEB1A29"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:something_below",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Something Below",
+  "subtitle": "Descend with spare torches and recover deep ore.",
+  "description": "Gather evidence of a mining expedition: carry diamonds and torches.",
+  "icon": {
+    "item": "minecraft:diamond_pickaxe"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_discovery"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:diamond",
+      "count": 3,
+      "consume": false,
+      "label": "Carry 3 diamonds"
+    },
+    {
+      "id": "lights",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:torch",
+      "count": 16,
+      "consume": false,
+      "label": "Carry 16 torches"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": -0.12,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

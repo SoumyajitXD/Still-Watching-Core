@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:water_is_life",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Water Is Life",
+  "subtitle": "Hydration, fire control, and an emergency drop.",
+  "description": "Carry a Water Bucket near your camp so fire and steep drops aren't fatal.",
+  "icon": {
+    "item": "minecraft:water_bucket"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_first_warning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obtain_water_bucket",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:water_bucket",
+      "count": 1,
+      "consume": false,
+      "label": "Carry a Water Bucket"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass_bottle",
+      "count": 3
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:baked_potato",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "3FC04735247D533E"
+}

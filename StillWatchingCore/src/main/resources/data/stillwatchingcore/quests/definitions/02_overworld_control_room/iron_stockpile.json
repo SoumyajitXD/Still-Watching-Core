@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_stockpile",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Iron Stockpile",
+  "subtitle": "Infrastructure runs on iron.",
+  "description": "Stockpile 32 Iron Ingots to fund tools, rails, hoppers, and perimeter defenses.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/iron_stockpile.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_night_debrief"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:iron_ingot",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Iron Ingot"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:hopper",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": 0.0,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "1B2A2FB729FEB88C"
+}

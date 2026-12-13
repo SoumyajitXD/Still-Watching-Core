@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:night_patrol",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Night Patrol",
+  "subtitle": "Walk the dark voluntarily\u2014just once\u2014and make it back.",
+  "description": "Complete a nocturnal patrol: eliminate 5 qualifying hostile mobs during nighttime.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/night_patrol.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:hostile_territory"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "night_patrol_kills",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "night_only": true,
+      "count": 5,
+      "label": "Eliminate 5 hostile mobs during night"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": 4.6,
+    "y": 4.5,
+    "size": 1.15,
+    "style": "milestone"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "16DD92B2EE3D67EE"
+}

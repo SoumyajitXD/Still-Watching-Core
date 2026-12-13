@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:piglin_business",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Piglin Business",
+  "subtitle": "Keep your gold armor on and your sword sheathed.",
+  "description": "Complete bartering runs with Piglins until you have secured at least 4 Ender Pearls and 4 Obsidian from trade.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/piglin_business.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:piglin_barter_table"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obtain_crying_obsidian",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:crying_obsidian",
+      "count": 2,
+      "label": "Obtain 2 Crying Obsidian"
+    },
+    {
+      "id": "obtain_ender_pearls",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_pearl",
+      "count": 4,
+      "label": "Obtain 4 Ender Pearls"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -0.2,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "576DE6F4007815D7"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:first_netherite_upgrade",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "First Netherite Upgrade",
+  "subtitle": "Blackened alloy over diamond.",
+  "description": "Refine Ancient Debris into Netherite Scrap and forge your first Netherite Ingot.",
+  "icon": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "dependencies": [
+    "stillwatchingcore:ancient_debris_grind"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_ingot",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Netherite Ingot"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:netherite_scrap",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": -4.8,
+    "y": 1.0,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "609C7ABAADCF8FBF"
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cobblestone",
+    "minecraft:stone",
+    "minecraft:stone_bricks",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:cobbled_deepslate",
+    "minecraft:netherrack",
+    "minecraft:basalt",
+    "minecraft:blackstone"
+  ]
+}

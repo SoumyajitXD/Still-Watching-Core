@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:redstone_spark",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Redstone Spark",
+  "subtitle": "Power for doors, alarms, and traps.",
+  "description": "Gather 16 Redstone Dust and craft 2 Repeaters.",
+  "icon": {
+    "item": "minecraft:redstone"
+  },
+  "dependencies": [
+    "stillwatchingcore:storage_spine"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:redstone",
+      "count": 32,
+      "consume": false,
+      "label": "Possess 32x Redstone"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:redstone_torch",
+      "count": 1,
+      "label": "Craft 1x Redstone Torch"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:repeater",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:comparator",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -3.4,
+    "y": 2.8,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "78B4C0EAC06F9236"
+}

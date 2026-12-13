@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:piglin_barter_table",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Piglin Barter Table",
+  "subtitle": "Gold buys pearls, fire resistance, and silence.",
+  "description": "Prepare 16 Gold Ingots in a safe bartering bay.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/piglin_barter_table.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "collect_barter_gold",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:gold_ingot",
+      "count": 16,
+      "label": "Carry 16 Gold Ingots"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold_nuggets",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 4
+    },
+    {
+      "id": "xp_bonus",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "2B48A5F35F869B94"
+}

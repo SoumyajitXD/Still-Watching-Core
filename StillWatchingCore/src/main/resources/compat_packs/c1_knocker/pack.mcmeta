@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Still Watching Core Compat (C1): Removes invalid the_knocker:knife durability tag entry"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:beyond_the_island",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Beyond the Island",
+  "subtitle": "Nothing below you. Nothing ahead of you.",
+  "description": "Cross through the End Gateway and establish a foothold on the outer End islands.",
+  "icon": {
+    "item": "minecraft:chorus_flower"
+  },
+  "dependencies": [
+    "stillwatchingcore:gateway_jump"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:chorus_fruit",
+      "count": 4,
+      "consume": false,
+      "label": "Possess 4x Chorus Fruit"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ],
+  "layout": {
+    "x": 1.2,
+    "y": -3.1,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "72905A6ED2EFB8F8"
+}

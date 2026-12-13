@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ancient_debris_grind",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Ancient Debris Grind",
+  "subtitle": "A little fireproof material goes a long way.",
+  "description": "Have 8 Ancient Debris in your inventory at once. Acquiring and holding debris is tracked, not how it was mined.",
+  "icon": {
+    "item": "minecraft:ancient_debris"
+  },
+  "dependencies": [],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ancient_debris",
+      "count": 8,
+      "consume": false,
+      "label": "Possess 8 Ancient Debris"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:tnt",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -6.8,
+    "y": 1.0,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "3C3AE34DB8C8EC6C"
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:raid_champion",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Raid Champion",
+  "subtitle": "Hold the village line against the horn.",
+  "description": "Defeat an Illager Raid and claim a Totem of Undying.",
+  "icon": {
+    "item": "minecraft:totem_of_undying"
+  },
+  "dependencies": [],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:totem_of_undying",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Totem Of Undying"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald_block",
+      "count": 4
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    }
+  ],
+  "layout": {
+    "x": -3.8,
+    "y": 5.1,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "66A55FE263C4D531"
+}

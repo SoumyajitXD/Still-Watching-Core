@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:slow_falling_prep",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Slow Falling Prep",
+  "subtitle": "Gravity is the real boss of the End.",
+  "description": "Prepare Slow Falling potions or Ender Pearls before engaging the Dragon.",
+  "icon": {
+    "item": "minecraft:phantom_membrane"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_arrival"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "slow_falling_potions",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "potion": "minecraft:slow_falling",
+      "count": 3,
+      "label": "Possess 3 Potions of Slow Falling"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bow",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": -4.8,
+    "y": -3.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "6EEE0BC6F0B52017"
+}

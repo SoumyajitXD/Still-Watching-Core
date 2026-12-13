@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:crop_engine",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Crop Engine",
+  "subtitle": "Scavenging runs out. Farms don't.",
+  "description": "Harvest and store 64 qualifying crops (Wheat, Carrots, Potatoes, or Beetroots).",
+  "icon": {
+    "item": "minecraft:wheat"
+  },
+  "dependencies": [
+    "stillwatchingcore:bucket_supremacy"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "harvest_crops",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "stillwatchingcore:crops",
+      "count": 64,
+      "consume": false,
+      "label": "Possess 64 harvested crops"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bone_meal",
+      "count": 32
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -2.6,
+    "y": -3.9,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "29E41E6DEDFA1A26"
+}

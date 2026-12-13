@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:food_buffer",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Food Buffer",
+  "subtitle": "Starving in a sprint is a short story.",
+  "description": "Cook and carry at least 16 reliable cooked food items before your hunger bar betrays you.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/food_buffer.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:water_is_life"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "collect_cooked_food",
+      "type": "stillwatchingcore:inventory_count",
+      "item_tag": "stillwatchingcore:cooked_foods",
+      "count": 16,
+      "consume": false,
+      "label": "Possess 16 cooked food items"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:baked_potato",
+      "count": 16
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:fishing_rod",
+      "count": 1
+    }
+  ],
+  "layout": {
+    "x": -2.4,
+    "y": -1.3,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "58638C1EE1C73418"
+}

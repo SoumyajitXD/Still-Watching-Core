@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:dragon_cleared",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Dragon Cleared",
+  "subtitle": "Break the crystals. Silence the sky.",
+  "description": "Defeat the Ender Dragon ('Free the End').",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/dragon_cleared.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_arrival",
+    "stillwatchingcore:slow_falling_prep"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:end/kill_dragon",
+      "count": 1,
+      "label": "Defeat the Ender Dragon"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 16
+    },
+    {
+      "id": "reward_3",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": -2.8,
+    "y": -1.6,
+    "size": 1.65,
+    "style": "boss"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "5AB8D3F616ED5038"
+}

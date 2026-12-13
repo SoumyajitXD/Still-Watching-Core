@@ -1,0 +1,5138 @@
+[
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:barricade_protocol",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Barricade Protocol",
+    "subtitle": "One door is a trap. Two exits is a plan.",
+    "description": "After this dossier unlocks, place two doors and six torches or lanterns. Choose their positions carefully; the archive does not inspect your shelter.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/barricade_protocol.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:shelter_with_a_pulse"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "place_doors",
+        "type": "stillwatchingcore:place_block",
+        "block_tag": "minecraft:doors",
+        "count": 2,
+        "label": "Place 2 Doors"
+      },
+      {
+        "id": "place_lights",
+        "type": "stillwatchingcore:place_block",
+        "block_tag": "stillwatchingcore:light_sources",
+        "count": 6,
+        "label": "Place 6 Torches or Lanterns"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:oak_door",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 4.2,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "58D826A19D957B31"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:crafting_braincell",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Crafting Braincell",
+    "subtitle": "Four planks and a plan.",
+    "description": "Craft a Crafting Table. Keep it somewhere you can reach in a hurry when the sun drops.",
+    "icon": {
+      "item": "minecraft:crafting_table"
+    },
+    "dependencies": [
+      "stillwatchingcore:timber_protocol"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:crafting_table",
+        "count": 1,
+        "label": "Craft 1x Crafting Table"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:oak_planks",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "3DC935097B7237CE"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:emergency_rations",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Emergency Rations",
+    "subtitle": "Never leave shelter with empty pockets.",
+    "description": "Craft and pack 8 Bread as non-perishable emergency rations for sudden retreats.",
+    "icon": {
+      "item": "minecraft:bread"
+    },
+    "dependencies": [
+      "stillwatchingcore:food_buffer"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bread",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Bread"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:apple",
+        "count": 3
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "5D5C6BE935E50BB0"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:field_medic",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Field Medic",
+    "subtitle": "Limping back at two hearts is not a plan.",
+    "description": "Craft or secure at least 1 Golden Apple as an emergency field-medic reserve.",
+    "icon": {
+      "item": "minecraft:golden_apple"
+    },
+    "dependencies": [
+      "stillwatchingcore:emergency_rations"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "stock_golden_apple",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:golden_apple",
+        "count": 1,
+        "consume": false,
+        "label": "Carry a Golden Apple"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 2.0,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "781DDE160CF827AA"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:first_cave_run",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "First Cave Run",
+    "subtitle": "The surface isn't the only thing listening.",
+    "description": "Descend into a cave with torches, mine 16 Coal, and return alive. Confirm once you make it back out.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/first_cave_run.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:stone_upgrade",
+      "stillwatchingcore:torch_discipline"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "mine_coal_ore",
+        "type": "stillwatchingcore:break_block",
+        "block_tag": "minecraft:coal_ores",
+        "count": 4,
+        "label": "Mine 4 Coal Ore blocks"
+      },
+      {
+        "id": "collect_coal",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:coal",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16 Coal"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bread",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 2.7,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "5ADBD1DAD60EF34B"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:first_night_debrief",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "First Night Debrief",
+    "subtitle": "Dawn broke. You are still breathing.",
+    "description": "Complete your shelter, barricades, rations, and iron armor. Take stock of what survived the night before expanding into the Overworld.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/first_night_debrief.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:barricade_protocol",
+      "stillwatchingcore:iron_armor_check",
+      "stillwatchingcore:storage_with_standards"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "dawn_survive",
+        "type": "stillwatchingcore:survive",
+        "duration_ticks": 120,
+        "label": "Hold position for 6 seconds after prerequisites"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_ingot",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lantern",
+        "count": 4
+      },
+      {
+        "id": "reward_3",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 6
+      }
+    ],
+    "layout": {
+      "x": 6.8,
+      "y": -0.4,
+      "size": 2.0,
+      "style": "finale"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "37BF45307494AA91"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:food_buffer",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Food Buffer",
+    "subtitle": "Starving in a sprint is a short story.",
+    "description": "Cook and carry at least 16 reliable cooked food items before your hunger bar betrays you.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/food_buffer.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:water_is_life"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "collect_cooked_food",
+        "type": "stillwatchingcore:inventory_count",
+        "item_tag": "stillwatchingcore:cooked_foods",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16 cooked food items"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:baked_potato",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:fishing_rod",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "58638C1EE1C73418"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:furnace_first",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Furnace First",
+    "subtitle": "Smoke in the dark means heat—and attention.",
+    "description": "Craft a Furnace and smelt your first batch of food or ore. Warmth keeps you alive, even if light draws eyes.",
+    "icon": {
+      "item": "minecraft:furnace"
+    },
+    "dependencies": [
+      "stillwatchingcore:stone_upgrade"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_furnace",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:furnace",
+        "count": 1,
+        "label": "Craft a Furnace"
+      },
+      {
+        "id": "smelt_first_batch",
+        "type": "stillwatchingcore:smelt_item",
+        "any_item": true,
+        "count": 4,
+        "label": "Smelt 4 items in a Furnace"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:campfire",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 3.6,
+      "y": 0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "1E81DFF20BEB4E5F"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:hostile_contact",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Hostile Contact",
+    "subtitle": "First blood—hopefully theirs.",
+    "description": "Defeat 5 qualifying hostile entities in direct combat.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/hostile_contact.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_first_warning"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "defeat_hostiles",
+        "type": "stillwatchingcore:kill_entity",
+        "hostile_policy": true,
+        "count": 5,
+        "label": "Defeat 5 qualifying hostile mobs"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:string",
+        "count": 3
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 4.4,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "7D25959A2EBE2F30"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:iron_armor_check",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Iron Armor Check",
+    "subtitle": "Put steel between you and the teeth.",
+    "description": "Equip a full set of Iron Armor (Helmet, Chestplate, Leggings, Boots).",
+    "icon": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_tool_bench"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "equip_full_iron",
+        "type": "stillwatchingcore:equipment",
+        "equipment_slots": {
+          "HEAD": "minecraft:iron_helmet",
+          "CHEST": "minecraft:iron_chestplate",
+          "LEGS": "minecraft:iron_leggings",
+          "FEET": "minecraft:iron_boots"
+        },
+        "count": 1,
+        "label": "Equip all 4 Iron Armor pieces"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 4.5,
+      "y": 2.7,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "4E72B33E02831C3A"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:iron_starts_here",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Iron Starts Here",
+    "subtitle": "Grey ore, steady hands.",
+    "description": "Smelt 12 Iron Ingots. Iron turns desperate improvisation into real survival.",
+    "icon": {
+      "item": "minecraft:iron_ingot"
+    },
+    "dependencies": [
+      "stillwatchingcore:first_cave_run",
+      "stillwatchingcore:furnace_first"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:iron_ingot",
+        "count": 12,
+        "consume": false,
+        "label": "Possess 12x Iron Ingot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_ingot",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 0.2,
+      "y": 2.7,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "5C6F4763E2A08708"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:iron_tool_bench",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Iron Tool Bench",
+    "subtitle": "Tools that won't fail mid-breach.",
+    "description": "Craft an Iron Pickaxe, Iron Axe, and Iron Sword.",
+    "icon": {
+      "item": "minecraft:iron_pickaxe"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_starts_here"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:iron_pickaxe",
+        "count": 1,
+        "label": "Craft 1x Iron Pickaxe"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:iron_sword",
+        "count": 1,
+        "label": "Craft 1x Iron Sword"
+      },
+      {
+        "id": "obj_3",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:iron_axe",
+        "count": 1,
+        "label": "Craft 1x Iron Axe"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_ingot",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 24
+      }
+    ],
+    "layout": {
+      "x": 2.4,
+      "y": 2.7,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "5E672A6F27B21DED"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ranged_answer",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Ranged Answer",
+    "subtitle": "Keep distance between yourself and whatever moved.",
+    "description": "Craft a Bow and gather 32 Arrows for threats you would rather not meet at arm's length.",
+    "icon": {
+      "item": "minecraft:bow"
+    },
+    "dependencies": [
+      "stillwatchingcore:shield_online"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_bow",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:bow",
+        "count": 1,
+        "label": "Craft a Bow"
+      },
+      {
+        "id": "collect_arrows",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:arrow",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32 Arrows"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:string",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 2.4,
+      "y": 4.3,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "68D7A0F896339AE8"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:shelter_with_a_pulse",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Shelter With a Pulse",
+    "subtitle": "Four walls, a roof, and a locked door.",
+    "description": "Gather solid building blocks and craft a door so you can enclose a starter shelter before nightfall.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/shelter_with_a_pulse.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:spawnpoint_insurance"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_door",
+        "type": "stillwatchingcore:craft_item",
+        "item_tag": "minecraft:doors",
+        "count": 1,
+        "label": "Craft a Door"
+      },
+      {
+        "id": "gather_wall_blocks",
+        "type": "stillwatchingcore:inventory_count",
+        "item_tag": "stillwatchingcore:building_blocks",
+        "count": 32,
+        "consume": false,
+        "label": "Gather 32 solid building blocks"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glass",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 2.0,
+      "y": -3.2,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "65A40D6D02B2E9F7"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:shield_online",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Shield Online",
+    "subtitle": "Block first, ask questions never.",
+    "description": "Craft a Shield. Blocking a sudden ambush buys the second you need to escape.",
+    "icon": {
+      "item": "minecraft:shield"
+    },
+    "dependencies": [
+      "stillwatchingcore:hostile_contact",
+      "stillwatchingcore:iron_starts_here"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:shield",
+        "count": 1,
+        "label": "Craft 1x Shield"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 24
+      }
+    ],
+    "layout": {
+      "x": 0.2,
+      "y": 4.6,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "70D189624E62D932"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:something_is_outside",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Something Is Outside",
+    "subtitle": "Do not open the door just because it knocked.",
+    "description": "Face the darkness after sundown and eliminate at least 1 qualifying nocturnal hostile.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/something_is_outside.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:shield_online"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "night_hostile_kill",
+        "type": "stillwatchingcore:kill_entity",
+        "hostile_policy": true,
+        "night_only": true,
+        "count": 1,
+        "label": "Defeat a hostile threat at night"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_ingot",
+        "count": 4
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 4.5,
+      "y": 5.5,
+      "size": 1.15,
+      "style": "milestone"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "15B9AB5773D0CD0F"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:spawnpoint_insurance",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Spawnpoint Insurance",
+    "subtitle": "If you fall, wake up indoors.",
+    "description": "Craft and place a Bed of any color to anchor your spawnpoint before venturing out.",
+    "icon": {
+      "item": "minecraft:red_bed"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_light_stays_on"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "place_bed",
+        "type": "stillwatchingcore:place_block",
+        "block_tag": "minecraft:beds",
+        "count": 1,
+        "label": "Place a Bed of any color"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:white_wool",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:oak_planks",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "05A385F7509ECD41"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:stone_upgrade",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Stone Upgrade",
+    "subtitle": "Real stone, real edge.",
+    "description": "Collect Cobblestone and craft a Stone Pickaxe. The forest gets louder once you start digging.",
+    "icon": {
+      "item": "minecraft:stone_pickaxe"
+    },
+    "dependencies": [
+      "stillwatchingcore:wooden_tool_tax"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:cobblestone",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Cobblestone"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:stone_pickaxe",
+        "count": 1,
+        "label": "Craft 1x Stone Pickaxe"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:stone_sword",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 12
+      }
+    ],
+    "layout": {
+      "x": 1.8,
+      "y": 0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6389ED81776099CE"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:storage_with_standards",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Storage With Standards",
+    "subtitle": "Drop the panic-chest habit.",
+    "description": "Craft 2 Chests and organize your emergency supplies so you can grab gear without thinking.",
+    "icon": {
+      "item": "minecraft:chest"
+    },
+    "dependencies": [
+      "stillwatchingcore:field_medic",
+      "stillwatchingcore:crafting_braincell"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:chest",
+        "count": 2,
+        "label": "Craft 2x Chest"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:barrel",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:item_frame",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 4.2,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "5E50C08E66405F42"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:the_first_warning",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "The First Warning",
+    "subtitle": "You are not alone in these woods.",
+    "description": "Stay alive while you take stock. The archive credits 20 survival ticks at its next periodic check; use the time to scan for a retreat route.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/the_first_warning.png"
+    },
+    "dependencies": [],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "orient_in_world",
+        "type": "stillwatchingcore:survive",
+        "duration_ticks": 20,
+        "label": "Accumulate 20 sampled survival ticks"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 4
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bread",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": 0.0,
+      "size": 1.25,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "5D42A1217D835939"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:the_light_stays_on",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "The Light Stays On",
+    "subtitle": "You cannot see what is waiting in the dark. That does not mean it cannot see you.",
+    "description": "Craft at least 2 Lanterns (or establish bright perimeter lighting around your camp) so your safe zone never goes pitch-black.",
+    "icon": {
+      "item": "minecraft:lantern"
+    },
+    "dependencies": [
+      "stillwatchingcore:torch_discipline"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:lantern",
+        "count": 2,
+        "consume": false,
+        "label": "Possess 2x Lantern"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:coal",
+        "count": 6
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "023DB5386B336F7F"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:timber_protocol",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Timber Protocol",
+    "subtitle": "No wood, no shelter, no morning.",
+    "description": "Have 16 logs of any type in your inventory at once. Trees are your first lifeline; watch the treeline while gathering them.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/timber_protocol.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_first_warning"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "collect_logs",
+        "type": "stillwatchingcore:inventory_count",
+        "item_tag": "minecraft:logs",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16 logs of any type"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:stick",
+        "count": 12
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bread",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "76645DB2A44D8CCE"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:torch_discipline",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Torch Discipline",
+    "subtitle": "Push back the shadows.",
+    "description": "Craft 16 Torches. Darkness in Still Watching is never empty.",
+    "icon": {
+      "item": "minecraft:torch"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_first_warning"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_torches",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:torch",
+        "count": 16,
+        "label": "Craft 16 Torches"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lantern",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:coal",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "2267FC5AAE4A2F93"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:water_is_life",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Water Is Life",
+    "subtitle": "Hydration, fire control, and an emergency drop.",
+    "description": "Carry a Water Bucket near your camp so fire and steep drops aren't fatal.",
+    "icon": {
+      "item": "minecraft:water_bucket"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_first_warning"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obtain_water_bucket",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:water_bucket",
+        "count": 1,
+        "consume": false,
+        "label": "Carry a Water Bucket"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glass_bottle",
+        "count": 3
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:baked_potato",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "3FC04735247D533E"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:wooden_tool_tax",
+    "chapter": "stillwatchingcore:first_night_no_excuses",
+    "title": "Wooden Tool Tax",
+    "subtitle": "Temporary tools for a temporary shelter.",
+    "description": "Craft a Wooden Pickaxe and Wooden Axe. Replace them with stone before they snap in the dark.",
+    "icon": {
+      "item": "minecraft:wooden_pickaxe"
+    },
+    "dependencies": [
+      "stillwatchingcore:crafting_braincell"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:wooden_pickaxe",
+        "count": 1,
+        "label": "Craft 1x Wooden Pickaxe"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:wooden_axe",
+        "count": 1,
+        "label": "Craft 1x Wooden Axe"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:stick",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": 0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6091A0ABD11CC10E"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:anvil_authority",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Anvil Authority",
+    "subtitle": "Repair what keeps you alive.",
+    "description": "Craft and place an Anvil so your best gear can be repaired and combined.",
+    "icon": {
+      "item": "minecraft:anvil"
+    },
+    "dependencies": [
+      "stillwatchingcore:smelting_upgrade"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_anvil",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:anvil",
+        "count": 1,
+        "label": "Craft an Anvil"
+      },
+      {
+        "id": "use_anvil",
+        "type": "stillwatchingcore:interact_action",
+        "action": "anvil_use",
+        "count": 1,
+        "label": "Repair or combine an item on an Anvil"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 12
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:name_tag",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": -1.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "2DF915355B1A729B"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:book_materials",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Book Materials",
+    "subtitle": "Paper and leather for field records—and enchanting.",
+    "description": "Gather 16 Paper and 8 Leather to prepare books for enchanting and cartography.",
+    "icon": {
+      "item": "minecraft:bookshelf"
+    },
+    "dependencies": [
+      "stillwatchingcore:supply_chain_established"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:sugar_cane",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Sugar Cane"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:leather",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Leather"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:book",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:paper",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 4.6,
+      "y": -4.4,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "38BB0819D37D8DBC"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:bucket_supremacy",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Bucket Supremacy",
+    "subtitle": "Lava control, fall-save, and farm irrigation.",
+    "description": "Craft 2 Buckets. Never enter a deep ravine or cave system without water on your hotbar.",
+    "icon": {
+      "item": "minecraft:bucket"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_stockpile"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:bucket",
+        "count": 2,
+        "label": "Craft 2x Bucket"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:flint_and_steel",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:obsidian",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -2.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "1A1780547C8CBDE1"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:cartographers_nightmare",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Cartographer's Nightmare",
+    "subtitle": "The terrain remembers things the map doesn't show.",
+    "description": "Craft an Empty Map, chart unfamiliar Overworld terrain away from base, and mark at least one safe landmark.",
+    "icon": {
+      "item": "minecraft:filled_map"
+    },
+    "dependencies": [
+      "stillwatchingcore:navigation_tools"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:map",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Map"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:paper",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:compass",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 0.6,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "427EC568E52EF2CA"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:crop_engine",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Crop Engine",
+    "subtitle": "Scavenging runs out. Farms don't.",
+    "description": "Harvest and store 64 qualifying crops (Wheat, Carrots, Potatoes, or Beetroots).",
+    "icon": {
+      "item": "minecraft:wheat"
+    },
+    "dependencies": [
+      "stillwatchingcore:bucket_supremacy"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "harvest_crops",
+        "type": "stillwatchingcore:inventory_count",
+        "item_tag": "stillwatchingcore:crops",
+        "count": 64,
+        "consume": false,
+        "label": "Possess 64 harvested crops"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bone_meal",
+        "count": 32
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_carrot",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -2.6,
+      "y": -3.9,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "29E41E6DEDFA1A26"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:diamond_discovery",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Diamond Discovery",
+    "subtitle": "Deep-slate wealth, deep-cave risk.",
+    "description": "Mine or acquire 8 Diamonds from the deep Overworld.",
+    "icon": {
+      "item": "minecraft:diamond"
+    },
+    "dependencies": [
+      "stillwatchingcore:anvil_authority"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:diamond",
+        "count": 3,
+        "consume": false,
+        "label": "Possess 3x Diamond"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:obsidian",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 0.0,
+      "y": -1.0,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "77493C5F6372D69D"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:emerald_loop",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Emerald Loop",
+    "subtitle": "Turn surplus into gear.",
+    "description": "Complete villager trades and build a modest emerald reserve.",
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "dependencies": [
+      "stillwatchingcore:village_contact"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "villager_trades",
+        "type": "stillwatchingcore:interact_action",
+        "action": "villager_trade",
+        "count": 5,
+        "label": "Complete 5 Villager trades"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 4.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "33D7D7D918815B70"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:emergency_outpost",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Emergency Outpost",
+    "subtitle": "Never be more than half a day's sprint from locked walls.",
+    "description": "Build a secondary fortified safehouse far from your main base, stocked with a spare bed, chest, and emergency food.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/emergency_outpost.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:redstone_spark",
+      "stillwatchingcore:the_watchtower"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "place_outpost_chest",
+        "type": "stillwatchingcore:place_block",
+        "block": "minecraft:chest",
+        "count": 1,
+        "label": "Place a supply Chest"
+      },
+      {
+        "id": "carry_outpost_bread",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bread",
+        "count": 16,
+        "label": "Carry 16 Bread"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 6
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": 2.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "113E6D9EC4C014B7"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:evidence_locker",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Evidence Locker",
+    "subtitle": "Log what you find out there before no one believes you.",
+    "description": "Collect 4 Bones, 4 Spider Eyes, and 1 Name Tag (or modded field evidence/photos) and archive them in your base.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/evidence_locker.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_watchtower"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bone",
+        "count": 4,
+        "consume": false,
+        "label": "Possess 4x Bone"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:spider_eye",
+        "count": 4,
+        "consume": false,
+        "label": "Possess 4x Spider Eye"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:writable_book",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald",
+        "count": 3
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": 0.6,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "7275F8759AEB1A29"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:hostile_territory",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Hostile Territory",
+    "subtitle": "Abandoned structures rarely stay abandoned.",
+    "description": "Push into hostile territory and eliminate 10 qualifying hostile entities.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/hostile_territory.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:mob_drop_supply",
+      "stillwatchingcore:emerald_loop"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "clear_hostiles",
+        "type": "stillwatchingcore:kill_entity",
+        "hostile_policy": true,
+        "count": 10,
+        "label": "Eliminate 10 qualifying hostile mobs"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": 4.5,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "2ED65CE9357E5019"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:iron_stockpile",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Iron Stockpile",
+    "subtitle": "Infrastructure runs on iron.",
+    "description": "Stockpile 32 Iron Ingots to fund tools, rails, hoppers, and perimeter defenses.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/iron_stockpile.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:first_night_debrief"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:iron_ingot",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Iron Ingot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:hopper",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": 0.0,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "1B2A2FB729FEB88C"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:mob_drop_supply",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Mob Drop Supply",
+    "subtitle": "Bones, string, and gunpowder.",
+    "description": "Collect 8 Bones, 8 String, and 8 Gunpowder from Overworld threats.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/mob_drop_supply.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:navigation_tools"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bone",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Bone"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:string",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x String"
+      },
+      {
+        "id": "obj_3",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:gunpowder",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Gunpowder"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bone_meal",
+        "count": 24
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 24
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": 3.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "2F400FCEB3713377"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:navigation_tools",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Navigation Tools",
+    "subtitle": "Getting lost at dusk is a death sentence.",
+    "description": "Craft a Compass and a Clock so you always know home direction and daylight.",
+    "icon": {
+      "item": "minecraft:compass"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_stockpile"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:compass",
+        "count": 1,
+        "label": "Craft 1x Compass"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:map",
+        "count": 1,
+        "label": "Craft 1x Map"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:paper",
+        "count": 24
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 0.9,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "4A64FD28A904A1E0"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:nether_check_in",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Nether Check-In",
+    "subtitle": "Step through the violet static—and come back.",
+    "description": "Enter the Nether and confirm you survived the crossing.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/nether_check_in.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:nether_entry_kit"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "enter_nether",
+        "type": "stillwatchingcore:visit_dimension",
+        "dimension": "minecraft:the_nether",
+        "count": 1,
+        "label": "Enter the Nether"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cobblestone",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 7.0,
+      "y": -2.1,
+      "size": 2.0,
+      "style": "finale"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "05BF75D5C3C9D986"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:nether_entry_kit",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Nether Entry Kit",
+    "subtitle": "Check your pockets twice before lighting the frame.",
+    "description": "Assemble a Shield, Flint and Steel, 16 Cooked Beef, and 32 Cobblestone before lighting the portal.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/nether_entry_kit.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:portal_materials",
+      "stillwatchingcore:supply_chain_established"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "has_shield",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:shield",
+        "count": 1,
+        "label": "Carry a Shield"
+      },
+      {
+        "id": "has_flint_and_steel",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:flint_and_steel",
+        "count": 1,
+        "label": "Carry Flint and Steel"
+      },
+      {
+        "id": "has_cooked_beef",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:cooked_beef",
+        "count": 16,
+        "label": "Carry 16 Cooked Beef"
+      },
+      {
+        "id": "has_cobblestone",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:cobblestone",
+        "count": 32,
+        "label": "Carry 32 Cobblestone"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:magma_cream",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cobblestone",
+        "count": 32
+      }
+    ],
+    "layout": {
+      "x": 4.5,
+      "y": -2.1,
+      "size": 1.45,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "718D6C25E5DE6246"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:night_patrol",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Night Patrol",
+    "subtitle": "Walk the dark voluntarily—just once—and make it back.",
+    "description": "Complete a nocturnal patrol: eliminate 5 qualifying hostile mobs during nighttime.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/night_patrol.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:hostile_territory"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "night_patrol_kills",
+        "type": "stillwatchingcore:kill_entity",
+        "hostile_policy": true,
+        "night_only": true,
+        "count": 5,
+        "label": "Eliminate 5 hostile mobs during night"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 4.6,
+      "y": 4.5,
+      "size": 1.15,
+      "style": "milestone"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "16DD92B2EE3D67EE"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:portal_materials",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Portal Materials",
+    "subtitle": "Ten blocks of volcanic glass.",
+    "description": "Harvest 10 Obsidian. You are building a door to somewhere much worse.",
+    "icon": {
+      "item": "minecraft:obsidian"
+    },
+    "dependencies": [
+      "stillwatchingcore:diamond_discovery",
+      "stillwatchingcore:bucket_supremacy"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:obsidian",
+        "count": 10,
+        "consume": false,
+        "label": "Possess 10x Obsidian"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:flint_and_steel",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": -1.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "7B4A31A5F2D8DE16"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:rail_starter",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Rail Starter",
+    "subtitle": "Move haul fast between mines and base.",
+    "description": "Craft 16 Rails and a Minecart for subterranean or outpost transit.",
+    "icon": {
+      "item": "minecraft:rail"
+    },
+    "dependencies": [
+      "stillwatchingcore:redstone_spark"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:minecart",
+        "count": 1,
+        "label": "Craft 1x Minecart"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:rail",
+        "count": 32,
+        "label": "Craft 32x Rail"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:powered_rail",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:redstone_block",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -1.4,
+      "y": 1.8,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "2E8422FC747A52FB"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ranch_starter",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Ranch Starter",
+    "subtitle": "Leather, wool, and steady protein.",
+    "description": "Fence off a pen and breed your first pair of livestock so your food supply never relies on luck.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/ranch_starter.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:crop_engine"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:husbandry/breed_an_animal",
+        "count": 1,
+        "label": "Complete advancement minecraft:husbandry/breed_an_animal"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lead",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:wheat",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -3.9,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "4C365105DE841572"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:redstone_spark",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Redstone Spark",
+    "subtitle": "Power for doors, alarms, and traps.",
+    "description": "Gather 16 Redstone Dust and craft 2 Repeaters.",
+    "icon": {
+      "item": "minecraft:redstone"
+    },
+    "dependencies": [
+      "stillwatchingcore:storage_spine"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:redstone",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Redstone"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:redstone_torch",
+        "count": 1,
+        "label": "Craft 1x Redstone Torch"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:repeater",
+        "count": 4
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:comparator",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -3.4,
+      "y": 2.8,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "78B4C0EAC06F9236"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:smelting_upgrade",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Smelting Upgrade",
+    "subtitle": "Faster ore processing, less time waiting in the dark.",
+    "description": "Craft a Blast Furnace and a Smoker to speed up ore and ration processing.",
+    "icon": {
+      "item": "minecraft:blast_furnace"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_stockpile"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:blast_furnace",
+        "count": 1,
+        "label": "Craft 1x Blast Furnace"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:smoker",
+        "count": 1,
+        "label": "Craft 1x Smoker"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:coal",
+        "count": 24
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_nugget",
+        "count": 24
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -0.8,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "70705E2BB3493E80"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:storage_spine",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Storage Spine",
+    "subtitle": "Sort your gear before you need it in a panic.",
+    "description": "Craft 8 Chests and 4 Hoppers to build an organized base storage spine.",
+    "icon": {
+      "item": "minecraft:barrel"
+    },
+    "dependencies": [
+      "stillwatchingcore:iron_stockpile"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:chest",
+        "count": 8,
+        "label": "Craft 8x Chest"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:craft_item",
+        "item": "minecraft:barrel",
+        "count": 4,
+        "label": "Craft 4x Barrel"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:hopper",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:item_frame",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -5.4,
+      "y": 2.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "69F33A1C12E659D6"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:supply_chain_established",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Supply Chain Established",
+    "subtitle": "Steady food, steady leather, zero starvation.",
+    "description": "Stockpile 16 Bread and 8 Leather from your farms and ranches to sustain long expeditions.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/supply_chain_established.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:ranch_starter"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bread",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Bread"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:leather",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Leather"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_carrot",
+        "count": 6
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": -3.9,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "62226E869F13551D"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:the_watchtower",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "The Watchtower",
+    "subtitle": "High ground sees the silhouette before it reaches your door.",
+    "description": "Gather 16 Ladders and place 8 Torches or Lanterns to establish an elevated perimeter lookout.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/the_watchtower.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:cartographers_nightmare"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "gather_ladders",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ladder",
+        "count": 16,
+        "label": "Carry 16 Ladders"
+      },
+      {
+        "id": "place_watchtower_lights",
+        "type": "stillwatchingcore:place_block",
+        "block_tag": "stillwatchingcore:light_sources",
+        "count": 8,
+        "label": "Place 8 perimeter light sources"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:spyglass",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lantern",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 0.0,
+      "y": 0.7,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "3A801A3DB80A3642"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:village_contact",
+    "chapter": "stillwatchingcore:overworld_control_room",
+    "title": "Village Contact",
+    "subtitle": "Survivors—or at least trading partners.",
+    "description": "Locate a Village and complete your first trade with a villager.",
+    "icon": {
+      "item": "minecraft:bell"
+    },
+    "dependencies": [
+      "stillwatchingcore:navigation_tools"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:adventure/trade",
+        "count": 1,
+        "label": "Complete advancement minecraft:adventure/trade"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bread",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 4.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "0EE858E891F0CBFE"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:awkward_chemistry",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Awkward Chemistry",
+    "subtitle": "Bubble, simmer, survive.",
+    "description": "Set up a Brewing Stand and brew your first potion.",
+    "icon": {
+      "item": "minecraft:brewing_stand"
+    },
+    "dependencies": [
+      "stillwatchingcore:blaze_breaker",
+      "stillwatchingcore:nether_wart_run"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:nether/brew_potion",
+        "count": 1,
+        "label": "Brew a potion"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glowstone_dust",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:redstone",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 0.2,
+      "y": 4.7,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "4E07CC93AA276329"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:bastion_recon",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Bastion Recon",
+    "subtitle": "Brutes hit harder than anything in the Overworld.",
+    "description": "Locate and enter a Bastion Remnant. Brutes hit harder than anything in the Overworld—escape with your life.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/bastion_recon.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:piglin_business"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:nether/find_bastion",
+        "count": 1,
+        "label": "Complete advancement minecraft:nether/find_bastion"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ancient_debris",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 1.4,
+      "y": -1.6,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "05B9ABBCC4CB23B3"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:blaze_breaker",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Blaze Breaker",
+    "subtitle": "Fuel for brewing, powder for eyes.",
+    "description": "Collect 8 Blaze Rods from Fortress Blazes.",
+    "icon": {
+      "item": "minecraft:blaze_rod"
+    },
+    "dependencies": [
+      "stillwatchingcore:fortress_reconnaissance"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:blaze_rod",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Blaze Rod"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:brewing_stand",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glass_bottle",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 0.0,
+      "y": 1.5,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "3D73AC411B2C0841"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:bookshelf_ring",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Bookshelf Ring",
+    "subtitle": "Fifteen shelves for full-power glyphs.",
+    "description": "Craft 15 Bookshelves and arrange them around your Enchanting Table for full-power glyphs.",
+    "icon": {
+      "item": "minecraft:book"
+    },
+    "dependencies": [
+      "stillwatchingcore:enchanting_table_online"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:bookshelf",
+        "count": 15,
+        "consume": false,
+        "label": "Possess 15x Bookshelf"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lapis_lazuli",
+        "count": 32
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:leather",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 4.0,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "532F6FD7728DD2C6"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:emergency_extraction",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Emergency Extraction",
+    "subtitle": "A successful expedition is one you return from.",
+    "description": "Carry a backup Flint and Steel, 4 Ender Pearls, and marked return breadcrumbs—then extract back to the Overworld alive.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/emergency_extraction.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_other_side_is_worse"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:flint_and_steel",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Flint And Steel"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ender_pearl",
+        "count": 4,
+        "consume": false,
+        "label": "Possess 4x Ender Pearl"
+      },
+      {
+        "id": "obj_3",
+        "type": "stillwatchingcore:visit_dimension",
+        "dimension": "minecraft:overworld",
+        "count": 1,
+        "label": "Visit minecraft:overworld"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_carrot",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 2.2,
+      "y": -3.2,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "0D8C809823289EF8"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:enchanting_table_online",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Enchanting Table Online",
+    "subtitle": "Obsidian, diamonds, and a book.",
+    "description": "Craft an Enchanting Table from Obsidian, Diamonds, and a Book.",
+    "icon": {
+      "item": "minecraft:enchanting_table"
+    },
+    "dependencies": [
+      "stillwatchingcore:nether_samples"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:enchanting_table",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Enchanting Table"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lapis_lazuli",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:book",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 4.0,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "3444F17AFEB8DE2D"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:eye_factory",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Eye Factory",
+    "subtitle": "Twelve eyes to wake a buried ring.",
+    "description": "Craft at least 12 Eyes of Ender from Blaze Powder and Ender Pearls.",
+    "icon": {
+      "item": "minecraft:ender_eye"
+    },
+    "dependencies": [
+      "stillwatchingcore:blaze_breaker",
+      "stillwatchingcore:emergency_extraction"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ender_eye",
+        "count": 12,
+        "consume": false,
+        "label": "Possess 12x Ender Eye"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_chest",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 2.8,
+      "y": 1.4,
+      "size": 1.45,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "2293986A5CFEAF63"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:fireproof_planning",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Fireproof Planning",
+    "subtitle": "Eight minutes of not burning to death.",
+    "description": "Brew Fire Resistance potions and keep one on your hotbar.",
+    "icon": {
+      "item": "minecraft:magma_cream"
+    },
+    "dependencies": [
+      "stillwatchingcore:awkward_chemistry"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "craft_fire_res",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:potion",
+        "potion": "minecraft:fire_resistance",
+        "count": 3,
+        "label": "Possess 3 Potions of Fire Resistance"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 2.6,
+      "y": 4.7,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "30829C593B7E132E"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:first_real_enchant",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "First Real Enchant",
+    "subtitle": "Protection and sharpness save lives.",
+    "description": "Apply an enchantment to your gear at the Enchanting Table.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/first_real_enchant.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:bookshelf_ring"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:story/enchant_item",
+        "count": 1,
+        "label": "Complete advancement minecraft:story/enchant_item"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 24
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:anvil",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": 5.7,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "4FBDF181F570425E"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:fortress_found",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Fortress Found",
+    "subtitle": "Black brick rising out of the ash.",
+    "description": "Locate a Nether Fortress and step inside its brick halls to mark it on your log.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/fortress_found.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:gold_dress_code"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:nether/find_fortress",
+        "count": 1,
+        "label": "Complete advancement minecraft:nether/find_fortress"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -3.8,
+      "y": 1.8,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "26699297F4909AC9"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:fortress_reconnaissance",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Fortress Reconnaissance",
+    "subtitle": "Narrow bridges, Wither Skeletons, and fire in the ceiling.",
+    "description": "Breach the Nether Fortress interior, block off dangerous intersections, and survive the initial Wither Skeleton & Blaze patrols.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/fortress_reconnaissance.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:fortress_found"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "kill_fortress_mobs",
+        "type": "stillwatchingcore:kill_entity",
+        "entities": [
+          "minecraft:blaze",
+          "minecraft:wither_skeleton"
+        ],
+        "count": 5,
+        "label": "Defeat 5 Blazes or Wither Skeletons"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cooked_beef",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -2.0,
+      "y": 1.5,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "332A51320128AD82"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ghast_tear_claim",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Ghast Tear Claim",
+    "subtitle": "Return to sender, or precision archery.",
+    "description": "Collect a Ghast Tear from the Nether skies.",
+    "icon": {
+      "item": "minecraft:ghast_tear"
+    },
+    "dependencies": [
+      "stillwatchingcore:gold_dress_code"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ghast_tear",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Ghast Tear"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 24
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -1.5,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "76BB868A2A7913CF"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:gold_dress_code",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Gold Dress Code",
+    "subtitle": "Piglins respect shiny metal more than your life.",
+    "description": "Wear at least one piece of Gold Armor before wandering Nether wastes.",
+    "icon": {
+      "item": "minecraft:golden_helmet"
+    },
+    "dependencies": [
+      "stillwatchingcore:nether_check_in"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "equip_gold_armor",
+        "type": "stillwatchingcore:equipment",
+        "slot": "ANY_ARMOR",
+        "item_tag": "stillwatchingcore:gold_armor",
+        "count": 1,
+        "label": "Equip any piece of Gold Armor"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 12
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": 0.0,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "0D3F546FD4865B8A"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:heat_management",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Heat Management",
+    "subtitle": "The air itself wants your armor melted.",
+    "description": "Gather 4 Magma Cream and 32 Cobblestone to prepare fire-proofing supplies and safe lava-bridging material.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/heat_management.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:portal_bunker"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:magma_cream",
+        "count": 4,
+        "consume": false,
+        "label": "Possess 4x Magma Cream"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:cobblestone",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Cobblestone"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "4052506C03B41CA0"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:infernal_supply_cache",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Infernal Supply Cache",
+    "subtitle": "Stock the forward chests before pushing deeper.",
+    "description": "Gather 16 Crimson or Warped Planks (or Nether-sourced building blocks) and 8 Soul Torches for your Nether cache.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/infernal_supply_cache.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:piglin_business"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:soul_torch",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Soul Torch"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:obsidian",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 1.8,
+      "y": -0.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "69B2E4D1809A47DC"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:nether_samples",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Nether Samples",
+    "subtitle": "Quartz and glowstone for comparators and light.",
+    "description": "Collect 16 Nether Quartz and 8 Glowstone Dust.",
+    "icon": {
+      "item": "minecraft:quartz"
+    },
+    "dependencies": [
+      "stillwatchingcore:gold_dress_code"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherrack",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Netherrack"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:quartz",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Quartz"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:fire_charge",
+        "count": 12
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": 0.4,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "1179E786EE6A9F82"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:nether_wart_run",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Nether Wart Run",
+    "subtitle": "The red root of every real potion.",
+    "description": "Harvest 8 Nether Wart from a Fortress stairwell.",
+    "icon": {
+      "item": "minecraft:nether_wart"
+    },
+    "dependencies": [
+      "stillwatchingcore:fortress_reconnaissance"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:nether_wart",
+        "count": 16,
+        "consume": false,
+        "label": "Possess 16x Nether Wart"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:blaze_powder",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:soul_sand",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -0.8,
+      "y": 3.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "38CBD899E9048F39"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:piglin_barter_table",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Piglin Barter Table",
+    "subtitle": "Gold buys pearls, fire resistance, and silence.",
+    "description": "Prepare 16 Gold Ingots in a safe bartering bay.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/piglin_barter_table.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:nether_samples"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "collect_barter_gold",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:gold_ingot",
+        "count": 16,
+        "label": "Carry 16 Gold Ingots"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "gold_nuggets",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 4
+      },
+      {
+        "id": "xp_bonus",
+        "type": "stillwatchingcore:xp_points",
+        "amount": 50
+      }
+    ],
+    "layout": {
+      "x": -2.4,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "2B48A5F35F869B94"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:piglin_business",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Piglin Business",
+    "subtitle": "Keep your gold armor on and your sword sheathed.",
+    "description": "Complete bartering runs with Piglins until you have secured at least 4 Ender Pearls and 4 Obsidian from trade.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/piglin_business.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:piglin_barter_table"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obtain_crying_obsidian",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:crying_obsidian",
+        "count": 2,
+        "label": "Obtain 2 Crying Obsidian"
+      },
+      {
+        "id": "obtain_ender_pearls",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ender_pearl",
+        "count": 4,
+        "label": "Obtain 4 Ender Pearls"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -1.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "576DE6F4007815D7"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:portal_bunker",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Portal Bunker",
+    "subtitle": "Protect the only door home.",
+    "description": "Reinforce your Nether portal landing with at least 16 Cobblestone or Stone-type blocks in the Nether.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/portal_bunker.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:gold_dress_code"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "place_nether_bunker",
+        "type": "stillwatchingcore:place_block",
+        "block_tag": "stillwatchingcore:non_flammable_blocks",
+        "dimension": "minecraft:the_nether",
+        "count": 16,
+        "label": "Place 16 blast-resistant blocks in the Nether"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cobblestone",
+        "count": 48
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -4.6,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "771A542ED0577ACC"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:respawn_anchor_setup",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Respawn Anchor Setup",
+    "subtitle": "Insurance in a dimension that hates beds.",
+    "description": "Craft, place, and charge a Respawn Anchor with Glowstone for deep Nether operations.",
+    "icon": {
+      "item": "minecraft:respawn_anchor"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_other_side_is_worse"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:nether/charge_respawn_anchor",
+        "count": 1,
+        "label": "Complete advancement minecraft:nether/charge_respawn_anchor"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:crying_obsidian",
+        "count": 6
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glowstone_dust",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -4.8,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6682CACA1E577F68"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:return_from_hell",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Return From Hell",
+    "subtitle": "You went into the furnace and came out with the keys.",
+    "description": "Complete your Nether logistics: Fire Resistance ready, extraction kit proven, and Eyes of Ender forged.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/return_from_hell.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:fireproof_planning",
+      "stillwatchingcore:emergency_extraction",
+      "stillwatchingcore:eye_factory"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "return_overworld",
+        "type": "stillwatchingcore:visit_dimension",
+        "dimension": "minecraft:overworld",
+        "count": 1,
+        "label": "Return to the Overworld"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 3
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 5.2,
+      "y": -2.2,
+      "size": 1.45,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "6ECE87FDB11C1067"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:stronghold_breach",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Stronghold Breach",
+    "subtitle": "Follow the eyes underground until the stone turns old.",
+    "description": "Locate the Stronghold and unlock the 'Eye Spy' advancement.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/stronghold_breach.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:eye_factory",
+      "stillwatchingcore:return_from_hell"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:story/follow_ender_eye",
+        "count": 1,
+        "label": "Complete advancement minecraft:story/follow_ender_eye"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_carrot",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 7.0,
+      "y": 0.4,
+      "size": 2.0,
+      "style": "finale"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "5D65A303AFBC4DD4"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:the_other_side_is_worse",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "The Other Side Is Worse",
+    "subtitle": "Your portal bunker is too far when a Ghast spots you.",
+    "description": "Construct a forward Nether waystation along your expedition route with blast-resistant walls, chests, and clear path markers.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/the_other_side_is_worse.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:heat_management"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "place_nether_chest",
+        "type": "stillwatchingcore:place_block",
+        "block": "minecraft:chest",
+        "dimension": "minecraft:the_nether",
+        "count": 1,
+        "label": "Place a Chest in the Nether"
+      },
+      {
+        "id": "carry_nether_stone",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:cobblestone",
+        "count": 32,
+        "label": "Carry 32 Cobblestone"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:cobblestone",
+        "count": 32
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:torch",
+        "count": 12
+      }
+    ],
+    "layout": {
+      "x": -0.2,
+      "y": -3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "01F16C3BECD021C4"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:wart_farm_online",
+    "chapter": "stillwatchingcore:nether_logistics_department",
+    "title": "Wart Farm Online",
+    "subtitle": "Never raid a fortress twice just for wart.",
+    "description": "Plant a Soul Sand Nether Wart patch inside a safe base.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/wart_farm_online.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:nether_wart_run"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "harvest_nether_wart",
+        "type": "stillwatchingcore:break_block",
+        "block": "minecraft:nether_wart",
+        "count": 16,
+        "label": "Harvest 16 Nether Wart"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:glass_bottle",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:blaze_powder",
+        "count": 12
+      }
+    ],
+    "layout": {
+      "x": 1.6,
+      "y": 3.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "08F8D7FD0036A7C1"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ancient_debris_grind",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Ancient Debris Grind",
+    "subtitle": "A little fireproof material goes a long way.",
+    "description": "Have 8 Ancient Debris in your inventory at once. Acquiring and holding debris is tracked, not how it was mined.",
+    "icon": {
+      "item": "minecraft:ancient_debris"
+    },
+    "dependencies": [],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ancient_debris",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8 Ancient Debris"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:tnt",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gold_ingot",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": 1.0,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "3C3AE34DB8C8EC6C"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:beacon_online",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Beacon Online",
+    "subtitle": "A pillar of light visible from the treeline.",
+    "description": "Construct a Pyramid base and activate a Beacon to claim permanent area buffs.",
+    "icon": {
+      "item": "minecraft:beacon"
+    },
+    "dependencies": [
+      "stillwatchingcore:wither_down"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:nether/create_beacon",
+        "count": 1,
+        "label": "Complete advancement minecraft:nether/create_beacon"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_block",
+        "count": 4
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald_block",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -1.8,
+      "y": 5.0,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "4FEFBE429266F3C8"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:beyond_the_island",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Beyond the Island",
+    "subtitle": "Nothing below you. Nothing ahead of you.",
+    "description": "Cross through the End Gateway and establish a foothold on the outer End islands.",
+    "icon": {
+      "item": "minecraft:chorus_flower"
+    },
+    "dependencies": [
+      "stillwatchingcore:gateway_jump"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:chorus_fruit",
+        "count": 4,
+        "consume": false,
+        "label": "Possess 4x Chorus Fruit"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 1.2,
+      "y": -3.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "72905A6ED2EFB8F8"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:dragon_cleared",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Dragon Cleared",
+    "subtitle": "Break the crystals. Silence the sky.",
+    "description": "Defeat the Ender Dragon ('Free the End').",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/dragon_cleared.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:end_arrival",
+      "stillwatchingcore:slow_falling_prep"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:end/kill_dragon",
+        "count": 1,
+        "label": "Complete advancement minecraft:end/kill_dragon"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 16
+      },
+      {
+        "id": "reward_3",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -2.8,
+      "y": -1.6,
+      "size": 1.65,
+      "style": "boss"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "5AB8D3F616ED5038"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:elytra_acquired",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Elytra Acquired",
+    "subtitle": "Wings above the abyss.",
+    "description": "Claim an Elytra from an End Ship.",
+    "icon": {
+      "item": "minecraft:elytra"
+    },
+    "dependencies": [
+      "stillwatchingcore:shulker_shell_payday",
+      "stillwatchingcore:void_logistics"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:elytra",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Elytra"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:firework_rocket",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:phantom_membrane",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 5.2,
+      "y": -1.1,
+      "size": 1.45,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "29214910B15F2175"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ender_chest_network",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Ender Chest Network",
+    "subtitle": "Keep your lifeline across dimensions.",
+    "description": "Craft 2 Ender Chests so your critical supplies are accessible at both base and expedition camps.",
+    "icon": {
+      "item": "minecraft:ender_chest"
+    },
+    "dependencies": [
+      "stillwatchingcore:elytra_acquired"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ender_chest",
+        "count": 2,
+        "consume": false,
+        "label": "Possess 2x Ender Chest"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:obsidian",
+        "count": 8
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:blaze_powder",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 7.2,
+      "y": -0.9,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "7029F27C58E2DCC8"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:end_arrival",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "End Arrival",
+    "subtitle": "No sky, no horizon, no way back until she falls.",
+    "description": "Step into the End dimension.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/end_arrival.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:stronghold_breach"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:visit_dimension",
+        "dimension": "minecraft:the_end",
+        "count": 1,
+        "label": "Visit minecraft:the_end"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:end_stone",
+        "count": 32
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:chorus_fruit",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": -1.6,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "19775DE8E5F0A88C"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:end_city_hunt",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "End City Hunt",
+    "subtitle": "Purpur towers floating over nothing.",
+    "description": "Spot and approach an End City in the outer islands.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/end_city_hunt.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:beyond_the_island"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "find_end_city",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:end/find_end_city",
+        "count": 1,
+        "label": "Discover an End City"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "xp_bonus",
+        "type": "stillwatchingcore:xp_points",
+        "amount": 100
+      },
+      {
+        "id": "rocket_assist",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:firework_rocket",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 3.2,
+      "y": -3.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "0D029ABE5252B90F"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:eye_of_the_abyss",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Eye of the Abyss",
+    "subtitle": "Stare back into the void long enough and something blinks.",
+    "description": "Complete an optional deep-void exploration or high-altitude Elytra flight over the outer End.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/eye_of_the_abyss.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:elytra_acquired"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "end_expedition_dim",
+        "type": "stillwatchingcore:visit_dimension",
+        "dimension": "minecraft:the_end",
+        "count": 1,
+        "label": "Venture into The End"
+      },
+      {
+        "id": "end_chorus_harvest",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:chorus_fruit",
+        "count": 16,
+        "label": "Carry 16 Chorus Fruit"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:shulker_shell",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": 7.2,
+      "y": 0.7,
+      "size": 1.15,
+      "style": "milestone"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "093901449D6F084F"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:first_netherite_upgrade",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "First Netherite Upgrade",
+    "subtitle": "Blackened alloy over diamond.",
+    "description": "Refine Ancient Debris into Netherite Scrap and forge your first Netherite Ingot.",
+    "icon": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "dependencies": [
+      "stillwatchingcore:ancient_debris_grind"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherite_ingot",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Netherite Ingot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 2
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:netherite_scrap",
+        "count": 4
+      }
+    ],
+    "layout": {
+      "x": -4.8,
+      "y": 1.0,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "609C7ABAADCF8FBF"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:full_netherite_armor",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Full Netherite Armor",
+    "subtitle": "Built to outlast anything watching.",
+    "description": "Equip a complete set of Netherite Armor.",
+    "icon": {
+      "item": "minecraft:netherite_chestplate"
+    },
+    "dependencies": [
+      "stillwatchingcore:first_netherite_upgrade"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherite_helmet",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Netherite Helmet"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherite_chestplate",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Netherite Chestplate"
+      },
+      {
+        "id": "obj_3",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherite_leggings",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Netherite Leggings"
+      },
+      {
+        "id": "obj_4",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:netherite_boots",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Netherite Boots"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 3
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 64
+      }
+    ],
+    "layout": {
+      "x": -2.8,
+      "y": 1.0,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "186754E8CA7DEB55"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:gateway_jump",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Gateway Jump",
+    "subtitle": "An Ender Pearl into the void-light.",
+    "description": "Enter an End Gateway ('Remote Getaway') to reach the outer islands.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/gateway_jump.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:dragon_cleared"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:advancement",
+        "advancement": "minecraft:end/enter_end_gateway",
+        "count": 1,
+        "label": "Complete advancement minecraft:end/enter_end_gateway"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:chorus_fruit",
+        "count": 32
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:end_stone",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": -0.6,
+      "y": -1.6,
+      "size": 1.2,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "29F7E5D41D1CF103"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:nothing_left_to_fear",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Nothing Left to Fear",
+    "subtitle": "You stopped hiding behind wooden doors.",
+    "description": "Complete an endgame combat trial: survive a full night or apex threat in full Netherite without retreating.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/nothing_left_to_fear.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:full_netherite_armor",
+      "stillwatchingcore:wither_down"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "netherite_equipped",
+        "type": "stillwatchingcore:equipment",
+        "equipment_slots": {
+          "HEAD": "minecraft:netherite_helmet",
+          "CHEST": "minecraft:netherite_chestplate",
+          "LEGS": "minecraft:netherite_leggings",
+          "FEET": "minecraft:netherite_boots"
+        },
+        "count": 1,
+        "label": "Equip full Netherite Armor"
+      },
+      {
+        "id": "apex_kills",
+        "type": "stillwatchingcore:kill_entity",
+        "hostile_policy": true,
+        "count": 10,
+        "label": "Defeat 10 qualifying hostile mobs"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 1.4,
+      "y": 2.8,
+      "size": 1.65,
+      "style": "boss"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "105FA6C0BF9B2D62"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:ocean_monument_raid",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Ocean Monument Raid",
+    "subtitle": "Prismarine halls beneath crushing water.",
+    "description": "Clear an Ocean Monument and collect Prismarine Shards and Sponge.",
+    "icon": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "dependencies": [],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:sponge",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Sponge"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:prismarine_shard",
+        "count": 32,
+        "consume": false,
+        "label": "Possess 32x Prismarine Shard"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:sea_lantern",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:prismarine",
+        "count": 64
+      }
+    ],
+    "layout": {
+      "x": -5.8,
+      "y": 5.1,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "685DEC510B9AA96C"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:raid_champion",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Raid Champion",
+    "subtitle": "Hold the village line against the horn.",
+    "description": "Defeat an Illager Raid and claim a Totem of Undying.",
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "dependencies": [],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:totem_of_undying",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Totem Of Undying"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:emerald_block",
+        "count": 4
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": -3.8,
+      "y": 5.1,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "66A55FE263C4D531"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:rocket_stockpile",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Rocket Stockpile",
+    "subtitle": "Flight without fuel is just falling with style.",
+    "description": "Craft a full stack of 64 Firework Rockets for sustained Elytra flight.",
+    "icon": {
+      "item": "minecraft:firework_rocket"
+    },
+    "dependencies": [
+      "stillwatchingcore:elytra_acquired"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:firework_rocket",
+        "count": 64,
+        "consume": false,
+        "label": "Possess 64x Firework Rocket"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:gunpowder",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:paper",
+        "count": 64
+      }
+    ],
+    "layout": {
+      "x": 7.2,
+      "y": -2.7,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "3F2AAAA960F32168"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:shulker_shell_payday",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Shulker Shell Payday",
+    "subtitle": "Portable storage forged from levitation.",
+    "description": "Collect 4 Shulker Shells.",
+    "icon": {
+      "item": "minecraft:shulker_shell"
+    },
+    "dependencies": [
+      "stillwatchingcore:end_city_hunt"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:shulker_shell",
+        "count": 2,
+        "consume": false,
+        "label": "Possess 2x Shulker Shell"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:shulker_box",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:ender_pearl",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": 5.1,
+      "y": -3.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "4FB8EB31ECE1C837"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:slow_falling_prep",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Slow Falling Prep",
+    "subtitle": "Gravity is the real boss of the End.",
+    "description": "Prepare Slow Falling potions or Ender Pearls before engaging the Dragon.",
+    "icon": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "dependencies": [
+      "stillwatchingcore:end_arrival"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "slow_falling_potions",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:potion",
+        "potion": "minecraft:slow_falling",
+        "count": 3,
+        "label": "Possess 3 Potions of Slow Falling"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:arrow",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:bow",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": -4.8,
+      "y": -3.3,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6EEE0BC6F0B52017"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:still_watching",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Still Watching",
+    "subtitle": "You conquered every dimension. The treeline is still there.",
+    "description": "Complete the Trophy Wall, activate a Beacon, forge full Netherite, and survive the endgame trial. You have mastered Still Watching—for now.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/still_watching.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:trophy_wall",
+      "stillwatchingcore:beacon_online",
+      "stillwatchingcore:nothing_left_to_fear"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "survive_endgame",
+        "type": "stillwatchingcore:survive",
+        "duration_ticks": 100,
+        "label": "Complete final Still Watching dossier"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:nether_star",
+        "count": 1
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 2
+      },
+      {
+        "id": "reward_3",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      }
+    ],
+    "layout": {
+      "x": 6.8,
+      "y": 3.1,
+      "size": 2.0,
+      "style": "finale"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "6C5A257C93F87799"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:the_city_that_shouldnt_exist",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "The City That Shouldn't Exist",
+    "subtitle": "Vertical geometry built for things that do not walk.",
+    "description": "Breach the interior of an End City and reach the upper spire or End Ship dock without falling into the void.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/the_city_that_shouldnt_exist.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:beyond_the_island"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "kill_shulkers",
+        "type": "stillwatchingcore:kill_entity",
+        "entity": "minecraft:shulker",
+        "count": 3,
+        "label": "Defeat 3 Shulkers"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 2
+      }
+    ],
+    "layout": {
+      "x": 1.2,
+      "y": -1.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "0440706BCF2E9F04"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:top_tier_enchants",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Top-Tier Enchants",
+    "subtitle": "Mending, Unbreaking, and maximum protection.",
+    "description": "Obtain 3 items bearing Level IV or higher enchantments across your endgame kit.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/top_tier_enchants.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:full_netherite_armor"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "high_level_enchants",
+        "type": "stillwatchingcore:inventory_count",
+        "min_enchant_level": 4,
+        "count": 3,
+        "label": "Hold 3 items with Level IV+ enchantments"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:lapis_lazuli",
+        "count": 64
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 3
+      }
+    ],
+    "layout": {
+      "x": -0.6,
+      "y": 1.0,
+      "size": 1.0,
+      "style": "optional"
+    },
+    "optional": true,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "484A3672A85BD1B4"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:trophy_wall",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Trophy Wall",
+    "subtitle": "Proof of every boss you outlived.",
+    "description": "Assemble your Trophy Wall: Dragon Head, Beacon, Totem of Undying, and Elytra.",
+    "icon": {
+      "texture": "stillwatchingcore:textures/quests/trophy_wall.png"
+    },
+    "dependencies": [
+      "stillwatchingcore:dragon_cleared",
+      "stillwatchingcore:wither_down",
+      "stillwatchingcore:elytra_acquired"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "trophy_dragon_head",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:dragon_head",
+        "count": 1,
+        "label": "Possess a Dragon Head"
+      },
+      {
+        "id": "trophy_beacon",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:beacon",
+        "count": 1,
+        "label": "Possess a Beacon"
+      },
+      {
+        "id": "trophy_totem",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:totem_of_undying",
+        "count": 1,
+        "label": "Possess a Totem of Undying"
+      },
+      {
+        "id": "trophy_elytra",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:elytra",
+        "count": 1,
+        "label": "Possess an Elytra"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:diamond",
+        "count": 16
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      },
+      {
+        "id": "reward_3_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:firework_rocket",
+        "count": 64
+      },
+      {
+        "id": "reward_3_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:firework_rocket",
+        "count": 64
+      }
+    ],
+    "layout": {
+      "x": 3.6,
+      "y": 1.2,
+      "size": 1.45,
+      "style": "milestone"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "4AA6D97EC6D3B0B5"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:void_logistics",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Void Logistics",
+    "subtitle": "One missed pearl and your gear is gone forever.",
+    "description": "Carry Chorus Fruit, Ender Pearls, and Slow Falling / scaffolding blocks while operating over the void.",
+    "icon": {
+      "item": "minecraft:chorus_fruit"
+    },
+    "dependencies": [
+      "stillwatchingcore:the_city_that_shouldnt_exist"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:ender_pearl",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Ender Pearl"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:chorus_fruit",
+        "count": 8,
+        "consume": false,
+        "label": "Possess 8x Chorus Fruit"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:firework_rocket",
+        "count": 16
+      }
+    ],
+    "layout": {
+      "x": 3.2,
+      "y": -1.1,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6F0FC27FB6EB1C18"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:wither_down",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Wither Down",
+    "subtitle": "Three heads, one crater, one star.",
+    "description": "Summon and defeat the Wither, and claim its Nether Star.",
+    "icon": {
+      "item": "minecraft:nether_star"
+    },
+    "dependencies": [
+      "stillwatchingcore:wither_materials"
+    ],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "obj_1",
+        "type": "stillwatchingcore:kill_entity",
+        "entity": "minecraft:wither",
+        "count": 1,
+        "label": "Defeat 1x Wither"
+      },
+      {
+        "id": "obj_2",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:nether_star",
+        "count": 1,
+        "consume": false,
+        "label": "Possess 1x Nether Star"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:iron_block",
+        "count": 9
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:experience_bottle",
+        "count": 64
+      }
+    ],
+    "layout": {
+      "x": -4.4,
+      "y": 3.2,
+      "size": 1.65,
+      "style": "boss"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": true,
+    "legacy_id": "62E713ECD5BDB9C3"
+  },
+  {
+    "schema_version": 1,
+    "id": "stillwatchingcore:wither_materials",
+    "chapter": "stillwatchingcore:endgame_receipts",
+    "title": "Wither Materials",
+    "subtitle": "Three skulls and four blocks of soul sand.",
+    "description": "Gather 3 Wither Skeleton Skulls and prepare a safe underground arena.",
+    "icon": {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    "dependencies": [],
+    "dependency_mode": "all",
+    "objectives": [
+      {
+        "id": "wither_skulls",
+        "type": "stillwatchingcore:inventory_count",
+        "item": "minecraft:wither_skeleton_skull",
+        "count": 3,
+        "label": "Possess 3 Wither Skeleton Skulls"
+      },
+      {
+        "id": "soul_blocks",
+        "type": "stillwatchingcore:inventory_count",
+        "item_tag": "minecraft:soul_fire_base_blocks",
+        "count": 4,
+        "label": "Possess 4 Soul Sand or Soul Soil"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "reward_1",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:golden_apple",
+        "count": 3
+      },
+      {
+        "id": "reward_2",
+        "type": "stillwatchingcore:item",
+        "item": "minecraft:blaze_powder",
+        "count": 8
+      }
+    ],
+    "layout": {
+      "x": -6.8,
+      "y": 3.2,
+      "size": 1.0,
+      "style": "standard"
+    },
+    "optional": false,
+    "hidden": false,
+    "major_milestone": false,
+    "legacy_id": "6FE25EF1C998807F"
+  }
+]

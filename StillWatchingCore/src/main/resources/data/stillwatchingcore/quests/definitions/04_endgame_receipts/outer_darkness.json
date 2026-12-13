@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:outer_darkness",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Outer Darkness",
+  "subtitle": "Cross an End gateway and harvest outer-island fruit.",
+  "description": "Pass through an End gateway, then collect chorus fruit from the outer islands.",
+  "icon": {
+    "item": "minecraft:dragon_breath"
+  },
+  "dependencies": [
+    "stillwatchingcore:gateway_jump"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:end/enter_end_gateway",
+      "label": "Enter an End gateway"
+    },
+    {
+      "id": "chorus",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:chorus_fruit",
+      "count": 4,
+      "consume": false,
+      "label": "Carry 4 chorus fruit"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -1.75,
+    "y": -2.48,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false
+}

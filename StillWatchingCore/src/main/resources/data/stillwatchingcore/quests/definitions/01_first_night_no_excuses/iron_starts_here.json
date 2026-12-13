@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_starts_here",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Iron Starts Here",
+  "subtitle": "Grey ore, steady hands.",
+  "description": "Smelt 12 Iron Ingots. Iron turns desperate improvisation into real survival.",
+  "icon": {
+    "item": "minecraft:iron_ingot"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_cave_run",
+    "stillwatchingcore:furnace_first"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:iron_ingot",
+      "count": 12,
+      "consume": false,
+      "label": "Possess 12x Iron Ingot"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 0.2,
+    "y": 2.7,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "5C6F4763E2A08708"
+}

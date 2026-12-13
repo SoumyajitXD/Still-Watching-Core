@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:emergency_extraction",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Emergency Extraction",
+  "subtitle": "A successful expedition is one you return from.",
+  "description": "Carry a backup Flint and Steel, 4 Ender Pearls, and marked return breadcrumbs\u2014then extract back to the Overworld alive.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/emergency_extraction.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_other_side_is_worse"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:flint_and_steel",
+      "count": 1,
+      "consume": false,
+      "label": "Possess 1x Flint And Steel"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_pearl",
+      "count": 4,
+      "consume": false,
+      "label": "Possess 4x Ender Pearl"
+    },
+    {
+      "id": "obj_3",
+      "type": "stillwatchingcore:visit_dimension",
+      "dimension": "minecraft:overworld",
+      "count": 1,
+      "label": "Visit minecraft:overworld"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 8
+    }
+  ],
+  "layout": {
+    "x": 2.2,
+    "y": -3.2,
+    "size": 1.2,
+    "style": "milestone"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": true,
+  "legacy_id": "0D8C809823289EF8"
+}

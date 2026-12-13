@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:portal_bunker",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Portal Bunker",
+  "subtitle": "Protect the only door home.",
+  "description": "Reinforce your Nether portal landing with at least 16 Cobblestone or Stone-type blocks in the Nether.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/portal_bunker.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:gold_dress_code"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "place_nether_bunker",
+      "type": "stillwatchingcore:place_block",
+      "block_tag": "stillwatchingcore:non_flammable_blocks",
+      "dimension": "minecraft:the_nether",
+      "count": 16,
+      "label": "Place 16 blast-resistant blocks in the Nether"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cobblestone",
+      "count": 48
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -3.2,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "771A542ED0577ACC"
+}

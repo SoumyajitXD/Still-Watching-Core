@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:top_tier_enchants",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Top-Tier Enchants",
+  "subtitle": "Mending, Unbreaking, and maximum protection.",
+  "description": "Obtain 3 items bearing Level IV or higher enchantments across your endgame kit.",
+  "icon": {
+    "texture": "stillwatchingcore:textures/quests/top_tier_enchants.png"
+  },
+  "dependencies": [
+    "stillwatchingcore:full_netherite_armor"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "high_level_enchants",
+      "type": "stillwatchingcore:inventory_count",
+      "min_enchant_level": 4,
+      "count": 3,
+      "label": "Hold 3 items with Level IV+ enchantments"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 64
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 3
+    }
+  ],
+  "layout": {
+    "x": -0.6,
+    "y": 1.0,
+    "size": 1.0,
+    "style": "optional"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "484A3672A85BD1B4"
+}

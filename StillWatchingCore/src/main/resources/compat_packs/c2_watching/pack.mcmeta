@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "Still Watching Core Compat (C2): Replaces invalid watching:check placeholder function"
+  }
+}

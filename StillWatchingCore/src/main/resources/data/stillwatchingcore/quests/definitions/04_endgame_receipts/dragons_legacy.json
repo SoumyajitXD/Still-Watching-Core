@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:dragons_legacy",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Dragon's Legacy",
+  "subtitle": "Claim the dragon egg as proof of victory.",
+  "description": "Obtain a dragon egg.",
+  "icon": {
+    "item": "minecraft:dragon_egg"
+  },
+  "dependencies": [
+    "stillwatchingcore:dragon_cleared"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:advancement",
+      "advancement": "minecraft:end/dragon_egg",
+      "label": "Obtain a dragon egg"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": -3.68,
+    "y": -0.45,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

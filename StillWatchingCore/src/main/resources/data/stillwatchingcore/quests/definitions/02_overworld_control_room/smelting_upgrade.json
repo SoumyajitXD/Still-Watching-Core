@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:smelting_upgrade",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Smelting Upgrade",
+  "subtitle": "Faster ore processing, less time waiting in the dark.",
+  "description": "Craft a Blast Furnace and a Smoker to speed up ore and ration processing.",
+  "icon": {
+    "item": "minecraft:blast_furnace"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_stockpile"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "obj_1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:blast_furnace",
+      "count": 1,
+      "label": "Craft 1x Blast Furnace"
+    },
+    {
+      "id": "obj_2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:smoker",
+      "count": 1,
+      "label": "Craft 1x Smoker"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward_1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 24
+    },
+    {
+      "id": "reward_2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_nugget",
+      "count": 24
+    }
+  ],
+  "layout": {
+    "x": -4.6,
+    "y": -0.8,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": false,
+  "hidden": false,
+  "major_milestone": false,
+  "legacy_id": "70705E2BB3493E80"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:void_insurance",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Void Insurance",
+  "subtitle": "Carry pearls and slow-falling brews over the abyss.",
+  "description": "Pack ender pearls and slow falling potions for End exploration.",
+  "icon": {
+    "item": "minecraft:potion"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_city_hunt"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "task",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_pearl",
+      "count": 4,
+      "consume": false,
+      "label": "Carry 4 ender pearls"
+    },
+    {
+      "id": "potions",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "count": 2,
+      "consume": false,
+      "label": "Carry 2 potions of slow falling",
+      "potion": "minecraft:slow_falling"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "xp",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
+    }
+  ],
+  "layout": {
+    "x": 4.35,
+    "y": -2.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}
