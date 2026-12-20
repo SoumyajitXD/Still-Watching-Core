@@ -1,163 +1,138 @@
-<p align="center">
-  <img src="Branding/V1.0.0/Heroes/04-github-hero.jpg" alt="Still Watching Core — cinematic project artwork" width="100%">
-</p>
+<p align="center"><img src="Assets/04-hero-banner.jpg" alt="Still Watching Core promotional hero artwork" width="100%"></p>
 
 <h1 align="center">Still Watching Core</h1>
 <p align="center"><strong>Survival has a purpose. Fear has a progression.</strong></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/Release-1.0.1-8b2028?style=flat-square" alt="Version 1.0.1">
+  <img src="https://img.shields.io/badge/Release-1.1.0-8b2028?style=flat-square" alt="Release 1.1.0">
   <img src="https://img.shields.io/badge/Minecraft-1.20.1-343434?style=flat-square" alt="Minecraft 1.20.1">
   <img src="https://img.shields.io/badge/Loader-Forge-d58b43?style=flat-square" alt="Forge">
   <img src="https://img.shields.io/badge/Java-17-343434?style=flat-square" alt="Java 17">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-343434?style=flat-square" alt="Apache 2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-343434?style=flat-square" alt="Apache-2.0"></a>
 </p>
 <p align="center">
-  <a href="StillWatchingCore/"><strong>Browse V1.0.1 Source</strong></a> ·
+  <a href="StillWatchingCore/"><strong>Source</strong></a> ·
+  <a href="StillWatchingCore/CHANGELOG.md">Changelog</a> ·
+  <a href="https://www.curseforge.com/minecraft/mc-mods/still-watching-core">CurseForge</a> ·
   <a href="https://www.curseforge.com/minecraft/modpacks/still-watching">Still Watching Modpack</a> ·
   <a href="https://github.com/SoumyajitXD/Still-Watching-Core/issues">Report an Issue</a>
 </p>
 
 ---
 
-## A purpose-built foundation for horror survival
+## The Expanded Archive Update — V1.1.0
 
-**Still Watching Core** is a Minecraft Java Edition mod developed by **SoumyajitXD** for the Still Watching horror-survival universe. It combines an independently implemented quest engine, an interactive Survivor's Archive, persistent progression, targeted compatibility repairs and pack diagnostics.
+**Still Watching Core** is the native quest, progression and support-systems mod for the Still Watching horror-survival universe, developed by **SoumyajitXD** for Minecraft Java Edition 1.20.1 / Forge.
 
-**V1.0.1 is the current release version**, with the complete 128-quest campaign, refined compatibility configuration, and improved build portability. All 53 automated tests passed, an isolated empty-cache Gradle check succeeded, and the developer reports successful final manual client runtime testing. The source is publicly available; binary publication is separate.
+The **V1.1.0** update doubles the Survivor's Archive campaign from **128 to 256 quests** and from **four to eight chapters**, preserves every original quest ID, and adds improvements to progression, accessibility, internal processing and targeted compatibility.
 
-| 128 quests | 4 campaign chapters | Native quest engine | Persistent progression |
-| :---: | :---: | :---: | :---: |
-| Connected objectives | Survival milestones | No FTB Quests dependency | Save schema v1 |
+<p align="center"><img src="Assets/05-release-v1.1.0.jpg" alt="Still Watching Core V1.1.0 promotional release artwork" width="100%"></p>
 
-*The cinematic images in this README are AI-generated conceptual artwork, not gameplay screenshots or depictions of the actual interface.*
+| Campaign | V1.0.1 | V1.1.0 |
+| --- | ---: | ---: |
+| Quests | 128 | **256** |
+| Chapters | 4 | **8** |
+| Quests per chapter | 32 | **32** |
+| Native quest engine | Yes | Yes |
+| FTB Quests dependency | No | No |
+
+> The images in `Assets/` are promotional artwork, not proof of actual Minecraft gameplay or an exact depiction of the Archive interface.
 
 ## The Survivor's Archive
 
-<img src="Branding/V1.0.0/Features/06-survivors-archive.jpg" alt="Concept artwork of the Survivor's Archive" width="100%">
+<p align="center"><img src="Assets/06-survivors-archive.jpg" alt="Promotional artwork for the Survivor's Archive" width="100%"></p>
 
-Press **J** (configurable) in-game to open the Archive. It brings objectives, chapter navigation, quest dependencies, progress tracking and rewards into a dedicated interface. Connected objectives guide players through survival preparation, exploration and increasingly demanding challenges.
+Press **J** (rebindable) in-game to open an interactive quest book with connected objectives, prerequisites, chapter navigation, graph pan and zoom, search, a quest-detail panel, a tracked-quest HUD and completion notifications. Complete objectives by playing; progress is saved per world and rewards are server-validated with duplicate-claim protection.
 
-- **Interactive quest graph:** linked objectives, prerequisites, directional connections and selection highlighting.
-- **Chapter navigation:** four chapters containing 128 quest definitions, including optional assignments.
-- **Progress tracking:** follow active objectives and receive progression notifications.
-- **Rewards:** claim individual or eligible multiple rewards using Claim and Claim All.
-- **Responsive interface:** chapter titles, quest details and reward labels adapt to available space.
+### Eight chapters, 256 quests
 
-## Native quest architecture
+<p align="center"><img src="Assets/08-campaign-progression.jpg" alt="Promotional artwork representing eight-chapter campaign progression" width="100%"></p>
 
-<img src="Branding/V1.0.0/Features/07-native-quest-engine.jpg" alt="Concept artwork representing the native quest engine" width="100%">
+Every chapter contains 32 quests:
 
-The quest engine is owned by Still Watching Core, rather than delegated to an external quest framework.
+1. **First Night, No Excuses**
+2. **Beyond the Darkness**
+3. **Overworld Control Room**
+4. **Fortress of the Living**
+5. **Nether Logistics Department**
+6. **Into the Inferno**
+7. **The Final Horizon**
+8. **Endgame Receipts**
 
-| Subsystem | Responsibility |
-| --- | --- |
-| Quest definitions | Data-driven chapters, objectives, prerequisites and rewards |
-| Objective detection | Event-driven gameplay progression |
-| Progression engine | Dependency evaluation, unlocking and completion |
-| Persistence | Versioned player progression stored across sessions |
-| Networking | Client/server synchronization and server-authoritative operations |
-| Reward service | Validated claims, duplicate-claim protection and inventory rollback safeguards |
-| Archive and HUD | Quest navigation, tracking and notifications |
+All 128 V1.0.1 quest identifiers are retained, with 128 additional quests. For release-by-release details, see the [changelog](StillWatchingCore/CHANGELOG.md).
 
-The V1.0.1 build report records a successful FTB-independence gate with no FTB or Architectury references in the packaged JAR. This does not mean every optional pack integration can function without its corresponding third-party mod.
+## Native quest engine
 
-## Quiet Arrival
+<p align="center"><img src="Assets/07-native-quest-engine.jpg" alt="Promotional artwork illustrating Still Watching Core's native quest engine" width="100%"></p>
 
-Quiet Arrival reduces known, nonessential startup messages in the intended modpack environment while preserving ordinary player chat, security warnings, advancements, death messages and unrecognized system messages.
+Still Watching Core implements its own quest framework rather than relying on FTB Quests, FTB Library, FTB Teams or Architectury. Its server-authoritative systems include:
 
-It uses official configuration where available, narrowly scoped filtering where necessary, and a dedicated visual-effects notice that can be reopened through the Archive's **?** control. Pack-scoped defaults keep this behavior inactive in unrelated standalone installations.
+- **Eleven objective types** for inventory, equipment, kills, crafting, smelting, dimension visits, advancements, block placement/breaking, interactions and survival.
+- **Data-driven quest definitions** with prerequisite validation, event-driven detection and connected progression.
+- **Persistent player progression**, migration safeguards, duplicate-claim protection and validated reward delivery.
+- **Native client/server synchronization** and an integrated Archive and tracked-quest HUD.
+- **Indexed lookups and bounded snapshot caches** for selected objective and migration operations.
 
-## Compatibility and diagnostics
+## Quiet Arrival and compatibility
 
-V1.0.1 retains targeted, version-gated server data compatibility packs for specific upstream issues. The previous C4 and C5 replacement resources have been removed following a redistribution review:
+V1.1.0 refines visual-effects accessibility acknowledgement, Voice Chat setup reminders and pack-specific Quiet Arrival message handling. Essential player chat and meaningful diagnostics should remain visible.
 
-| Integration | V1.0.1 Status |
-| --- | --- |
-| The Knocker (`1.5.x`, C1) | **Opt-in (disabled by default)**. Enable `compatKnockerTagOverrideEnabled` to apply the shared `minecraft:enchantable/durability` tag replacement; may affect other mods' tag entries. |
-| Watching (`1.9.x`, C2) | **Retained (version-gated)**. Replaces invalid `watching:check` function with a comment-only no-op. |
-| Valhelsia Structures (C4) | **Removed in V1.0.1**. Disputed post model/blockstate resources omitted; note that V1.0.0's `1.1.` prefix gate also did not match `1.20.1-1.1.2`. |
-| Anomaly Rephased (C5) | **Removed in V1.0.1**. Disputed `unlit_torch.json` displaysettings override omitted; particle texture repair is unavailable in V1.0.1. |
+The exact-version Midnight Lurker **3.3.7** / Forge **47.4.29** compatibility mitigation isolates the integrated-server Stare equipment cache from shared mutable packet data. **This mitigation is not active on other version combinations.**
 
-These repairs are narrowly targeted, not a blanket compatibility guarantee. Third-party archives are not modified.
-
-Overwatch diagnostics and the `/stillwatchingcore status`, `compatibility` and `validate` commands support troubleshooting.
-
-## Installation
-
-| Requirement | V1.0.1 |
-| --- | --- |
-| Minecraft | Java Edition 1.20.1 |
-| Mod loader | Forge |
-| Developer test environment | Forge 47.4.29 |
-| Java | 17 |
-| External mod dependencies | None declared (FTB Quests not required) |
-
-1. Install Minecraft 1.20.1 with the appropriate Forge version and Java 17.
-2. Obtain the V1.0.1 JAR from the official distribution channel once published, or build from [`StillWatchingCore/`](StillWatchingCore/).
-3. Place the JAR in the instance's `mods` directory. Remove older versions to avoid duplicate mod IDs.
-4. For Still Watching pack-specific integrations, use the corresponding pack configuration and installation guidance.
-5. Back up existing worlds before upgrading. Press **J** (configurable) to open the Survivor's Archive.
-6. For multiplayer, install the matching mod version on both client and server. Dedicated-server runtime validation is not yet established.
-
-The full Still Watching horror experience requires its associated modpack. Core itself does not supply the entire horror-mod ecosystem. Dedicated-server and Oculus-specific runtime coverage has not been established by the available release evidence.
-
-## Release and validation status
-
-| Qualification | V1.0.1 status |
-| --- | --- |
-| Clean Gradle build | Passed (Java 17, Forge 47.4.29) |
-| Isolated empty-cache Gradle check | Passed (developer build report) |
-| Source publication | Verified on GitHub |
-| Automated tests | 53/53 passed across 18 suites |
-| FTB-independence verification | Passed |
-| Resource validation | Passed (0 errors, 0 warnings) |
-| Final manual client runtime test | Passed (developer-reported) |
-| Dedicated-server runtime test | Not yet established |
-| Oculus-specific runtime test | Not yet established |
-
-Known upstream limitations include an invalid animation resource filename in The Man from the Fog (C3) and missing sound assets in the TZP resource pack (C6), as well as the omitted C4/C5 repairs. V1.0.1 does not claim to repair those issues.
-
-No measured FPS improvement or universal mod compatibility is claimed.
-
-## Repository and development
-
-- [Project source directory](StillWatchingCore/) — published V1.0.1 source, tests and Gradle wrapper.
-- [Changelog](StillWatchingCore/CHANGELOG.md) — version history.
-- [Installation guide](StillWatchingCore/INSTALLATION.md) — setup and configuration.
-- [Branding](Branding/V1.0.0/) — official project artwork.
-- [License](LICENSE) — Apache License 2.0.
-
-The V1.0.1 source is published in [`StillWatchingCore/`](StillWatchingCore/). V1.0.0 distribution is not recommended pending third-party resource clearance; use V1.0.1 instead. Use Java 17 and the included Gradle wrapper to build:
-
-```bash
-cd StillWatchingCore
-./gradlew clean build --no-daemon
-```
-
-On Windows, use `gradlew.bat clean build --no-daemon` from that directory. Refer to the [source-directory README](StillWatchingCore/README.md) for build and validation details.
+Targeted compatibility fixes are not a promise that every external horror mod issue is resolved. Disputed Valhelsia Structures (C4) and Anomaly Rephased (C5) replacement resources remain excluded. See [Known Issues](StillWatchingCore/KNOWN_ISSUES.md) and [Third-Party Notices](StillWatchingCore/THIRD-PARTY-NOTICES.md).
 
 ## The Still Watching universe
 
-<img src="Branding/V1.0.0/Promotion/14-still-watching-universe.jpg" alt="Still Watching universe concept artwork" width="100%">
+<p align="center"><img src="Assets/09-still-watching-ecosystem.jpg" alt="Promotional artwork representing the Still Watching horror-survival ecosystem" width="100%"></p>
 
-**Still Watching — The world you fear.**  
-**Still Watching Core — The journey you endure.**
+**Still Watching** is the horror-survival modpack; **Still Watching Core** supplies its native progression and support systems. Core does *not* bundle the entire horror-mod ecosystem.
 
 [Explore the Still Watching modpack](https://www.curseforge.com/minecraft/modpacks/still-watching).
 
-## Support and contributions
+## Installation and upgrades
 
-Report reproducible problems through the [GitHub issue tracker](https://github.com/SoumyajitXD/Still-Watching-Core/issues). Include the exact mod, Minecraft and Forge versions, reproduction steps, relevant logs and other installed mods where applicable. Remove private information before sharing logs.
+| Requirement | V1.1.0 |
+| --- | --- |
+| Minecraft | **Java Edition 1.20.1** |
+| Mod loader | **Forge 47.x** (built and verified against **47.4.29**) |
+| Java | **17** |
+| FTB Quests / Architectury | **Not required** |
+| Multiplayer | Matching Core version on client and server |
 
-## License
+1. Stop the client or server and **back up your world**, especially `world/data/stillwatchingcore_quests.dat`.
+2. Remove any older Still Watching Core JAR from `mods/`.
+3. Install `stillwatchingcore-1.1.0.jar` from the official distribution, using matching versions on both sides in multiplayer.
+4. Launch Minecraft and press **J** to open the Archive.
 
-Original project contributions are licensed under the [Apache License 2.0](LICENSE). Third-party material remains subject to its applicable licensing and attribution requirements.
+Existing V1.0.0/V1.0.1 quest IDs and progression are preserved by the documented upgrade path. Do not downgrade to 1.0.x without restoring a pre-upgrade world backup.
 
-Copyright © 2026 Soumyajit Biswas.
+Read [Installation](StillWatchingCore/INSTALLATION.md), [Upgrade Guide](StillWatchingCore/UPGRADE_GUIDE.md) and [Rollback](StillWatchingCore/ROLLBACK.md).
 
-Still Watching Core is an independent community project and is not affiliated with or endorsed by Mojang Studios or Microsoft.
+## Release engineering and documentation
 
----
+The [V1.1.0 release engineering report](StillWatchingCore/RELEASE_REPORT.md) records **122/122 automated tests across 41 suites**, two reproducible Java 17 builds and a locked **256-quest campaign**. The developer manually approved the V1.0.2-dev.7 gameplay baseline; the V1.1.0 JAR differs from that build only in two version-metadata files (503/505 entries identical). This does **not** mean the final JAR itself was manually launched.
 
+The release report described V1.1.0 as **ready for publication**; this documentation does not imply a GitHub Release or CurseForge upload has been completed.
+
+- [Source and developer README](StillWatchingCore/README.md)
+- [Changelog](StillWatchingCore/CHANGELOG.md)
+- [Release Notes](StillWatchingCore/RELEASE_NOTES.md)
+- [Release Report](StillWatchingCore/RELEASE_REPORT.md)
+- [Validation](StillWatchingCore/VALIDATION.md)
+- [Known Issues](StillWatchingCore/KNOWN_ISSUES.md)
+- [Assets](Assets/)
+- [CurseForge description HTML](curseforge-description.html)
+
+Build with Java 17 and the included wrapper from `StillWatchingCore/`:
+
+```powershell
+.\gradlew.bat clean check --no-daemon --no-configuration-cache --no-build-cache --rerun-tasks --max-workers=2
+```
+
+## Support and license
+
+Report reproducible problems at the [issue tracker](https://github.com/SoumyajitXD/Still-Watching-Core/issues), including the Minecraft, Forge and Core versions, reproduction steps and relevant sanitized logs.
+
+Original project contributions are licensed under [Apache-2.0](LICENSE); third-party content retains its own terms. See [provenance](StillWatchingCore/ASSET-PROVENANCE.md) and [notices](StillWatchingCore/THIRD-PARTY-NOTICES.md). Still Watching Core is not affiliated with Mojang Studios or Microsoft.
+
+<p align="center"><img src="Assets/03-wordmark.jpg" alt="Still Watching Core wordmark" width="75%"></p>
 <p align="center"><strong>THE WORLD IS STILL WATCHING.</strong></p>
-<p align="center"><img src="Branding/V1.0.0/Promotion/18-end-banner.jpg" alt="The world is still watching" width="100%"></p>
