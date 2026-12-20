@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:diamond_tool_standard",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Diamond Tooling",
+  "subtitle": "Iron bends too fast for Endgame expeditions.",
+  "description": "Craft a diamond pickaxe and diamond sword for fortress and stronghold breaches.",
+  "icon": {
+    "item": "minecraft:diamond_pickaxe"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_real_enchant"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:diamond_pickaxe",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:diamond_sword",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 90
+    }
+  ],
+  "layout": {
+    "x": 5.75,
+    "y": -0.46,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

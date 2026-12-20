@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:totem_contingency",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Second Heartbeat",
+  "subtitle": "Keep death at arm's length in your offhand.",
+  "description": "Equip a Totem of Undying in your offhand.",
+  "icon": {
+    "item": "minecraft:totem_of_undying"
+  },
+  "dependencies": [
+    "stillwatchingcore:raid_champion"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:totem_of_undying",
+      "slot": "offhand",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 4.98,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

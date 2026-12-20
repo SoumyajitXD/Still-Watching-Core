@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:iron_armor_check",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Iron Armor Check",
   "subtitle": "Put steel between you and the teeth.",
   "description": "Equip a full set of Iron Armor (Helmet, Chestplate, Leggings, Boots).",
@@ -28,21 +28,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
-      "type": "stillwatchingcore:item",
-      "item": "minecraft:golden_apple",
-      "count": 1
-    },
-    {
-      "id": "reward_2",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cooked_beef",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
       "count": 16
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
     }
   ],
   "layout": {
-    "x": 4.5,
-    "y": 2.7,
+    "x": 1.15,
+    "y": 3.64,
     "size": 1.2,
     "style": "milestone"
   },

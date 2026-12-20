@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:white_wool",
-      "count": 6
+      "count": 4
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:oak_planks",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
     }
   ],
   "layout": {
-    "x": -0.2,
-    "y": -3.2,
+    "x": 0.00,
+    "y": 3.88,
     "size": 1.0,
     "style": "standard"
   },

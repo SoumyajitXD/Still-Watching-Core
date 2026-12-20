@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:archive_completion_prep",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Dossier Sealed",
+  "subtitle": "Ender chest and signed ledger ready.",
+  "description": "Prepare a writable book and an ender chest to archive your final survival records.",
+  "icon": {
+    "item": "minecraft:writable_book"
+  },
+  "dependencies": [
+    "stillwatchingcore:ender_chest_network"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:writable_book",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_chest",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": -1.70,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

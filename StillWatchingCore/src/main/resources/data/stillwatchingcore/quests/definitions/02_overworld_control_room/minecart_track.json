@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:minecart_track",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Subsurface Rail Line",
+  "subtitle": "Fast extraction beats walking in the dark.",
+  "description": "Lay rails between your control room and your main mine shaft.",
+  "icon": {
+    "item": "minecraft:rail"
+  },
+  "dependencies": [
+    "stillwatchingcore:rail_starter"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:rail",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:powered_rail",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 5.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

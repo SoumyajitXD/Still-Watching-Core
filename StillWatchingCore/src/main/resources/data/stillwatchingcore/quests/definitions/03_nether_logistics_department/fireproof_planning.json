@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:fireproof_planning",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Fireproof Planning",
   "subtitle": "Eight minutes of not burning to death.",
-  "description": "Brew Fire Resistance potions and keep one on your hotbar.",
+  "description": "Brew and carry 3 Potions of Fire Resistance in your inventory before pushing deeper into the Nether.",
   "icon": {
     "item": "minecraft:magma_cream"
   },
@@ -24,21 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:gold_ingot",
-      "count": 16
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_apple",
       "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
     }
   ],
   "layout": {
-    "x": 2.6,
-    "y": 4.7,
+    "x": 1.15,
+    "y": 3.00,
     "size": 1.0,
     "style": "standard"
   },

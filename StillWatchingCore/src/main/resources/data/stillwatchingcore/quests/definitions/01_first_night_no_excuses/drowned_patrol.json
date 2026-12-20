@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:drowned_patrol",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Riverbank Threat",
+  "subtitle": "Even shallow water hides teeth.",
+  "description": "Clear two drowned patrolling the river near your camp before they throw a trident.",
+  "icon": {
+    "item": "minecraft:copper_ingot"
+  },
+  "dependencies": [
+    "stillwatchingcore:water_is_life",
+    "stillwatchingcore:hostile_contact"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:drowned",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_cod",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 38
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 0.44,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

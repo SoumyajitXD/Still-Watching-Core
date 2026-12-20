@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:deepslate_descent",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Redstone Vein Survey",
+  "subtitle": "Deep veins power your early warning systems.",
+  "description": "Mine redstone dust from the deepslate strata to feed your control room circuits.",
+  "icon": {
+    "item": "minecraft:redstone"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_discovery"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:break_block",
+      "block": "minecraft:deepslate_redstone_ore",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 3.50,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

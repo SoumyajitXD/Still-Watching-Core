@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:sleep_protocol",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Rest Under Lock",
+  "subtitle": "Close your eyes only behind bolted oak.",
+  "description": "Attempting to sleep resets your spawn anchor and tests whether your perimeter is truly secure.",
+  "icon": {
+    "item": "minecraft:red_bed"
+  },
+  "dependencies": [
+    "stillwatchingcore:spawnpoint_insurance"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:interact_action",
+      "action": "sleep_in_bed",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 2.40,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

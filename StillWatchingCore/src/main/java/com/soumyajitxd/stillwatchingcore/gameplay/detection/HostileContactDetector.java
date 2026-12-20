@@ -5,17 +5,17 @@
 
 package com.soumyajitxd.stillwatchingcore.gameplay.detection;
 
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.quest.QuestObjectiveId;
 import com.soumyajitxd.stillwatchingcore.quest.QuestProgressSink;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestDefinition;
+import com.soumyajitxd.stillwatchingcore.quest.definition.QuestObjectiveRef;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestRegistrySnapshot;
 import com.soumyajitxd.stillwatchingcore.quest.detector.DetectorRules;
-import com.soumyajitxd.stillwatchingcore.quest.objective.QuestObjectiveType;
 import com.soumyajitxd.stillwatchingcore.quest.persistence.QuestStorageService;
 import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressionEngine;
-import com.soumyajitxd.stillwatchingcore.quest.progression.QuestState;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,6 +24,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -78,30 +79,55 @@ public final class HostileContactDetector {
             return combined;
         }
 
-        boolean alreadyCounted;
-        synchronized (recentKills) {
-            alreadyCounted = !recentKills.add(entity.getUUID());
-        }
-        if (alreadyCounted) {
+        var entityKey = NativeObjectiveEvaluator.resolveEntityKey(entity.getType());
+        List<QuestObjectiveRef> exact = snapshot.objectivesForKillEntity(entityKey);
+        List<QuestObjectiveRef> wildcard = snapshot.wildcardKillObjectives();
+        OverwatchDiagnostics.recordQuestEvent(exact.size() + wildcard.size());
+        if (exact.isEmpty() && wildcard.isEmpty()) {
             return combined;
         }
-
-        PlayerQuestData data = QuestStorageService.getPlayerData(attacker);
-        var stateEvaluator = NativeObjectiveEvaluator.createStateEvaluator(attacker);
-        for (var ref : snapshot.objectivesOfType(QuestObjectiveType.KILL_ENTITY)) {
-            QuestDefinition quest = ref.quest();
-            QuestState state = QuestProgressionEngine.getQuestState(snapshot, data, quest);
-            if (!state.isUnlocked() || state.isCompletedOrClaimed()) {
-                continue;
-            }
-            if (NativeObjectiveEvaluator.matchesEntity(entity, ref.objective(), attacker)) {
-                ProgressDelta sub = QuestProgressionEngine.addObjectiveProgress(
-                        snapshot, data, quest.id(), ref.objective().id(), 1L, stateEvaluator
-                );
-                NativeObjectiveEvaluator.mergeDelta(combined, sub);
+        synchronized (recentKills) {
+            if (!recentKills.add(entity.getUUID())) {
+                return combined;
             }
         }
-        return combined;
+
+        long timing = OverwatchDiagnostics.startTiming();
+        try {
+            PlayerQuestData data = QuestStorageService.getPlayerData(attacker);
+            var evaluator = NativeObjectiveEvaluator.createStateEvaluator(attacker);
+            evaluateKillRefs(attacker, entity, snapshot, data, evaluator, combined, exact);
+            evaluateKillRefs(attacker, entity, snapshot, data, evaluator, combined, wildcard);
+            return combined;
+        } finally {
+            OverwatchDiagnostics.finishQuestEval(timing);
+        }
+    }
+
+    private static void evaluateKillRefs(
+            ServerPlayer attacker,
+            LivingEntity entity,
+            QuestRegistrySnapshot snapshot,
+            PlayerQuestData data,
+            QuestProgressionEngine.StateObjectiveEvaluator stateEvaluator,
+            ProgressDelta combined,
+            List<QuestObjectiveRef> refs
+    ) {
+        for (var ref : refs) {
+            QuestDefinition quest = ref.quest();
+            if (QuestProgressionEngine.canUpdateObjective(snapshot, data, quest)
+                    && NativeObjectiveEvaluator.matchesEntity(entity, ref.objective(), attacker)) {
+                QuestProgressionEngine.addObjectiveProgress(
+                        snapshot, data, quest.id(), ref.objective().id(), 1L, stateEvaluator, combined
+                );
+            }
+        }
+    }
+
+    public void clearRecentKills() {
+        synchronized (recentKills) {
+            recentKills.clear();
+        }
     }
 
     public static ServerPlayer resolveAttacker(DamageSource source) {

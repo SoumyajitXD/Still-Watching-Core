@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
@@ -30,7 +31,13 @@ import java.util.List;
 public final class QuestRewardService {
     private QuestRewardService() {}
 
-    public record ClaimOutcome(RewardClaimResult status, int claimedCount, List<String> claimedRewardIds) {}
+    public record ClaimedReward(ResourceLocation questId, String rewardId) {}
+
+    public record ClaimOutcome(RewardClaimResult status, List<ClaimedReward> claimedRewards) {
+        public int claimedCount() {
+            return claimedRewards.size();
+        }
+    }
 
     public static ClaimOutcome claimReward(
             ServerPlayer player,
@@ -38,46 +45,85 @@ public final class QuestRewardService {
             ResourceLocation questId,
             @Nullable String specificRewardId
     ) {
-        if (player == null || player.level().isClientSide()) {
-            return new ClaimOutcome(RewardClaimResult.INVALID_REQUEST, 0, List.of());
+        return request(player, snapshot, false, questId, specificRewardId);
+    }
+
+    public static ClaimOutcome claimAllAvailable(ServerPlayer player, QuestRegistrySnapshot snapshot) {
+        return request(player, snapshot, true, null, null);
+    }
+
+    interface Delivery {
+        Inventory inventory();
+        boolean xp(int amount, boolean levels);
+        void dirty();
+    }
+
+    private record Recipient(ServerPlayer player) implements Delivery {
+        public Inventory inventory() { return player.getInventory(); }
+        public void dirty() { QuestStorageService.markDirty(player); }
+
+        public boolean xp(int amount, boolean levels) {
+            return grantXp(amount, levels ? () -> player.experienceLevel : () -> player.totalExperience,
+                    levels ? player::giveExperienceLevels : player::giveExperiencePoints);
+        }
+    }
+
+    // Forge XP hooks may cancel a void grant or adjust its amount.
+    static boolean grantXp(int amount, java.util.function.IntSupplier balance, java.util.function.IntConsumer grant) {
+        int before = balance.getAsInt();
+        if (before > Integer.MAX_VALUE - amount) return false;
+        grant.accept(amount);
+        return balance.getAsInt() > before;
+    }
+
+    private static ClaimOutcome request(ServerPlayer player, QuestRegistrySnapshot snapshot,
+                                        boolean all, ResourceLocation questId, String rewardId) {
+        if (player == null || player.level().isClientSide() || !player.isAlive() || player.hasDisconnected()) {
+            return new ClaimOutcome(RewardClaimResult.INVALID_REQUEST, List.of());
         }
         if (!StillWatchingConfig.questSystemEnabled || !StillWatchingConfig.rewardClaimingEnabled
                 || QuestStorageService.isReadOnly(player.server)) {
-            return new ClaimOutcome(RewardClaimResult.DISABLED, 0, List.of());
+            return new ClaimOutcome(RewardClaimResult.DISABLED, List.of());
         }
 
+        return process(new Recipient(player), QuestStorageService.getPlayerDataReadOnly(player.server, player.getUUID()),
+                snapshot, all, questId, rewardId);
+    }
+
+    static ClaimOutcome process(Delivery player, PlayerQuestData playerData, QuestRegistrySnapshot snapshot,
+                                boolean all, ResourceLocation questId, String specificRewardId) {
+        if (all) return allAvailable(player, playerData, snapshot);
+        if (questId == null) return new ClaimOutcome(RewardClaimResult.INVALID_REQUEST, List.of());
         QuestDefinition quest = snapshot.getQuest(questId);
         if (quest == null) {
-            return new ClaimOutcome(RewardClaimResult.QUEST_NOT_FOUND, 0, List.of());
+            return new ClaimOutcome(RewardClaimResult.QUEST_NOT_FOUND, List.of());
         }
 
-        PlayerQuestData playerData = QuestStorageService.getPlayerData(player);
-        QuestProgressRecord record = playerData.getRecord(questId);
+        QuestProgressRecord record = playerData == null ? null : playerData.getRecord(questId);
         if (record == null || !record.isCompleted()) {
-            return new ClaimOutcome(RewardClaimResult.QUEST_NOT_COMPLETED, 0, List.of());
+            return new ClaimOutcome(RewardClaimResult.QUEST_NOT_COMPLETED, List.of());
         }
 
-        if (specificRewardId != null && !specificRewardId.isBlank()) {
+        if (specificRewardId != null && !specificRewardId.isEmpty()) {
             RewardDefinition target = quest.findReward(specificRewardId);
             if (target == null) {
-                return new ClaimOutcome(RewardClaimResult.REWARD_NOT_FOUND, 0, List.of());
+                return new ClaimOutcome(RewardClaimResult.REWARD_NOT_FOUND, List.of());
             }
             if (record.isRewardClaimed(target.id())) {
-                return new ClaimOutcome(RewardClaimResult.ALREADY_CLAIMED, 0, List.of());
+                return new ClaimOutcome(RewardClaimResult.ALREADY_CLAIMED, List.of());
             }
             RewardClaimResult singleResult = deliverSingleReward(player, record, target);
             if (singleResult == RewardClaimResult.SUCCESS) {
-                QuestStorageService.markDirty(player);
-                return new ClaimOutcome(RewardClaimResult.SUCCESS, 1, List.of(target.id()));
+                return new ClaimOutcome(RewardClaimResult.SUCCESS, List.of(new ClaimedReward(questId, target.id())));
             }
-            return new ClaimOutcome(singleResult, 0, List.of());
+            return new ClaimOutcome(singleResult, List.of());
         }
 
         if (quest.rewards().isEmpty() || QuestProgressionEngine.areAllRewardsClaimed(quest, record)) {
-            return new ClaimOutcome(RewardClaimResult.ALREADY_CLAIMED, 0, List.of());
+            return new ClaimOutcome(RewardClaimResult.ALREADY_CLAIMED, List.of());
         }
 
-        List<String> claimed = new ArrayList<>();
+        List<ClaimedReward> claimed = new ArrayList<>();
         RewardClaimResult lastFailure = null;
         for (RewardDefinition reward : quest.rewards()) {
             if (record.isRewardClaimed(reward.id())) {
@@ -85,7 +131,7 @@ public final class QuestRewardService {
             }
             RewardClaimResult result = deliverSingleReward(player, record, reward);
             if (result == RewardClaimResult.SUCCESS) {
-                claimed.add(reward.id());
+                claimed.add(new ClaimedReward(questId, reward.id()));
             } else {
                 lastFailure = result;
                 break;
@@ -93,27 +139,17 @@ public final class QuestRewardService {
         }
 
         if (!claimed.isEmpty()) {
-            QuestStorageService.markDirty(player);
             if (lastFailure != null) {
-                return new ClaimOutcome(RewardClaimResult.PARTIAL_SUCCESS, claimed.size(), List.copyOf(claimed));
+                return new ClaimOutcome(RewardClaimResult.PARTIAL_SUCCESS, List.copyOf(claimed));
             }
-            return new ClaimOutcome(RewardClaimResult.SUCCESS, claimed.size(), List.copyOf(claimed));
+            return new ClaimOutcome(RewardClaimResult.SUCCESS, List.copyOf(claimed));
         }
-        return new ClaimOutcome(lastFailure != null ? lastFailure : RewardClaimResult.ALREADY_CLAIMED, 0, List.of());
+        return new ClaimOutcome(lastFailure != null ? lastFailure : RewardClaimResult.ALREADY_CLAIMED, List.of());
     }
 
-    public static ClaimOutcome claimAllAvailable(ServerPlayer player, QuestRegistrySnapshot snapshot) {
-        if (player == null || player.level().isClientSide()) {
-            return new ClaimOutcome(RewardClaimResult.INVALID_REQUEST, 0, List.of());
-        }
-        if (!StillWatchingConfig.questSystemEnabled || !StillWatchingConfig.rewardClaimingEnabled
-                || QuestStorageService.isReadOnly(player.server)) {
-            return new ClaimOutcome(RewardClaimResult.DISABLED, 0, List.of());
-        }
-
-        PlayerQuestData playerData = QuestStorageService.getPlayerData(player);
-        int totalClaimed = 0;
-        List<String> summary = new ArrayList<>();
+    private static ClaimOutcome allAvailable(Delivery player, PlayerQuestData playerData, QuestRegistrySnapshot snapshot) {
+        if (playerData == null) return new ClaimOutcome(RewardClaimResult.ALREADY_CLAIMED, List.of());
+        List<ClaimedReward> summary = new ArrayList<>();
         RewardClaimResult haltedReason = null;
 
         for (QuestDefinition quest : snapshot.quests()) {
@@ -127,8 +163,7 @@ public final class QuestRewardService {
                 }
                 RewardClaimResult res = deliverSingleReward(player, rec, reward);
                 if (res == RewardClaimResult.SUCCESS) {
-                    totalClaimed++;
-                    summary.add(quest.id() + "#" + reward.id());
+                    summary.add(new ClaimedReward(quest.id(), reward.id()));
                 } else {
                     haltedReason = res;
                     break;
@@ -139,36 +174,33 @@ public final class QuestRewardService {
             }
         }
 
-        if (totalClaimed > 0) {
-            QuestStorageService.markDirty(player);
+        if (!summary.isEmpty()) {
             return new ClaimOutcome(
                     haltedReason != null ? RewardClaimResult.PARTIAL_SUCCESS : RewardClaimResult.SUCCESS,
-                    totalClaimed,
                     List.copyOf(summary)
             );
         }
         return new ClaimOutcome(
                 haltedReason != null ? haltedReason : RewardClaimResult.ALREADY_CLAIMED,
-                0,
                 List.of()
         );
     }
 
     private static RewardClaimResult deliverSingleReward(
-            ServerPlayer player,
+            Delivery player,
             QuestProgressRecord record,
             RewardDefinition reward
     ) {
         if (RewardType.ITEM.equals(reward.type())) {
             Item item = ForgeRegistries.ITEMS.getValue(reward.itemId());
-            if (item == null) {
+            if (item == null || item == Items.AIR) {
                 return RewardClaimResult.REWARD_NOT_FOUND;
             }
             ItemStack stack = new ItemStack(item, reward.count());
-            if (!canFitStackInInventory(player.getInventory(), stack)) {
+            Inventory inventory = player.inventory();
+            if (!canFitStackInInventory(inventory, stack)) {
                 return RewardClaimResult.INSUFFICIENT_INVENTORY_SPACE;
             }
-            Inventory inventory = player.getInventory();
             // Vanilla insertion may also merge into the offhand, so capture the
             // entire inventory rather than just the main slots used by preflight.
             List<ItemStack> before = new ArrayList<>(inventory.getContainerSize());
@@ -188,20 +220,17 @@ public final class QuestRewardService {
                 restoreInventory(inventory, before);
                 throw ex;
             }
+            inventory.setChanged();
             record.markRewardClaimed(reward.id());
-            QuestStorageService.markDirty(player);
+            player.dirty();
             return RewardClaimResult.SUCCESS;
         }
-        if (RewardType.XP_POINTS.equals(reward.type())) {
-            player.giveExperiencePoints(reward.amount());
+        if (RewardType.XP_POINTS.equals(reward.type()) || RewardType.XP_LEVELS.equals(reward.type())) {
+            if (!player.xp(reward.amount(), RewardType.XP_LEVELS.equals(reward.type()))) {
+                return RewardClaimResult.INVALID_REQUEST;
+            }
             record.markRewardClaimed(reward.id());
-            QuestStorageService.markDirty(player);
-            return RewardClaimResult.SUCCESS;
-        }
-        if (RewardType.XP_LEVELS.equals(reward.type())) {
-            player.giveExperienceLevels(reward.amount());
-            record.markRewardClaimed(reward.id());
-            QuestStorageService.markDirty(player);
+            player.dirty();
             return RewardClaimResult.SUCCESS;
         }
         return RewardClaimResult.REWARD_NOT_FOUND;

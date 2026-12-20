@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:clockwork_watch",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Chronometer Sync",
+  "subtitle": "Underground, only a clock tells you when dawn breaks.",
+  "description": "Craft a clock for the control room wall so you never surface into midnight.",
+  "icon": {
+    "item": "minecraft:clock"
+  },
+  "dependencies": [
+    "stillwatchingcore:navigation_tools"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:clock",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -2.36,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

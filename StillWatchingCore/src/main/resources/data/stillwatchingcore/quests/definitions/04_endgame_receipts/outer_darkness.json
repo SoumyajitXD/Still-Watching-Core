@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:outer_darkness",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Outer Darkness",
-  "subtitle": "Cross an End gateway and harvest outer-island fruit.",
-  "description": "Pass through an End gateway, then collect chorus fruit from the outer islands.",
+  "subtitle": "Harvest outer-island flora across the End.",
+  "description": "Venture across the outer End islands and gather Chorus Fruit and Chorus Flowers.",
   "icon": {
     "item": "minecraft:dragon_breath"
   },
@@ -14,30 +14,44 @@
   "dependency_mode": "all",
   "objectives": [
     {
-      "id": "task",
-      "type": "stillwatchingcore:advancement",
-      "advancement": "minecraft:end/enter_end_gateway",
-      "label": "Enter an End gateway"
+      "id": "chorus_flowers",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:chorus_flower",
+      "count": 2,
+      "consume": false,
+      "label": "Carry 2 chorus flowers"
     },
     {
       "id": "chorus",
       "type": "stillwatchingcore:inventory_count",
       "item": "minecraft:chorus_fruit",
-      "count": 4,
+      "count": 8,
       "consume": false,
-      "label": "Carry 4 chorus fruit"
+      "label": "Carry 8 chorus fruit"
     }
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 120
     }
   ],
   "layout": {
-    "x": -1.75,
-    "y": -2.48,
+    "x": 1.15,
+    "y": 2.60,
     "size": 1.0,
     "style": "standard"
   },

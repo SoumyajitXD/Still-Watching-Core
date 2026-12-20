@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:ranged_answer",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Ranged Answer",
   "subtitle": "Keep distance between yourself and whatever moved.",
   "description": "Craft a Bow and gather 32 Arrows for threats you would rather not meet at arm's length.",
@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:arrow",
       "count": 16
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:string",
+      "item": "minecraft:flint",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
     }
   ],
   "layout": {
-    "x": 2.4,
-    "y": 4.3,
+    "x": 1.15,
+    "y": -0.02,
     "size": 1.0,
     "style": "optional"
   },

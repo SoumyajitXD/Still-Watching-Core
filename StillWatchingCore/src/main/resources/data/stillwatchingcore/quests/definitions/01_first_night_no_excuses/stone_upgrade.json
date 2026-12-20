@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:stone_sword",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
       "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
     }
   ],
   "layout": {
-    "x": 1.8,
-    "y": 0.8,
+    "x": 2.30,
+    "y": -3.90,
     "size": 1.0,
     "style": "standard"
   },

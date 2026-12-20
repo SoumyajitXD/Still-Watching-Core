@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:glass",
       "count": 16
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
-      "count": 16
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
     }
   ],
   "layout": {
-    "x": 2.0,
-    "y": -3.2,
+    "x": 2.30,
+    "y": 4.12,
     "size": 1.2,
     "style": "milestone"
   },

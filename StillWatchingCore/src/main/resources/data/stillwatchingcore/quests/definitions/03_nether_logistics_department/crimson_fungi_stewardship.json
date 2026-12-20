@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:crimson_fungi_stewardship",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Fungal Samples",
+  "subtitle": "Collect both Nether fungi for breeding and warped lures.",
+  "description": "Gather crimson and warped fungi from the Nether forests.",
+  "icon": {
+    "item": "minecraft:warped_fungus"
+  },
+  "dependencies": [
+    "stillwatchingcore:crimson_lumber",
+    "stillwatchingcore:warped_lumber"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:crimson_fungus",
+      "count": 6
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:warped_fungus",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bone_meal",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 70
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": 1.50,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

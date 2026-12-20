@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:leather_bound",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Hide Over Bone",
+  "subtitle": "Any barrier between claws and ribs helps.",
+  "description": "Before iron is plentiful, stitched leather is better than bare cloth. Craft and equip a leather chestplate.",
+  "icon": {
+    "item": "minecraft:leather_chestplate"
+  },
+  "dependencies": [
+    "stillwatchingcore:crafting_braincell"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:leather_chestplate",
+      "slot": "chest",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:leather",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": -2.60,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

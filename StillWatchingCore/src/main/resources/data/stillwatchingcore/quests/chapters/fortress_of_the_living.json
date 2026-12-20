@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:fortress_of_the_living",
+  "order_index": 3,
+  "title": "Fortress of the Living",
+  "subtitle": "Protect settlements, patrol hostile ground, and prepare the portal.",
+  "icon": {
+    "item": "minecraft:shield"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_04.png"
+}

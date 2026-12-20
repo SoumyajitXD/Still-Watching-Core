@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:night_watch_one",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "First Night Watch",
+  "subtitle": "Two minutes under the open dark.",
+  "description": "Hold your ground through the night cycle without retreating. Listen, watch the perimeter, and survive.",
+  "icon": {
+    "item": "minecraft:clock"
+  },
+  "dependencies": [
+    "stillwatchingcore:torch_discipline"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:survive",
+      "duration_ticks": 2400,
+      "night_only": true
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 38
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 7.54,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

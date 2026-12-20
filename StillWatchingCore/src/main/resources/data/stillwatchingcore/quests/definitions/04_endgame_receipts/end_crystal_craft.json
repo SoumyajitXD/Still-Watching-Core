@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:end_crystal_craft",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Resurrection Crystal",
+  "subtitle": "Four crystals wake the guardian.",
+  "description": "Craft four End Crystals in preparation for a second Dragon encounter.",
+  "icon": {
+    "item": "minecraft:end_crystal"
+  },
+  "dependencies": [
+    "stillwatchingcore:dragon_cleared"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:end_crystal",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": -4.54,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

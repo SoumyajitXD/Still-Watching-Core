@@ -4,7 +4,7 @@
   "chapter": "stillwatchingcore:overworld_control_room",
   "title": "Anvil Authority",
   "subtitle": "Repair what keeps you alive.",
-  "description": "Craft and place an Anvil so your best gear can be repaired and combined.",
+  "description": "Craft an Anvil and use it to repair or combine gear so your best equipment endures.",
   "icon": {
     "item": "minecraft:anvil"
   },
@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:experience_bottle",
-      "count": 12
+      "count": 10
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:name_tag",
       "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
     }
   ],
   "layout": {
-    "x": -2.4,
-    "y": -1.2,
+    "x": -2.30,
+    "y": 2.80,
     "size": 1.0,
     "style": "standard"
   },

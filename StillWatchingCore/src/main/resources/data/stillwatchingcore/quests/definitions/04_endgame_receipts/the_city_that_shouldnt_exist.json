@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:the_city_that_shouldnt_exist",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "The City That Shouldn't Exist",
   "subtitle": "Vertical geometry built for things that do not walk.",
   "description": "Breach the interior of an End City and reach the upper spire or End Ship dock without falling into the void.",
@@ -23,15 +23,20 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_apple",
-      "count": 2
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 1.2,
-    "y": -1.1,
+    "x": 3.45,
+    "y": -2.58,
     "size": 1.0,
     "style": "standard"
   },

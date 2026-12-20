@@ -18,27 +18,31 @@ import java.util.Set;
 public final class ProgressDelta {
     public record ObjectiveUpdate(ResourceLocation questId, String objectiveId, long progress) {}
 
-    private final List<ObjectiveUpdate> objectiveUpdates = new ArrayList<>();
-    private final Set<ResourceLocation> newlyUnlockedQuests = new LinkedHashSet<>();
-    private final Set<ResourceLocation> newlyCompletedQuests = new LinkedHashSet<>();
-    private final Set<ResourceLocation> newlyCompletedChapters = new LinkedHashSet<>();
+    private List<ObjectiveUpdate> objectiveUpdates;
+    private Set<ResourceLocation> newlyUnlockedQuests;
+    private Set<ResourceLocation> newlyCompletedQuests;
+    private Set<ResourceLocation> newlyCompletedChapters;
     private boolean dirty;
 
     public void recordObjectiveUpdate(ResourceLocation questId, String objectiveId, long progress) {
+        if (objectiveUpdates == null) objectiveUpdates = new ArrayList<>(1);
         objectiveUpdates.add(new ObjectiveUpdate(questId, objectiveId, progress));
         dirty = true;
     }
 
     public void recordQuestUnlocked(ResourceLocation questId) {
+        if (newlyUnlockedQuests == null) newlyUnlockedQuests = new LinkedHashSet<>();
         newlyUnlockedQuests.add(questId);
     }
 
     public void recordQuestCompleted(ResourceLocation questId) {
+        if (newlyCompletedQuests == null) newlyCompletedQuests = new LinkedHashSet<>();
         newlyCompletedQuests.add(questId);
         dirty = true;
     }
 
     public void recordChapterCompleted(ResourceLocation chapterId) {
+        if (newlyCompletedChapters == null) newlyCompletedChapters = new LinkedHashSet<>();
         newlyCompletedChapters.add(chapterId);
     }
 
@@ -47,18 +51,18 @@ public final class ProgressDelta {
     }
 
     public List<ObjectiveUpdate> getObjectiveUpdates() {
-        return objectiveUpdates;
+        return objectiveUpdates == null ? List.of() : objectiveUpdates;
     }
 
     public Set<ResourceLocation> getNewlyUnlockedQuests() {
-        return newlyUnlockedQuests;
+        return newlyUnlockedQuests == null ? Set.of() : newlyUnlockedQuests;
     }
 
     public Set<ResourceLocation> getNewlyCompletedQuests() {
-        return newlyCompletedQuests;
+        return newlyCompletedQuests == null ? Set.of() : newlyCompletedQuests;
     }
 
     public Set<ResourceLocation> getNewlyCompletedChapters() {
-        return newlyCompletedChapters;
+        return newlyCompletedChapters == null ? Set.of() : newlyCompletedChapters;
     }
 }

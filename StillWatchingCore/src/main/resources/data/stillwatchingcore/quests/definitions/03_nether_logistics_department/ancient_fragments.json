@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ancient_fragments",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "First Scrap",
+  "subtitle": "Blast-resistant metal buried beneath the netherrack.",
+  "description": "Smelt your first piece of netherite scrap from ancient debris.",
+  "icon": {
+    "item": "minecraft:netherite_scrap"
+  },
+  "dependencies": [
+    "stillwatchingcore:bastion_recon"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:smelt_item",
+      "item": "minecraft:netherite_scrap",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": -3.88,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

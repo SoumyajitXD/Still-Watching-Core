@@ -42,4 +42,22 @@ class QuestGraphMathTest {
         assertEquals(QuestGraphMath.MIN_ZOOM,
                 QuestGraphMath.fitZoom(-1000, -1000, 1000, 1000, 20, 20, 20));
     }
+
+    @Test
+    void edgeCullingAndSmallLargeWindowBoundsWorkCorrectly() {
+        // Completely offscreen left
+        assertFalse(QuestGraphMath.isEdgeVisible(10, 50, 80, 200, 100, 100, 500, 400));
+        // Completely offscreen bottom
+        assertFalse(QuestGraphMath.isEdgeVisible(150, 420, 300, 500, 100, 100, 500, 400));
+        // Spanning across viewport even though both endpoints are outside
+        assertTrue(QuestGraphMath.isEdgeVisible(50, 250, 600, 250, 100, 100, 500, 400));
+        // Inside viewport
+        assertTrue(QuestGraphMath.isEdgeVisible(120, 150, 300, 250, 100, 100, 500, 400));
+
+        // Small window (GUI scale 4 / 320x240) vs large window (1920x1080)
+        double smallFit = QuestGraphMath.fitZoom(-8, -5, 8, 5, 180, 160, 16);
+        double largeFit = QuestGraphMath.fitZoom(-8, -5, 8, 5, 1400, 900, 24);
+        assertTrue(smallFit >= QuestGraphMath.MIN_ZOOM && smallFit <= QuestGraphMath.MAX_ZOOM);
+        assertTrue(largeFit >= smallFit && largeFit <= QuestGraphMath.MAX_ZOOM);
+    }
 }

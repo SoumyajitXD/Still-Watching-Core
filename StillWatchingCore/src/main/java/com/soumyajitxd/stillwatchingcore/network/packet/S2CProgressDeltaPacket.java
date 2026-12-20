@@ -5,9 +5,11 @@
 
 package com.soumyajitxd.stillwatchingcore.network.packet;
 
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.network.PacketCodecBounds;
 import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
 import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
+import com.soumyajitxd.stillwatchingcore.quest.reward.QuestRewardService;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkEvent;
@@ -51,7 +53,51 @@ public record S2CProgressDeltaPacket(
         );
     }
 
+    public static List<S2CProgressDeltaPacket> fromDeltaBatches(int revision, ProgressDelta delta) {
+        if (!delta.isDirty() && delta.getNewlyUnlockedQuests().isEmpty() && delta.getNewlyCompletedChapters().isEmpty()) {
+            return List.of();
+        }
+        S2CProgressDeltaPacket packet = fromDelta(revision, delta);
+        List<ObjectiveUpdateEntry> updates = packet.objectiveUpdates();
+        int limit = PacketCodecBounds.MAX_QUESTS;
+        if (updates.size() <= limit) {
+            return List.of(packet);
+        }
+        List<S2CProgressDeltaPacket> batches = new ArrayList<>();
+        int offset = 0;
+        // Apply all objective progress before the final completion/notification payload.
+        while (offset + limit < updates.size()) {
+            batches.add(new S2CProgressDeltaPacket(revision, updates.subList(offset, offset + limit),
+                    List.of(), List.of(), List.of(), List.of(), false, null));
+            offset += limit;
+        }
+        batches.add(new S2CProgressDeltaPacket(revision, updates.subList(offset, updates.size()),
+                packet.newlyUnlockedQuests(), packet.newlyCompletedQuests(), packet.newlyCompletedChapters(),
+                List.of(), false, null));
+        return List.copyOf(batches);
+    }
+
+    public static List<S2CProgressDeltaPacket> fromClaimBatches(int revision, List<QuestRewardService.ClaimedReward> claims) {
+        if (claims.isEmpty()) {
+            return List.of();
+        }
+        List<S2CProgressDeltaPacket> batches = new ArrayList<>();
+        int limit = PacketCodecBounds.MAX_QUESTS;
+        for (int start = 0; start < claims.size(); start += limit) {
+            int end = Math.min(start + limit, claims.size());
+            List<ClaimedRewardEntry> entries = new ArrayList<>(end - start);
+            for (int index = start; index < end; index++) {
+                var claim = claims.get(index);
+                entries.add(new ClaimedRewardEntry(claim.questId(), claim.rewardId()));
+            }
+            batches.add(new S2CProgressDeltaPacket(revision, List.of(), List.of(), List.of(),
+                    List.of(), List.copyOf(entries), false, null));
+        }
+        return List.copyOf(batches);
+    }
+
     public static void encode(S2CProgressDeltaPacket msg, FriendlyByteBuf buf) {
+        int start = buf.writerIndex();
         buf.writeVarInt(msg.definitionRevision);
 
         buf.writeVarInt(msg.objectiveUpdates.size());
@@ -75,6 +121,7 @@ public record S2CProgressDeltaPacket(
         if (msg.updateTrackedQuest) {
             PacketCodecBounds.writeNullableRl(buf, msg.trackedQuestId);
         }
+        OverwatchDiagnostics.recordProgressPayload(buf.writerIndex() - start);
     }
 
     public static S2CProgressDeltaPacket decode(FriendlyByteBuf buf) {

@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 140
     }
   ],
   "layout": {
-    "x": -0.65,
-    "y": 5.88,
+    "x": 2.30,
+    "y": 2.32,
     "size": 1.0,
     "style": "standard"
   },

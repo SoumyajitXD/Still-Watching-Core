@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:netherite_pick",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Abyssal Breaker",
+  "subtitle": "Cut obsidian and deepslate without pause.",
+  "description": "Upgrade a pickaxe to netherite for endgame excavation.",
+  "icon": {
+    "item": "minecraft:netherite_pickaxe"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_netherite_upgrade"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_pickaxe",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 3.26,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

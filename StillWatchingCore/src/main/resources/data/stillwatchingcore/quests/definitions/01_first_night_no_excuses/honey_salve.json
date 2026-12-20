@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:honey_salve",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Apiary Tincture",
+  "subtitle": "Sweetness to steady shaking hands.",
+  "description": "Honey bottles clear poison and restore stamina in a pinch. Bottle two from a nest or hive.",
+  "icon": {
+    "item": "minecraft:honey_bottle"
+  },
+  "dependencies": [
+    "stillwatchingcore:field_medic"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:honey_bottle",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass_bottle",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 38
+    }
+  ],
+  "layout": {
+    "x": 4.60,
+    "y": 0.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

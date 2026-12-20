@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:hostile_territory",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Hostile Territory",
   "subtitle": "Abandoned structures rarely stay abandoned.",
   "description": "Push into hostile territory and eliminate 10 qualifying hostile entities.",
@@ -24,21 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:emerald",
       "count": 6
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:golden_apple",
-      "count": 1
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 95
     }
   ],
   "layout": {
-    "x": 2.2,
-    "y": 4.5,
+    "x": 0.00,
+    "y": -1.52,
     "size": 1.2,
     "style": "milestone"
   },

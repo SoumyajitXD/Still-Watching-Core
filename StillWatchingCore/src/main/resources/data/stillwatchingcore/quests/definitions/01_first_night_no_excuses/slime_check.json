@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:slime_check",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Subterranean Residue",
+  "subtitle": "Something viscous moves in the deep chunks.",
+  "description": "Collect slime balls from surface swamps or deep caverns for future sticky pistons and leads.",
+  "icon": {
+    "item": "minecraft:slime_ball"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_cave_run"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:slime_ball",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:string",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": -3.45,
+    "y": 1.54,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

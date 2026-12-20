@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:elytra_acquired",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Elytra Acquired",
   "subtitle": "Wings above the abyss.",
   "description": "Claim an Elytra from an End Ship.",
@@ -25,22 +25,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:firework_rocket",
-      "count": 64
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:phantom_membrane",
-      "count": 16
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 230
     }
   ],
   "layout": {
-    "x": 5.2,
-    "y": -1.1,
-    "size": 1.45,
+    "x": 8.05,
+    "y": -0.84,
+    "size": 1.43,
     "style": "milestone"
   },
   "optional": false,

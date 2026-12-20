@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:portal_materials",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Portal Materials",
   "subtitle": "Ten blocks of volcanic glass.",
   "description": "Harvest 10 Obsidian. You are building a door to somewhere much worse.",
@@ -25,21 +25,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:flint_and_steel",
-      "count": 1
+      "item": "minecraft:crying_obsidian",
+      "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:golden_apple",
-      "count": 1
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
     }
   ],
   "layout": {
-    "x": 2.2,
-    "y": -1.5,
+    "x": -4.60,
+    "y": 5.18,
     "size": 1.0,
     "style": "standard"
   },

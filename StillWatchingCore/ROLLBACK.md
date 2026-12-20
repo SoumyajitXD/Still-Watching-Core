@@ -1,7 +1,8 @@
-# Rollback Instructions — Still Watching Core
+# Rollback Instructions — Still Watching Core V1.1.0
 
-1. Stop the Minecraft client/server.
-2. Remove `StillWatchingCore-1.0.1-candidate.jar` from `mods/`.
-3. Restore your backed-up world (`world/data/stillwatchingcore_quests.dat`) and configuration files before downgrading.
-4. Note: V1.0.0 contains 17 disputed third-party compatibility resources (removed in V1.0.1) and is preserved locally for regression reference only; do not redistribute V1.0.0 publicly pending clearance.
-5. Native progression data (`world/data/stillwatchingcore_quests.dat`) uses schema v1 in both V1.0.0 and V1.0.1 and is isolated from vanilla world chunks.
+1. Stop the Minecraft client and/or dedicated server.
+2. Remove `stillwatchingcore-1.1.0.jar` from `mods/`.
+3. Restore your desired previous artifact:
+   - To roll back to **`1.0.2-dev.7`**: restore `development/V1.0.2-dev.7/StillWatchingCore-1.0.2-dev.7.jar` (identical schema `v1` and campaign revision `v1.0.2-dev.4`; no world restore required).
+   - To roll back to **`1.0.1`**: restore `releases/V1.0.1/StillWatchingCore-1.0.1.jar` **and** restore your pre-upgrade world backup so progress for the 128 new quests is not orphaned.
+4. Native progression data (`world/data/stillwatchingcore_quests.dat`) is isolated in its own `SavedData` file and does not modify vanilla world chunks or FTB Quests data.

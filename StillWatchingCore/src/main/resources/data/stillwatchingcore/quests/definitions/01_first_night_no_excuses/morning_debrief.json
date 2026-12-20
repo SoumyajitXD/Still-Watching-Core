@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:morning_debrief",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Morning Debrief",
   "subtitle": "Resupply light and food before stepping outside.",
   "description": "Restock for the next day: carry torches and bread.",
@@ -32,14 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 2
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 45
     }
   ],
   "layout": {
-    "x": 7.68,
-    "y": 0.75,
+    "x": 5.75,
+    "y": 2.40,
     "size": 1.0,
     "style": "standard"
   },

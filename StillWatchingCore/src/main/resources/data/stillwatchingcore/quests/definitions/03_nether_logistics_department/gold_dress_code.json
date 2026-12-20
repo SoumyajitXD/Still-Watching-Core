@@ -24,15 +24,20 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:gold_ingot",
-      "count": 12
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
     }
   ],
   "layout": {
-    "x": -6.8,
-    "y": 0.0,
+    "x": -5.75,
+    "y": 1.10,
     "size": 1.2,
     "style": "milestone"
   },

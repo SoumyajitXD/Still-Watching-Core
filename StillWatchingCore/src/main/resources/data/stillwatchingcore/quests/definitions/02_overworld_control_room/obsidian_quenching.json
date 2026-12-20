@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:obsidian_quenching",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Volcanic Glass",
+  "subtitle": "Break the hardest natural stone in the Overworld.",
+  "description": "Mine obsidian directly with a diamond pickaxe to prove your deep-mining readiness.",
+  "icon": {
+    "item": "minecraft:obsidian"
+  },
+  "dependencies": [
+    "stillwatchingcore:portal_materials"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:break_block",
+      "block": "minecraft:obsidian",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 6.24,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

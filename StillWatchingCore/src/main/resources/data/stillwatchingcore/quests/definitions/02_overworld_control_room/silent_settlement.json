@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:silent_settlement",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Silent Settlement",
   "subtitle": "Trade with local survivors while supplies hold.",
   "description": "Make peaceful contact by trading with a villager.",
@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 4
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 45
     }
   ],
   "layout": {
-    "x": -1.25,
-    "y": 5.38,
+    "x": 0.00,
+    "y": 0.42,
     "size": 1.0,
     "style": "standard"
   },

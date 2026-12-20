@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:return_from_hell",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Return From Hell",
   "subtitle": "You went into the furnace and came out with the keys.",
   "description": "Complete your Nether logistics: Fire Resistance ready, extraction kit proven, and Eyes of Ender forged.",
@@ -25,22 +25,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:diamond",
-      "count": 3
+      "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_pearl",
       "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 175
     }
   ],
   "layout": {
-    "x": 5.2,
-    "y": -2.2,
-    "size": 1.45,
+    "x": 3.45,
+    "y": 5.04,
+    "size": 1.43,
     "style": "milestone"
   },
   "optional": false,

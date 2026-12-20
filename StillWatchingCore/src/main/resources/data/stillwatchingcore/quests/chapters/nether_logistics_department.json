@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_logistics_department",
+  "order_index": 4,
+  "title": "Nether Logistics Department",
+  "subtitle": "Secure the crossing, source supplies, and prepare for infernal expeditions.",
+  "icon": {
+    "item": "minecraft:golden_helmet"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_05.png"
+}

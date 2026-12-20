@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:phantom_menace",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Skies Are Watching",
+  "subtitle": "Insomnia draws predators from above.",
+  "description": "Slay three phantoms and recover their membranes for future flight repairs.",
+  "icon": {
+    "item": "minecraft:phantom_membrane"
+  },
+  "dependencies": [
+    "stillwatchingcore:night_patrol"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:phantom",
+      "count": 3
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:phantom_membrane",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": 4.60,
+    "y": -0.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

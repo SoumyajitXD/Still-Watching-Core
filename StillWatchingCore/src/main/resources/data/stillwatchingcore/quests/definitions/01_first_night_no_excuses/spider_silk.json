@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:spider_silk",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Web Cutter",
+  "subtitle": "They drop from the canopy when you least expect it.",
+  "description": "Hunt three spiders after dusk and collect their silk for bows and fishing lines.",
+  "icon": {
+    "item": "minecraft:string"
+  },
+  "dependencies": [
+    "stillwatchingcore:hostile_contact"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:spider",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 38
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -1.28,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

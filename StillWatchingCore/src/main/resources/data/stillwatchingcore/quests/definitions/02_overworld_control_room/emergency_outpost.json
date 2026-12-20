@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:emergency_outpost",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Emergency Outpost",
   "subtitle": "Never be more than half a day's sprint from locked walls.",
   "description": "Build a secondary fortified safehouse far from your main base, stocked with a spare bed, chest, and emergency food.",
@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_pearl",
       "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cooked_beef",
       "count": 6
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
     }
   ],
   "layout": {
-    "x": 2.2,
-    "y": 2.3,
+    "x": -2.30,
+    "y": -2.58,
     "size": 1.0,
     "style": "standard"
   },

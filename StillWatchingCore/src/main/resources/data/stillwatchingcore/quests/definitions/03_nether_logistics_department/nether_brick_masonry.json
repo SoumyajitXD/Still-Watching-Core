@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_brick_masonry",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Fortress Masonry",
+  "subtitle": "Fireproof brick for forward bunkers.",
+  "description": "Smelt netherrack into bricks and craft nether brick blocks for ghast-proof shelters.",
+  "icon": {
+    "item": "minecraft:nether_bricks"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:nether_bricks",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 75
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": -2.80,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

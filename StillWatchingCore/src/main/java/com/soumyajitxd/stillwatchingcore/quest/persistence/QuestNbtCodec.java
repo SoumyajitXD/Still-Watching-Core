@@ -14,6 +14,8 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 
+import javax.annotation.Nullable;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -24,8 +26,15 @@ import java.util.UUID;
  */
 public final class QuestNbtCodec {
     public static final int CURRENT_SCHEMA_VERSION = 1;
+    public static final int MAX_PLAYERS = 4096;
+    public static final int MAX_QUESTS_PER_PLAYER = 1024;
+    public static final int MAX_OBJECTIVES_PER_QUEST = 64;
+    public static final int MAX_REWARDS_PER_QUEST = 32;
+    public static final int MAX_STRING_LENGTH = 512;
 
     private static final String KEY_SCHEMA_VERSION = "schema_version";
+    private static final String KEY_CAMPAIGN_REVISION = "campaign_revision";
+    private static final String KEY_QUEST_FINGERPRINTS = "quest_fingerprints";
     private static final String KEY_PLAYERS = "players";
     private static final String KEY_TRACKED_QUEST = "tracked_quest";
     private static final String KEY_QUESTS = "quests";
@@ -37,8 +46,30 @@ public final class QuestNbtCodec {
     private QuestNbtCodec() {}
 
     public static CompoundTag saveAll(Map<UUID, PlayerQuestData> players) {
+        return saveAll(players, null, Collections.emptyMap());
+    }
+
+    public static CompoundTag saveAll(
+            Map<UUID, PlayerQuestData> players,
+            @Nullable String campaignRevision,
+            Map<ResourceLocation, Map<String, String>> questFingerprints
+    ) {
         CompoundTag root = new CompoundTag();
         root.putInt(KEY_SCHEMA_VERSION, CURRENT_SCHEMA_VERSION);
+        if (campaignRevision != null && !campaignRevision.isBlank()) {
+            root.putString(KEY_CAMPAIGN_REVISION, campaignRevision);
+        }
+        if (questFingerprints != null && !questFingerprints.isEmpty()) {
+            CompoundTag fpTag = new CompoundTag();
+            for (var questEntry : questFingerprints.entrySet()) {
+                CompoundTag objFpTag = new CompoundTag();
+                for (var objEntry : questEntry.getValue().entrySet()) {
+                    objFpTag.putString(objEntry.getKey(), objEntry.getValue());
+                }
+                fpTag.put(questEntry.getKey().toString(), objFpTag);
+            }
+            root.put(KEY_QUEST_FINGERPRINTS, fpTag);
+        }
 
         CompoundTag playersTag = new CompoundTag();
         for (var entry : players.entrySet()) {
@@ -73,14 +104,18 @@ public final class QuestNbtCodec {
         }
 
         CompoundTag objTag = new CompoundTag();
-        for (var entry : rec.getObjectiveProgressView().entrySet()) {
-            objTag.putLong(entry.getKey(), Math.max(0L, entry.getValue()));
+        if (rec.hasObjectiveEntries()) {
+            for (var entry : rec.getObjectiveProgressView().entrySet()) {
+                objTag.putLong(entry.getKey(), Math.max(0L, entry.getValue()));
+            }
         }
         tag.put(KEY_OBJECTIVES, objTag);
 
         ListTag rewardsTag = new ListTag();
-        for (String rewardId : rec.getClaimedRewardIdsView()) {
-            rewardsTag.add(StringTag.valueOf(rewardId));
+        if (rec.hasRewardEntries()) {
+            for (String rewardId : rec.getClaimedRewardIdsView()) {
+                rewardsTag.add(StringTag.valueOf(rewardId));
+            }
         }
         tag.put(KEY_CLAIMED_REWARDS, rewardsTag);
         return tag;
@@ -89,7 +124,7 @@ public final class QuestNbtCodec {
     public static LoadResult loadAll(CompoundTag root) {
         Map<UUID, PlayerQuestData> players = new LinkedHashMap<>();
         if (root == null || root.isEmpty()) {
-            return new LoadResult(players, CURRENT_SCHEMA_VERSION, false, false, null);
+            return new LoadResult(players, CURRENT_SCHEMA_VERSION, false, false, null, null, Collections.emptyMap());
         }
 
         int version = root.contains(KEY_SCHEMA_VERSION, Tag.TAG_INT)
@@ -100,7 +135,7 @@ public final class QuestNbtCodec {
                     "Encountered future quest persistence schema v{} (supported <= v{}). Entering read-only preservation mode.",
                     version, CURRENT_SCHEMA_VERSION
             );
-            return new LoadResult(players, version, true, false, root.copy());
+            return new LoadResult(players, version, true, false, root.copy(), null, Collections.emptyMap());
         }
 
         // A partial parse followed by a normal save would silently erase corrupt fields.
@@ -110,12 +145,21 @@ public final class QuestNbtCodec {
             StillWatchingCore.LOGGER.error("Malformed quest save data detected; entering read-only preservation mode. Back up and repair the quest data before continuing.");
         }
 
+        String campaignRevision = root.contains(KEY_CAMPAIGN_REVISION, Tag.TAG_STRING)
+                ? root.getString(KEY_CAMPAIGN_REVISION)
+                : null;
+        Map<ResourceLocation, Map<String, String>> fingerprints = loadFingerprints(root);
+
         if (!root.contains(KEY_PLAYERS, Tag.TAG_COMPOUND)) {
-            return new LoadResult(players, version, false, malformed, malformed ? root.copy() : null);
+            return new LoadResult(players, version, false, malformed, malformed ? root.copy() : null, campaignRevision, fingerprints);
         }
 
         CompoundTag playersTag = root.getCompound(KEY_PLAYERS);
+        int playerCount = 0;
         for (String uuidKey : playersTag.getAllKeys()) {
+            if (playerCount >= MAX_PLAYERS) {
+                break;
+            }
             UUID uuid;
             try {
                 uuid = UUID.fromString(uuidKey);
@@ -129,46 +173,98 @@ public final class QuestNbtCodec {
             }
             PlayerQuestData playerData = loadPlayer(uuid, playersTag.getCompound(uuidKey));
             players.put(uuid, playerData);
+            playerCount++;
         }
-        return new LoadResult(players, version, false, malformed, malformed ? root.copy() : null);
+        return new LoadResult(players, version, false, malformed, malformed ? root.copy() : null, campaignRevision, fingerprints);
+    }
+
+    private static Map<ResourceLocation, Map<String, String>> loadFingerprints(CompoundTag root) {
+        if (!root.contains(KEY_QUEST_FINGERPRINTS, Tag.TAG_COMPOUND)) {
+            return Collections.emptyMap();
+        }
+        CompoundTag fpTag = root.getCompound(KEY_QUEST_FINGERPRINTS);
+        Map<ResourceLocation, Map<String, String>> result = new LinkedHashMap<>();
+        for (String questKey : fpTag.getAllKeys()) {
+            ResourceLocation questId = ResourceLocation.tryParse(questKey);
+            if (questId == null || !fpTag.contains(questKey, Tag.TAG_COMPOUND)) {
+                continue;
+            }
+            CompoundTag objFpTag = fpTag.getCompound(questKey);
+            Map<String, String> objMap = new LinkedHashMap<>();
+            for (String objId : objFpTag.getAllKeys()) {
+                if (objFpTag.contains(objId, Tag.TAG_STRING)) {
+                    objMap.put(objId, objFpTag.getString(objId));
+                }
+            }
+            result.put(questId, Collections.unmodifiableMap(objMap));
+        }
+        return Collections.unmodifiableMap(result);
     }
 
     private static boolean hasMalformedData(CompoundTag root) {
         // Unknown fields cannot be round-tripped by this schema. Treat them as
         // unrecognized data, not as permission to discard them on the next save.
-        if (!hasOnlyKeys(root, Set.of(KEY_SCHEMA_VERSION, KEY_PLAYERS))) return true;
+        if (!hasOnlyKeys(root, Set.of(KEY_SCHEMA_VERSION, KEY_CAMPAIGN_REVISION, KEY_QUEST_FINGERPRINTS, KEY_PLAYERS))) return true;
         if (root.contains(KEY_SCHEMA_VERSION) && !root.contains(KEY_SCHEMA_VERSION, Tag.TAG_INT)) return true;
         if (root.contains(KEY_SCHEMA_VERSION, Tag.TAG_INT) && root.getInt(KEY_SCHEMA_VERSION) < 0) return true;
+        if (root.contains(KEY_CAMPAIGN_REVISION)) {
+            if (!root.contains(KEY_CAMPAIGN_REVISION, Tag.TAG_STRING)) return true;
+            String rev = root.getString(KEY_CAMPAIGN_REVISION);
+            if (rev.isBlank() || rev.length() > MAX_STRING_LENGTH) return true;
+        }
+        if (root.contains(KEY_QUEST_FINGERPRINTS)) {
+            if (!root.contains(KEY_QUEST_FINGERPRINTS, Tag.TAG_COMPOUND)) return true;
+            CompoundTag fp = root.getCompound(KEY_QUEST_FINGERPRINTS);
+            if (fp.getAllKeys().size() > MAX_QUESTS_PER_PLAYER) return true;
+            for (String qk : fp.getAllKeys()) {
+                if (ResourceLocation.tryParse(qk) == null || !fp.contains(qk, Tag.TAG_COMPOUND)) return true;
+                CompoundTag objFp = fp.getCompound(qk);
+                if (objFp.getAllKeys().size() > MAX_OBJECTIVES_PER_QUEST) return true;
+                for (String ok : objFp.getAllKeys()) {
+                    if (!objFp.contains(ok, Tag.TAG_STRING) || objFp.getString(ok).length() > MAX_STRING_LENGTH) return true;
+                }
+            }
+        }
         if (root.contains(KEY_PLAYERS) && !root.contains(KEY_PLAYERS, Tag.TAG_COMPOUND)) return true;
         if (!root.contains(KEY_PLAYERS, Tag.TAG_COMPOUND)) return false;
         CompoundTag players = root.getCompound(KEY_PLAYERS);
+        if (players.getAllKeys().size() > MAX_PLAYERS) return true;
         for (String id : players.getAllKeys()) {
             try { UUID.fromString(id); } catch (IllegalArgumentException ex) { return true; }
             if (!players.contains(id, Tag.TAG_COMPOUND)) return true;
             CompoundTag player = players.getCompound(id);
             if (!hasOnlyKeys(player, Set.of(KEY_TRACKED_QUEST, KEY_QUESTS))) return true;
-            if (player.contains(KEY_TRACKED_QUEST) && (!player.contains(KEY_TRACKED_QUEST, Tag.TAG_STRING)
-                    || ResourceLocation.tryParse(player.getString(KEY_TRACKED_QUEST)) == null)) return true;
+            if (player.contains(KEY_TRACKED_QUEST)) {
+                if (!player.contains(KEY_TRACKED_QUEST, Tag.TAG_STRING)) return true;
+                String trackedStr = player.getString(KEY_TRACKED_QUEST);
+                if (trackedStr.length() > MAX_STRING_LENGTH || ResourceLocation.tryParse(trackedStr) == null) return true;
+            }
             if (player.contains(KEY_QUESTS) && !player.contains(KEY_QUESTS, Tag.TAG_COMPOUND)) return true;
             CompoundTag quests = player.getCompound(KEY_QUESTS);
+            if (quests.getAllKeys().size() > MAX_QUESTS_PER_PLAYER) return true;
             for (String quest : quests.getAllKeys()) {
-                if (!quests.contains(quest, Tag.TAG_COMPOUND)) return true;
+                if (quest.length() > MAX_STRING_LENGTH || !quests.contains(quest, Tag.TAG_COMPOUND)) return true;
                 // Unparseable IDs are retained verbatim by loadPlayer.
                 if (ResourceLocation.tryParse(quest) == null) continue;
                 CompoundTag rec = quests.getCompound(quest);
                 if (!hasOnlyKeys(rec, Set.of(KEY_COMPLETED, KEY_COMPLETED_AT, KEY_OBJECTIVES, KEY_CLAIMED_REWARDS))) return true;
                 if (rec.contains(KEY_COMPLETED) && !rec.contains(KEY_COMPLETED, Tag.TAG_BYTE)) return true;
-                if (rec.contains(KEY_COMPLETED_AT) && !rec.contains(KEY_COMPLETED_AT, Tag.TAG_LONG)) return true;
+                if (rec.contains(KEY_COMPLETED_AT) && (!rec.contains(KEY_COMPLETED_AT, Tag.TAG_LONG) || rec.getLong(KEY_COMPLETED_AT) < 0L)) return true;
                 if (rec.contains(KEY_OBJECTIVES) && !rec.contains(KEY_OBJECTIVES, Tag.TAG_COMPOUND)) return true;
                 CompoundTag objectives = rec.getCompound(KEY_OBJECTIVES);
+                if (objectives.getAllKeys().size() > MAX_OBJECTIVES_PER_QUEST) return true;
                 for (String objective : objectives.getAllKeys()) {
-                    if (!objectives.contains(objective, Tag.TAG_ANY_NUMERIC) || objectives.getLong(objective) < 0L) return true;
+                    if (objective.length() > MAX_STRING_LENGTH || !objectives.contains(objective, Tag.TAG_ANY_NUMERIC) || objectives.getLong(objective) < 0L) return true;
                 }
                 if (rec.contains(KEY_CLAIMED_REWARDS)) {
                     if (!rec.contains(KEY_CLAIMED_REWARDS, Tag.TAG_LIST)) return true;
                     ListTag rewards = (ListTag) rec.get(KEY_CLAIMED_REWARDS);
+                    if (rewards.size() > MAX_REWARDS_PER_QUEST) return true;
                     if (!rewards.isEmpty() && rewards.getElementType() != Tag.TAG_STRING) return true;
-                    for (int i = 0; i < rewards.size(); i++) if (rewards.getString(i).isBlank()) return true;
+                    for (int i = 0; i < rewards.size(); i++) {
+                        String rw = rewards.getString(i);
+                        if (rw.isBlank() || rw.length() > MAX_STRING_LENGTH) return true;
+                    }
                 }
             }
         }
@@ -233,6 +329,8 @@ public final class QuestNbtCodec {
             int loadedSchemaVersion,
             boolean futureSchemaDetected,
             boolean malformedDataDetected,
-            CompoundTag preservedFutureRoot
+            @Nullable CompoundTag preservedFutureRoot,
+            @Nullable String campaignRevision,
+            Map<ResourceLocation, Map<String, String>> questFingerprints
     ) {}
 }

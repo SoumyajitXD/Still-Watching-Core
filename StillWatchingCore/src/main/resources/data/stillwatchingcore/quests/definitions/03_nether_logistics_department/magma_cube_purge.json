@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:magma_cube_purge",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Basalt Swarm",
+  "subtitle": "Even small cubes hit harder than expected.",
+  "description": "Clear six magma cubes from basalt deltas or fortress spawners.",
+  "icon": {
+    "item": "minecraft:magma_cream"
+  },
+  "dependencies": [
+    "stillwatchingcore:heat_management"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:magma_cube",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:magma_cream",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 90
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": 4.94,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:wall_perimeter",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Stone Perimeter",
+  "subtitle": "High walls keep stalkers out of sightlines.",
+  "description": "Raise a cobblestone wall line around your outpost perimeter.",
+  "icon": {
+    "item": "minecraft:cobblestone_wall"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_watchtower"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:cobblestone_wall",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lantern",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -7.74,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

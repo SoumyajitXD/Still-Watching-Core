@@ -29,22 +29,25 @@ class CompatBuiltInPacksTest {
 
     @Test
     void versionGatingActivatesOnlyForMatchingModVersions() {
-        StillWatchingConfig.compatKnockerTagOverrideEnabled = true;
         ModEnvironment packEnv = fakeEnv(Map.of(
                 "the_knocker", "1.5.2",
-                "watching", "1.9.2",
-                "valhelsia_structures", "1.1.2",
-                "anomaly_rephased", "2.0.032"
+                "watching", "1.9.2"
         ));
-        for (CompatBuiltInPacks.PackSpec spec : CompatBuiltInPacks.SPECS) {
-            assertTrue(CompatBuiltInPacks.shouldActivate(spec, packEnv), "Expected activation for " + spec.folderName());
-        }
+        CompatBuiltInPacks.PackSpec c1 = CompatBuiltInPacks.SPECS.stream()
+                .filter(s -> "c1_knocker".equals(s.folderName())).findFirst().orElseThrow();
+        CompatBuiltInPacks.PackSpec c2 = CompatBuiltInPacks.SPECS.stream()
+                .filter(s -> "c2_watching".equals(s.folderName())).findFirst().orElseThrow();
+
+        // C1 is opt-in by default
+        assertFalse(CompatBuiltInPacks.shouldActivate(c1, packEnv), "Expected C1 disabled by default");
+        assertTrue(CompatBuiltInPacks.shouldActivate(c2, packEnv), "Expected C2 enabled for watching 1.9.2");
+
+        StillWatchingConfig.compatKnockerTagOverrideEnabled = true;
+        assertTrue(CompatBuiltInPacks.shouldActivate(c1, packEnv), "Expected C1 enabled when opted in");
 
         ModEnvironment mismatchEnv = fakeEnv(Map.of(
                 "the_knocker", "1.6.0",
-                "watching", "2.0.0",
-                "valhelsia_structures", "1.2.0",
-                "anomaly_rephased", "2.1.0"
+                "watching", "2.0.0"
         ));
         for (CompatBuiltInPacks.PackSpec spec : CompatBuiltInPacks.SPECS) {
             assertFalse(CompatBuiltInPacks.shouldActivate(spec, mismatchEnv), "Expected skip for mismatched " + spec.folderName());
@@ -54,16 +57,6 @@ class CompatBuiltInPacksTest {
         for (CompatBuiltInPacks.PackSpec spec : CompatBuiltInPacks.SPECS) {
             assertFalse(CompatBuiltInPacks.shouldActivate(spec, packEnv));
         }
-    }
-
-    @Test
-    void knockerOverrideRequiresExplicitOptIn() {
-        var c1 = CompatBuiltInPacks.SPECS.stream().filter(s -> s.folderName().equals("c1_knocker")).findFirst().orElseThrow();
-        var env = fakeEnv(Map.of("the_knocker", "1.5.2"));
-        assertFalse(CompatBuiltInPacks.shouldActivate(c1, env));
-        StillWatchingConfig.compatKnockerTagOverrideEnabled = true;
-        assertTrue(CompatBuiltInPacks.shouldActivate(c1, env));
-        assertFalse(CompatBuiltInPacks.shouldActivate(c1, fakeEnv(Map.of())));
     }
 
     @Test
@@ -91,9 +84,8 @@ class CompatBuiltInPacksTest {
         String c2 = Files.readString(root.resolve("c2_watching/data/watching/functions/check.mcfunction")).trim();
         assertTrue(c2.startsWith("#"));
 
-        assertFalse(Files.exists(root.resolve("c4_valhelsia/assets")));
-        assertFalse(Files.exists(root.resolve("c5_anomaly/assets")));
-
+        assertFalse(Files.exists(root.resolve("c4_valhelsia")), "C4 must remain excluded");
+        assertFalse(Files.exists(root.resolve("c5_anomaly")), "C5 must remain excluded");
     }
 
     private static ModEnvironment fakeEnv(Map<String, String> mods) {

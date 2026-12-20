@@ -95,6 +95,9 @@ public final class PacketCodecBounds {
         QuestIcon.Kind kind = buf.readEnum(QuestIcon.Kind.class);
         ResourceLocation id = readValidRl(buf);
         int count = buf.readVarInt();
+        if (count < 1 || count > 64) {
+            throw new IllegalArgumentException("QuestIcon count out of bounds [1, 64]: " + count);
+        }
         return new QuestIcon(kind, id, count);
     }
 
@@ -229,6 +232,9 @@ public final class PacketCodecBounds {
         String id = readBoundedString(buf, 64);
         ResourceLocation type = readValidRl(buf);
         long target = buf.readVarLong();
+        if (target < 0L) {
+            throw new IllegalArgumentException("Negative objective target: " + target);
+        }
         boolean consume = buf.readBoolean();
         String label = readBoundedString(buf, MAX_SHORT_STR);
         ResourceLocation item = readNullableRl(buf);
@@ -236,6 +242,9 @@ public final class PacketCodecBounds {
         ResourceLocation itemTag = readNullableRl(buf);
         ResourceLocation potion = readNullableRl(buf);
         int minEnchant = buf.readVarInt();
+        if (minEnchant < 0) {
+            throw new IllegalArgumentException("Negative minEnchantLevel: " + minEnchant);
+        }
         ResourceLocation entity = readNullableRl(buf);
         List<ResourceLocation> entities = readRlList(buf);
         ResourceLocation entityTag = readNullableRl(buf);
@@ -285,13 +294,22 @@ public final class PacketCodecBounds {
         if (RewardType.ITEM.equals(type)) {
             ResourceLocation itemId = readValidRl(buf);
             int count = buf.readVarInt();
+            if (count <= 0) {
+                throw new IllegalArgumentException("Invalid item reward count: " + count);
+            }
             return RewardDefinition.item(id, itemId, count);
         }
         int amount = buf.readVarInt();
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Invalid XP reward amount: " + amount);
+        }
         if (RewardType.XP_POINTS.equals(type)) {
             return RewardDefinition.xpPoints(id, amount);
         }
-        return RewardDefinition.xpLevels(id, amount);
+        if (RewardType.XP_LEVELS.equals(type)) {
+            return RewardDefinition.xpLevels(id, amount);
+        }
+        throw new IllegalArgumentException("Unknown reward type: " + type);
     }
 
     private static void writeRlList(FriendlyByteBuf buf, List<ResourceLocation> list) {

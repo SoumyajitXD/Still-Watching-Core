@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:village_contact",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Village Contact",
-  "subtitle": "Survivors—or at least trading partners.",
+  "subtitle": "Survivors\u2014or at least trading partners.",
   "description": "Locate a Village and complete your first trade with a villager.",
   "icon": {
     "item": "minecraft:bell"
@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:emerald",
-      "count": 8
+      "count": 6
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:bread",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
     }
   ],
   "layout": {
-    "x": -4.6,
-    "y": 4.5,
+    "x": -4.60,
+    "y": 1.52,
     "size": 1.0,
     "style": "standard"
   },

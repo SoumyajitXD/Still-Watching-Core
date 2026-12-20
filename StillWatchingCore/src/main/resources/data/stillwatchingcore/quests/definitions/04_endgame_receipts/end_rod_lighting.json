@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:end_rod_lighting",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Void Beacons",
+  "subtitle": "Clean white light that pierces the black sky.",
+  "description": "Salvage or craft eight End Rods for your main base or End bridge.",
+  "icon": {
+    "item": "minecraft:end_rod"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_city_hunt"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:end_rod",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": 5.75,
+    "y": 5.31,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

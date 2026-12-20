@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:first_cave_run",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "First Cave Run",
   "subtitle": "The surface isn't the only thing listening.",
   "description": "Descend into a cave with torches, mine 16 Coal, and return alive. Confirm once you make it back out.",
@@ -32,21 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
       "count": 16
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:bread",
-      "count": 8
+      "count": 6
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
     }
   ],
   "layout": {
-    "x": -2.4,
-    "y": 2.7,
+    "x": -5.75,
+    "y": 1.50,
     "size": 1.0,
     "style": "standard"
   },

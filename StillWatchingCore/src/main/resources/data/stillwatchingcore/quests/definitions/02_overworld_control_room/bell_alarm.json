@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bell_alarm",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Outpost Alarm",
+  "subtitle": "Ring the bell when the perimeter is breached.",
+  "description": "Acquire a village bell through trade or salvage and mount it at your outpost.",
+  "icon": {
+    "item": "minecraft:bell"
+  },
+  "dependencies": [
+    "stillwatchingcore:village_contact"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bell",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 1.08,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

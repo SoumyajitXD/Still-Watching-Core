@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:brewing_blaze",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Alchemy Fuel",
+  "subtitle": "Blaze powder keeps the stand burning.",
+  "description": "Craft twelve blaze powder to power your brewing stands and eye crafting.",
+  "icon": {
+    "item": "minecraft:blaze_powder"
+  },
+  "dependencies": [
+    "stillwatchingcore:blaze_breaker"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:blaze_powder",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:nether_wart",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 85
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 0.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

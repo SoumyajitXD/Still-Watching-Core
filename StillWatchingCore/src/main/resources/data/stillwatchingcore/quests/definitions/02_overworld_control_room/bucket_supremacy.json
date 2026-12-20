@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:flint_and_steel",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:obsidian",
-      "count": 4
+      "item": "minecraft:coal",
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
     }
   ],
   "layout": {
-    "x": -4.6,
-    "y": -2.5,
+    "x": -4.60,
+    "y": -0.42,
     "size": 1.0,
     "style": "standard"
   },

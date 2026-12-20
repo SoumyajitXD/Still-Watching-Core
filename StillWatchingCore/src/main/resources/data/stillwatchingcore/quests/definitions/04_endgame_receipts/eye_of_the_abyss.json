@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:eye_of_the_abyss",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Eye of the Abyss",
   "subtitle": "Stare back into the void long enough and something blinks.",
-  "description": "Complete an optional deep-void exploration or high-altitude Elytra flight over the outer End.",
+  "description": "Take your Elytra deep into the outer End and return with Chorus Fruit and Shulker Shells.",
   "icon": {
     "texture": "stillwatchingcore:textures/quests/eye_of_the_abyss.png"
   },
@@ -14,37 +14,44 @@
   "dependency_mode": "all",
   "objectives": [
     {
-      "id": "end_expedition_dim",
-      "type": "stillwatchingcore:visit_dimension",
-      "dimension": "minecraft:the_end",
-      "count": 1,
-      "label": "Venture into The End"
+      "id": "end_shulker_shells",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:shulker_shell",
+      "count": 4,
+      "consume": false,
+      "label": "Carry 4 Shulker Shells"
     },
     {
       "id": "end_chorus_harvest",
       "type": "stillwatchingcore:inventory_count",
       "item": "minecraft:chorus_fruit",
       "count": 16,
+      "consume": false,
       "label": "Carry 16 Chorus Fruit"
     }
   ],
   "rewards": [
     {
-      "id": "reward_1",
-      "type": "stillwatchingcore:item",
-      "item": "minecraft:shulker_shell",
-      "count": 2
-    },
-    {
-      "id": "reward_2",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:diamond",
-      "count": 4
+      "count": 3
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 6
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 180
     }
   ],
   "layout": {
-    "x": 7.2,
-    "y": 0.7,
+    "x": 10.35,
+    "y": -4.32,
     "size": 1.15,
     "style": "milestone"
   },

@@ -5,8 +5,10 @@
 
 package com.soumyajitxd.stillwatchingcore.network.packet;
 
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.network.PacketCodecBounds;
 import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
+import com.soumyajitxd.stillwatchingcore.quest.definition.QuestRegistrySnapshot;
 import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressRecord;
 import net.minecraft.network.FriendlyByteBuf;
@@ -46,14 +48,41 @@ public record S2CSyncPlayerProgressPacket(
                     entry.getKey(),
                     rec.isCompleted(),
                     rec.getCompletedAtEpochMs(),
-                    rec.getObjectiveProgressView(),
-                    rec.getClaimedRewardIdsView()
+                    Map.copyOf(rec.getObjectiveProgressView()),
+                    Set.copyOf(rec.getClaimedRewardIdsView())
             ));
         }
         return new S2CSyncPlayerProgressPacket(revision, data.getTrackedQuestId(), list);
     }
 
+    public static S2CSyncPlayerProgressPacket fromCampaign(QuestRegistrySnapshot snapshot, PlayerQuestData data) {
+        List<QuestProgressEntry> list = new ArrayList<>();
+        for (var quest : snapshot.quests()) {
+            QuestProgressRecord record = data.getRecord(quest.id());
+            if (record == null || (!record.isCompleted() && record.getObjectiveProgressView().isEmpty())) {
+                continue;
+            }
+            Map<String, Long> objectiveProgress = new LinkedHashMap<>();
+            for (var objective : quest.objectives()) {
+                long progress = record.getObjectiveProgress(objective.id());
+                if (progress > 0L) {
+                    objectiveProgress.put(objective.id(), progress);
+                }
+            }
+            Set<String> claimedRewards = new LinkedHashSet<>();
+            for (var reward : quest.rewards()) {
+                if (record.isRewardClaimed(reward.id())) {
+                    claimedRewards.add(reward.id());
+                }
+            }
+            list.add(new QuestProgressEntry(quest.id(), record.isCompleted(), record.getCompletedAtEpochMs(),
+                    Map.copyOf(objectiveProgress), Set.copyOf(claimedRewards)));
+        }
+        return new S2CSyncPlayerProgressPacket(snapshot.revision(), data.getTrackedQuestId(), List.copyOf(list));
+    }
+
     public static void encode(S2CSyncPlayerProgressPacket msg, FriendlyByteBuf buf) {
+        int start = buf.writerIndex();
         buf.writeVarInt(msg.definitionRevision);
         PacketCodecBounds.writeNullableRl(buf, msg.trackedQuestId);
         buf.writeVarInt(msg.entries.size());
@@ -73,6 +102,7 @@ public record S2CSyncPlayerProgressPacket(
                 PacketCodecBounds.writeBoundedString(buf, rewardId, 64);
             }
         }
+        OverwatchDiagnostics.recordProgressPayload(buf.writerIndex() - start);
     }
 
     public static S2CSyncPlayerProgressPacket decode(FriendlyByteBuf buf) {

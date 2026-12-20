@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:deep_dark_survey",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Ancient Echoes",
+  "subtitle": "Do not wake what sleeps beneath the slate.",
+  "description": "Venture into the Deep Dark and recover sculk blocks\u2014quietly.",
+  "icon": {
+    "item": "minecraft:sculk"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_discovery",
+    "stillwatchingcore:sculk_silence"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:sculk",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 6
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 7.96,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.soumyajitxd.stillwatchingcore.compat.mixin",
+  "plugin": "com.soumyajitxd.stillwatchingcore.compat.equipment.LurkerEquipmentMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "stillwatchingcore.refmap.json",
+  "client": ["StareArmorCacheMixin"],
+  "mixins": [],
+  "server": []
+}

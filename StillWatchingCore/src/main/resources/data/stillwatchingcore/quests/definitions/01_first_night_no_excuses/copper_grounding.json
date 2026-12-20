@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:copper_grounding",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Lightning Grounding",
+  "subtitle": "Draw the storm away from your roof.",
+  "description": "Smelt copper ingots and raise a lightning rod above your shelter so storms do not ignite your timber.",
+  "icon": {
+    "item": "minecraft:lightning_rod"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:copper_ingot",
+      "count": 8
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:lightning_rod",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:copper_ingot",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 2.14,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

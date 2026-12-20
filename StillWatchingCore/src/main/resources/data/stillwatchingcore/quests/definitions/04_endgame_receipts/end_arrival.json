@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:end_arrival",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "End Arrival",
   "subtitle": "No sky, no horizon, no way back until she falls.",
   "description": "Step into the End dimension.",
@@ -18,26 +18,31 @@
       "type": "stillwatchingcore:visit_dimension",
       "dimension": "minecraft:the_end",
       "count": 1,
-      "label": "Visit minecraft:the_end"
+      "label": "Visit the End"
     }
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:end_stone",
       "count": 32
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:chorus_fruit",
-      "count": 16
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
     }
   ],
   "layout": {
-    "x": -6.8,
-    "y": -1.6,
+    "x": -8.05,
+    "y": 0.00,
     "size": 1.2,
     "style": "milestone"
   },

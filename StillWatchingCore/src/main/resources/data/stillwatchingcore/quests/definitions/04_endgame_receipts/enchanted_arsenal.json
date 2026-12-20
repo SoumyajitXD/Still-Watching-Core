@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:enchanted_arsenal",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Peak Enchantment",
+  "subtitle": "Tier-IV+ enchantments across your core kit.",
+  "description": "Hold an item carrying an enchantment of level 4 or higher.",
+  "icon": {
+    "item": "minecraft:enchanted_book"
+  },
+  "dependencies": [
+    "stillwatchingcore:top_tier_enchants"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "min_enchant_level": 4,
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": -8.00,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

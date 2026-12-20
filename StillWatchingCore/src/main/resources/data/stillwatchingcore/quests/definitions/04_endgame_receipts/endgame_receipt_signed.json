@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:endgame_receipt_signed",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Final Receipt Signed",
+  "subtitle": "256th entry: the night still watches, and you are still here.",
+  "description": "Hold out one final minute with your endgame receipts complete.",
+  "icon": {
+    "item": "minecraft:nether_star"
+  },
+  "dependencies": [
+    "stillwatchingcore:still_watching"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:survive",
+      "duration_ticks": 1200
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 32
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 300
+    }
+  ],
+  "layout": {
+    "x": 4.60,
+    "y": 0.44,
+    "size": 1.25,
+    "style": "milestone"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": true
+}

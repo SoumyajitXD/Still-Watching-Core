@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:lantern",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:coal",
-      "count": 16
+      "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 25
     }
   ],
   "layout": {
-    "x": -4.6,
-    "y": -3.2,
+    "x": -4.60,
+    "y": 3.88,
     "size": 1.0,
     "style": "standard"
   },

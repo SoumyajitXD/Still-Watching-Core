@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:netherite_boots_equip",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Grounded in Netherite",
+  "subtitle": "Stand firm against knockback.",
+  "description": "Equip netherite boots\u2014reduced knockback saves lives on End bridges.",
+  "icon": {
+    "item": "minecraft:netherite_boots"
+  },
+  "dependencies": [
+    "stillwatchingcore:full_netherite_armor"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:netherite_boots",
+      "slot": "feet",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": -5.18,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

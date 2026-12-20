@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:ancient_debris_grind",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Ancient Debris Grind",
   "subtitle": "A little fireproof material goes a long way.",
   "description": "Have 8 Ancient Debris in your inventory at once. Acquiring and holding debris is tracked, not how it was mined.",
@@ -22,21 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:tnt",
-      "count": 16
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:gold_ingot",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
     }
   ],
   "layout": {
-    "x": -6.8,
-    "y": 1.0,
+    "x": -8.05,
+    "y": 3.04,
     "size": 1.0,
     "style": "standard"
   },

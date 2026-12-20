@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:diamond_armor_standard",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Diamond Plate",
+  "subtitle": "Full diamond protection before the End.",
+  "description": "Equip a full set of diamond armor.",
+  "icon": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_tool_standard"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:diamond_helmet",
+      "slot": "head",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:diamond_chestplate",
+      "slot": "chest",
+      "count": 1
+    },
+    {
+      "id": "o3",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:diamond_leggings",
+      "slot": "legs",
+      "count": 1
+    },
+    {
+      "id": "o4",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:diamond_boots",
+      "slot": "feet",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 130
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": 1.96,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

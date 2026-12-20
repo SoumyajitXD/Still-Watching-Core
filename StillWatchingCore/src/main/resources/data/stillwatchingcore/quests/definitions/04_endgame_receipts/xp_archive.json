@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:xp_archive",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Bottled Experience",
+  "subtitle": "Bank levels for emergency anvil repairs.",
+  "description": "Stockpile thirty-two bottles o' enchanting.",
+  "icon": {
+    "item": "minecraft:experience_bottle"
+  },
+  "dependencies": [
+    "stillwatchingcore:top_tier_enchants"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:experience_bottle",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 32
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": -6.28,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

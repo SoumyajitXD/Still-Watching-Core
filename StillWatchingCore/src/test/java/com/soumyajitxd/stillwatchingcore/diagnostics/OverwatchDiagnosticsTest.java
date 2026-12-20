@@ -41,6 +41,35 @@ class OverwatchDiagnosticsTest {
     }
 
     @Test
+    void subsystemMetricsAreOptInAndResetTogether() {
+        OverwatchDiagnostics.setActive(false);
+        assertEquals(0, OverwatchDiagnostics.startTiming());
+        OverwatchDiagnostics.recordArchiveRebuild();
+        OverwatchDiagnostics.recordDefinitionPayload(200);
+        assertEquals(0, OverwatchDiagnostics.captureSnapshot().questMetrics().archiveRebuilds());
+        assertEquals(0, OverwatchDiagnostics.captureSnapshot().questMetrics().definitionPayloadBytes().samples());
+
+        OverwatchDiagnostics.setActive(true);
+        OverwatchDiagnostics.recordArchiveRebuild();
+        OverwatchDiagnostics.recordArchiveCacheHit();
+        OverwatchDiagnostics.recordQuestEvent(2);
+        OverwatchDiagnostics.recordQuestEvent(5);
+        OverwatchDiagnostics.recordDefinitionPayload(120);
+        OverwatchDiagnostics.recordProgressPayload(30);
+        OverwatchDiagnostics.recordPropagation(OverwatchDiagnostics.startTiming());
+        var results = OverwatchDiagnostics.captureSnapshot().questMetrics();
+        assertEquals(new OverwatchDiagnostics.CountStatistics(2, 7, 5), results.candidateBatches());
+        assertEquals(new OverwatchDiagnostics.CountStatistics(1, 120, 120), results.definitionPayloadBytes());
+        assertEquals(new OverwatchDiagnostics.CountStatistics(1, 30, 30), results.progressPayloadBytes());
+        assertEquals(1, results.archiveRebuilds());
+        assertEquals(1, results.archiveCacheHits());
+        assertEquals(1, results.propagation().totalSamples());
+
+        OverwatchDiagnostics.reset();
+        assertEquals(0, OverwatchDiagnostics.captureSnapshot().questMetrics().progressPayloadBytes().samples());
+    }
+
+    @Test
     void inactiveCollectorIgnoresSamplesAndExportProducesSanitizedFiles(@TempDir Path tempDir) throws Exception {
         OverwatchDiagnostics.setActive(false);
         OverwatchDiagnostics.recordServerTick(25_000_000L);

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:mob_drop_supply",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Mob Drop Supply",
   "subtitle": "Bones, string, and gunpowder.",
   "description": "Collect 8 Bones, 8 String, and 8 Gunpowder from Overworld threats.",
@@ -40,21 +40,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:bone_meal",
       "count": 24
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:arrow",
       "count": 24
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
     }
   ],
   "layout": {
-    "x": -0.2,
-    "y": 3.3,
+    "x": -4.60,
+    "y": -1.92,
     "size": 1.0,
     "style": "standard"
   },

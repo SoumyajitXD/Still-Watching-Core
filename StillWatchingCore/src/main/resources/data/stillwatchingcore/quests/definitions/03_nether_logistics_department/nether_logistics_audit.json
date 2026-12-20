@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_logistics_audit",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Department Sign-Off",
+  "subtitle": "All Nether supply lines accounted for.",
+  "description": "Assemble nether bricks, quartz, and gold ingots to close out Chapter 3 logistics.",
+  "icon": {
+    "item": "minecraft:quartz"
+  },
+  "dependencies": [
+    "stillwatchingcore:return_from_hell",
+    "stillwatchingcore:extraction_complete"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:nether_bricks",
+      "count": 32
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:quartz",
+      "count": 32
+    },
+    {
+      "id": "o3",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:gold_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": 8.05,
+    "y": 4.18,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

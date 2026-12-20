@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:bastion_intelligence",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Bastion Intelligence",
   "subtitle": "Crack a Piglin bastion vault without falling.",
   "description": "Generate loot from a bastion chest.",
@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_block",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 105
     }
   ],
   "layout": {
-    "x": -0.73,
-    "y": -2.17,
+    "x": -5.75,
+    "y": -5.60,
     "size": 1.0,
     "style": "standard"
   },

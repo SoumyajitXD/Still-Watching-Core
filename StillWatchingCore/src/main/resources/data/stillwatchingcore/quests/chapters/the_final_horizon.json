@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:the_final_horizon",
+  "order_index": 6,
+  "title": "The Final Horizon",
+  "subtitle": "Find the stronghold, reach the End, and push past the dragon.",
+  "icon": {
+    "item": "minecraft:ender_eye"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_07.png"
+}

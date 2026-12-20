@@ -33,6 +33,7 @@ public final class ClientQuestCache {
 
     private static QuestRegistrySnapshot snapshot = QuestRegistrySnapshot.EMPTY;
     private static PlayerQuestData playerData = new PlayerQuestData(new UUID(0L, 0L));
+    private static long progressRevision = 0L;
     private static final Map<ResourceLocation, ViewportState> CHAPTER_VIEWPORTS = new HashMap<>();
     @Nullable
     private static ResourceLocation lastSelectedChapterId;
@@ -47,6 +48,7 @@ public final class ClientQuestCache {
     public static synchronized void reset() {
         snapshot = QuestRegistrySnapshot.EMPTY;
         playerData = new PlayerQuestData(new UUID(0L, 0L));
+        progressRevision++;
         CHAPTER_VIEWPORTS.clear();
         lastSelectedChapterId = null;
         lastSelectedQuestId = null;
@@ -55,6 +57,7 @@ public final class ClientQuestCache {
     }
 
     public static synchronized void applyDefinitions(int revision, List<ChapterDefinition> chapters, List<QuestDefinition> quests) {
+        reset();
         snapshot = new QuestRegistrySnapshot(revision, chapters, quests, List.of());
     }
 
@@ -68,6 +71,15 @@ public final class ClientQuestCache {
 
     public static synchronized void replacePlayerData(PlayerQuestData next) {
         playerData = next;
+        progressRevision++;
+    }
+
+    public static synchronized long getProgressRevision() {
+        return progressRevision;
+    }
+
+    public static synchronized void markProgressDirty() {
+        progressRevision++;
     }
 
     public static synchronized ViewportState getOrCreateViewport(ResourceLocation chapterId) {

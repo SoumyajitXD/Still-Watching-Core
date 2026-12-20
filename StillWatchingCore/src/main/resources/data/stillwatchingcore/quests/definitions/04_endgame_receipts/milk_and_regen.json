@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:milk_and_regen",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Wither Countermeasures",
+  "subtitle": "Wither rot drains even netherite.",
+  "description": "Bring two milk buckets and two golden apples into your Wither kit.",
+  "icon": {
+    "item": "minecraft:milk_bucket"
+  },
+  "dependencies": [
+    "stillwatchingcore:wither_materials"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:milk_bucket",
+      "count": 2
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:golden_apple",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 32
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 130
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -4.72,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_star_reserve",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Second Star",
+  "subtitle": "One beacon is comfort; two is dominion.",
+  "description": "Hold a Nether Star in reserve after proving you can farm the Wither.",
+  "icon": {
+    "item": "minecraft:nether_star"
+  },
+  "dependencies": [
+    "stillwatchingcore:wither_down"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:nether_star",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 1.70,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

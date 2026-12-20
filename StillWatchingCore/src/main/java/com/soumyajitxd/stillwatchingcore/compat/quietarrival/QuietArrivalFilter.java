@@ -28,7 +28,6 @@ public final class QuietArrivalFilter {
     public enum SuppressionCategory {
         NONE,
         PROMOTIONAL,
-        ONBOARDING_HINT,
         VISUAL_EFFECTS_WARNING
     }
 
@@ -59,7 +58,6 @@ public final class QuietArrivalFilter {
 
     public static final class Diagnostics {
         private int suppressedPromotional;
-        private int suppressedOnboarding;
         private int suppressedVisualWarning;
         private int passedInWindow;
 
@@ -70,7 +68,6 @@ public final class QuietArrivalFilter {
             }
             switch (decision.category()) {
                 case PROMOTIONAL -> suppressedPromotional++;
-                case ONBOARDING_HINT -> suppressedOnboarding++;
                 case VISUAL_EFFECTS_WARNING -> suppressedVisualWarning++;
                 case NONE -> passedInWindow++;
             }
@@ -78,7 +75,6 @@ public final class QuietArrivalFilter {
 
         public synchronized void reset() {
             suppressedPromotional = 0;
-            suppressedOnboarding = 0;
             suppressedVisualWarning = 0;
             passedInWindow = 0;
         }
@@ -87,16 +83,12 @@ public final class QuietArrivalFilter {
             return suppressedPromotional;
         }
 
-        public synchronized int suppressedOnboarding() {
-            return suppressedOnboarding;
-        }
-
         public synchronized int suppressedVisualWarning() {
             return suppressedVisualWarning;
         }
 
         public synchronized int totalSuppressed() {
-            return suppressedPromotional + suppressedOnboarding + suppressedVisualWarning;
+            return suppressedPromotional + suppressedVisualWarning;
         }
 
         public synchronized int passedInWindow() {
@@ -108,31 +100,20 @@ public final class QuietArrivalFilter {
     private static final Pattern MULTI_WHITESPACE = Pattern.compile("\\s+");
 
     private static final String MAN_KOFI_EXACT = "join our kofi and get early access to new updates!";
-    private static final String MAN_KOFI_URL = "https://ko-fi.com/mproductions";
-
     private static final String SECURITYCRAFT_KEY = "messages.securitycraft:thanks";
-    private static final String SECURITYCRAFT_PREFIX = "[securitycraft] thanks for using securitycraft v";
-    private static final List<String> SECURITYCRAFT_TIP_SNIPPETS = List.of(
-            "check out geforce's patreon",
-            "join our discord server",
-            "the official securitycraft minecraft server is back",
-            "securitycraft.nodecraft.gg",
-            "type /sc help",
-            "version of securitycraft is outdated"
+    private static final Set<String> SECURITYCRAFT_PROMOTIONAL_TIPS = Set.of(
+            "messages.securitycraft:tip.scHelp",
+            "messages.securitycraft:tip.discord",
+            "messages.securitycraft:tip.patreon",
+            "messages.securitycraft:tip.scserver"
     );
 
-    private static final String VOICECHAT_SETUP_KEY = "message.voicechat.set_up";
-    private static final Pattern VOICECHAT_SETUP_FALLBACK = Pattern.compile(
-            "^\\[simple voice chat]\\s+press\\s+.+\\s+to set up$",
-            Pattern.CASE_INSENSITIVE
+    private static final Set<String> ANOMALY_WARNING_LINES = Set.of(
+            "\u00a7e\u26a0WARNING\u26a0",
+            "\u00a76This mod contains effects that may be harmful to people with sensitive vision. If that's the case, find this file and open it:",
+            "(Your minecraft folder)\\config\\anomaly_client.toml",
+            "\u00a76In the [Effects] category, set: anxiety = false, and restart the game."
     );
-
-    private static final String ANOMALY_LINE_1 = "⚠warning⚠";
-    private static final String ANOMALY_LINE_1_ALT = "?warning?";
-    private static final String ANOMALY_LINE_2 =
-            "this mod contains effects that may be harmful to people with sensitive vision. if that's the case, find this file and open it:";
-    private static final String ANOMALY_LINE_3 = "(your minecraft folder)\\config\\anomaly_client.toml";
-    private static final String ANOMALY_LINE_4 = "in the [effects] category, set: anxiety = false, and restart the game.";
 
     private final Diagnostics diagnostics = new Diagnostics();
     private Set<String> activeTargetMods = Collections.emptySet();
@@ -175,6 +156,11 @@ public final class QuietArrivalFilter {
         return diagnostics;
     }
 
+    public synchronized boolean inWindow(long nowMs, int seconds) {
+        long elapsed = nowMs - sessionJoinedAtMs;
+        return sessionActive && seconds > 0 && elapsed >= 0 && elapsed <= seconds * 1000L;
+    }
+
     public synchronized FilterDecision evaluate(MessageInput input, ConfigSnapshot config, long nowMs) {
         if (input == null || config == null || !config.enabled()) {
             return FilterDecision.PASS;
@@ -182,12 +168,7 @@ public final class QuietArrivalFilter {
         if (input.origin() == MessageOrigin.PLAYER_CHAT) {
             return FilterDecision.PASS;
         }
-        if (!sessionActive || config.startupWindowSeconds() <= 0) {
-            return FilterDecision.PASS;
-        }
-        long elapsedMs = nowMs - sessionJoinedAtMs;
-        long windowMs = (long) config.startupWindowSeconds() * 1000L;
-        if (elapsedMs < 0L || elapsedMs > windowMs) {
+        if (!inWindow(nowMs, config.startupWindowSeconds())) {
             return FilterDecision.PASS;
         }
 
@@ -197,52 +178,37 @@ public final class QuietArrivalFilter {
     }
 
     private FilterDecision classify(MessageInput input, ConfigSnapshot config) {
-        String normalized = normalizeText(input.plainText());
-
         // 1. The Man From The Fog promotional Ko-fi tellraw
         if (config.suppressPromotionalMessages()
                 && input.origin() == MessageOrigin.SERVER_SYSTEM_CHAT
                 && isModAllowed("man")) {
-            boolean textMatch = normalized.equals(MAN_KOFI_EXACT);
-            boolean urlMatch = containsIgnoreCase(input.clickUrls(), MAN_KOFI_URL)
-                    && normalized.contains("kofi");
-            if (textMatch || urlMatch) {
+            if (input.translationKeys().isEmpty() && input.plainText().length() <= 256
+                    && input.plainText().length() >= MAN_KOFI_EXACT.length()
+                    && normalizeText(input.plainText()).equals(MAN_KOFI_EXACT)) {
                 return new FilterDecision(true, SuppressionCategory.PROMOTIONAL, "man:kofi_promo");
             }
         }
 
-        // 2. SecurityCraft welcome/tip promotion (fallback if sayThanksMessage is still true)
-        if (config.suppressPromotionalMessages() && isModAllowed("securitycraft")) {
-            if (containsExactKey(input.translationKeys(), SECURITYCRAFT_KEY)) {
-                return new FilterDecision(true, SuppressionCategory.PROMOTIONAL, "securitycraft:thanks_key");
-            }
-            if (normalized.startsWith(SECURITYCRAFT_PREFIX) && containsAny(normalized, SECURITYCRAFT_TIP_SNIPPETS)) {
-                return new FilterDecision(true, SuppressionCategory.PROMOTIONAL, "securitycraft:thanks_text");
-            }
-        }
-
-        // 3. Simple Voice Chat repeated onboarding chat reminder (leaves keybind & wizard intact)
-        if (config.suppressRepeatedOnboardingHints()
+        if (config.suppressPromotionalMessages()
+                && isModAllowed("securitycraft")
                 && input.origin() == MessageOrigin.LOCAL_CLIENT_SYSTEM
-                && isModAllowed("voicechat")) {
-            if (containsExactKey(input.translationKeys(), VOICECHAT_SETUP_KEY)
-                    || VOICECHAT_SETUP_FALLBACK.matcher(normalized).matches()) {
-                return new FilterDecision(true, SuppressionCategory.ONBOARDING_HINT, "voicechat:setup_hint");
-            }
+                && input.translationKeys().contains(SECURITYCRAFT_KEY)
+                && input.translationKeys().stream().anyMatch(SECURITYCRAFT_PROMOTIONAL_TIPS::contains)
+                && input.translationKeys().stream().allMatch(key ->
+                        SECURITYCRAFT_KEY.equals(key) || "messages.securitycraft:tip".equals(key)
+                                || SECURITYCRAFT_PROMOTIONAL_TIPS.contains(key))) {
+            return new FilterDecision(true, SuppressionCategory.PROMOTIONAL, "securitycraft:promotional_tip");
         }
 
-        // 4. Anomaly Rephased 4-line visual warning (ONLY after replacement notice delivered)
+        // Only the Anomaly 2.0.0b32 lines verified from the local-world login path.
         if (config.suppressRepeatedOnboardingHints()
                 && config.visualNoticeDelivered()
                 && input.origin() == MessageOrigin.SERVER_SYSTEM_CHAT
-                && isModAllowed("anomaly_rephased")) {
-            if (normalized.equals(ANOMALY_LINE_1)
-                    || normalized.equals(ANOMALY_LINE_1_ALT)
-                    || normalized.equals(ANOMALY_LINE_2)
-                    || normalized.equals(ANOMALY_LINE_3)
-                    || normalized.equals(ANOMALY_LINE_4)) {
-                return new FilterDecision(true, SuppressionCategory.VISUAL_EFFECTS_WARNING, "anomaly_rephased:visual_warning");
-            }
+                && input.translationKeys().isEmpty()
+                && input.clickUrls().isEmpty()
+                && isModAllowed("anomaly_rephased")
+                && ANOMALY_WARNING_LINES.contains(input.plainText())) {
+            return new FilterDecision(true, SuppressionCategory.VISUAL_EFFECTS_WARNING, "anomaly_rephased:visual_warning");
         }
 
         return FilterDecision.PASS;
@@ -258,32 +224,5 @@ public final class QuietArrivalFilter {
         }
         String stripped = FORMATTING_CODES.matcher(raw).replaceAll("");
         return MULTI_WHITESPACE.matcher(stripped).replaceAll(" ").trim().toLowerCase(Locale.ROOT);
-    }
-
-    private static boolean containsExactKey(Collection<String> keys, String expected) {
-        for (String key : keys) {
-            if (expected.equals(key)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean containsIgnoreCase(Collection<String> values, String expected) {
-        for (String value : values) {
-            if (value != null && value.equalsIgnoreCase(expected)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean containsAny(String haystack, List<String> needles) {
-        for (String needle : needles) {
-            if (haystack.contains(needle)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

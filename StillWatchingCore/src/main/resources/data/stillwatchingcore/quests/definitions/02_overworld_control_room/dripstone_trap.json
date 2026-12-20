@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:dripstone_trap",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Stalactite Harvest",
+  "subtitle": "Sharp limestone for traps and lava farms.",
+  "description": "Gather pointed dripstone from cavern ceilings for defensive spikes or renewable lava.",
+  "icon": {
+    "item": "minecraft:pointed_dripstone"
+  },
+  "dependencies": [
+    "stillwatchingcore:bucket_supremacy"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:pointed_dripstone",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bucket",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": 3.46,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

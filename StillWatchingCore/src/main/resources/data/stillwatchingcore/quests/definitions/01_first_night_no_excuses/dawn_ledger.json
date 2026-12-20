@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:dawn_ledger",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Survivor's Ledger",
+  "subtitle": "Write down what you saw before you forget.",
+  "description": "Craft a book and quill to log coordinates, threat sightings, and shelter caches.",
+  "icon": {
+    "item": "minecraft:writable_book"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_night_debrief"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:writable_book",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lantern",
+      "count": 2
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
+    }
+  ],
+  "layout": {
+    "x": 5.75,
+    "y": 0.68,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -36,16 +36,21 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:enchanted_golden_apple",
       "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 260
     }
   ],
   "layout": {
-    "x": 1.4,
-    "y": 2.8,
-    "size": 1.65,
+    "x": 0.00,
+    "y": -3.46,
+    "size": 1.43,
     "style": "boss"
   },
   "optional": false,

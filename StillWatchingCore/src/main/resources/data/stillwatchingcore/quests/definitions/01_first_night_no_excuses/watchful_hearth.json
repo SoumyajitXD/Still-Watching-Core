@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:watchful_hearth",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "The Watchful Hearth",
+  "subtitle": "Smoke rises; something notices.",
+  "description": "A campfire cooks rations without burning coal and marks your threshold in the mist. Place one inside your perimeter.",
+  "icon": {
+    "item": "minecraft:campfire"
+  },
+  "dependencies": [
+    "stillwatchingcore:furnace_first"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:campfire",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_chicken",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
+    }
+  ],
+  "layout": {
+    "x": 6.90,
+    "y": -0.04,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

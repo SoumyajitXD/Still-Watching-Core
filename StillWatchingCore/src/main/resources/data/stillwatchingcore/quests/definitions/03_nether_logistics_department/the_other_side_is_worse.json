@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cobblestone",
       "count": 32
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
-      "count": 12
+      "count": 16
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 75
     }
   ],
   "layout": {
-    "x": -0.2,
-    "y": -3.2,
+    "x": 1.15,
+    "y": 3.22,
     "size": 1.0,
     "style": "standard"
   },

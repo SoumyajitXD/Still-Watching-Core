@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:campfire",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cooked_beef",
-      "count": 8
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
     }
   ],
   "layout": {
-    "x": 3.6,
-    "y": 0.8,
+    "x": 4.60,
+    "y": -3.66,
     "size": 1.0,
     "style": "standard"
   },

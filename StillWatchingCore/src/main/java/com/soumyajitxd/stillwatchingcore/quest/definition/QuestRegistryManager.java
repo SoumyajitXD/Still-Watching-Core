@@ -15,6 +15,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,6 +45,11 @@ public final class QuestRegistryManager {
 
     public static List<String> getLastReloadErrors() {
         return lastReloadErrors;
+    }
+
+    public static void clearServerSnapshot() {
+        ACTIVE.set(QuestRegistrySnapshot.EMPTY);
+        lastReloadErrors = List.of();
     }
 
     public static void setSnapshotForTesting(QuestRegistrySnapshot snapshot) {
@@ -99,8 +105,8 @@ public final class QuestRegistryManager {
                 CHAPTERS_PATH, rl -> rl.getNamespace().equals(StillWatchingCore.MODID) && rl.getPath().endsWith(".json")
         );
         for (var entry : chapterResources.entrySet()) {
-            try {
-                String json = new String(entry.getValue().open().readAllBytes(), StandardCharsets.UTF_8);
+            try (InputStream input = entry.getValue().open()) {
+                String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
                 chapters.add(QuestDefinitionParser.parseChapter(json, entry.getKey().toString()));
             } catch (IOException | RuntimeException e) {
                 errors.add("Failed parsing chapter " + entry.getKey() + ": " + e.getMessage());
@@ -111,8 +117,8 @@ public final class QuestRegistryManager {
                 DEFINITIONS_PATH, rl -> rl.getNamespace().equals(StillWatchingCore.MODID) && rl.getPath().endsWith(".json")
         );
         for (var entry : questResources.entrySet()) {
-            try {
-                String json = new String(entry.getValue().open().readAllBytes(), StandardCharsets.UTF_8);
+            try (InputStream input = entry.getValue().open()) {
+                String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
                 quests.add(QuestDefinitionParser.parseQuest(json, entry.getKey().toString()));
             } catch (IOException | RuntimeException e) {
                 errors.add("Failed parsing quest " + entry.getKey() + ": " + e.getMessage());

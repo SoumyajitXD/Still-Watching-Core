@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:fortress_found",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Fortress Found",
   "subtitle": "Black brick rising out of the ash.",
   "description": "Locate a Nether Fortress and step inside its brick halls to mark it on your log.",
@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_apple",
-      "count": 2
+      "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:arrow",
-      "count": 16
+      "count": 24
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 110
     }
   ],
   "layout": {
-    "x": -3.8,
-    "y": 1.8,
+    "x": -8.05,
+    "y": -0.40,
     "size": 1.2,
     "style": "milestone"
   },

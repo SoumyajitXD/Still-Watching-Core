@@ -31,22 +31,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:iron_block",
-      "count": 9
+      "count": 6
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:experience_bottle",
-      "count": 64
+      "count": 32
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 280
     }
   ],
   "layout": {
-    "x": -4.4,
-    "y": 3.2,
-    "size": 1.65,
+    "x": -2.30,
+    "y": -0.40,
+    "size": 1.43,
     "style": "boss"
   },
   "optional": false,

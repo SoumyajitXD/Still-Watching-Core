@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:quartz_circuitry",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Nether Observers",
+  "subtitle": "Quartz unlocks precision redstone logic.",
+  "description": "Use Nether quartz to craft comparators and observers for automated defenses.",
+  "icon": {
+    "item": "minecraft:observer"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:observer",
+      "count": 2
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:comparator",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:redstone",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 4.74,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

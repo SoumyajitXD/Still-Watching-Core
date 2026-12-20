@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:deepslate_shaft",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Below the Shale",
+  "subtitle": "The deeper rock holds better iron\u2014and worse echoes.",
+  "description": "Push a mine shaft down into the deepslate layer and break iron ore veins along the fault.",
+  "icon": {
+    "item": "minecraft:cobbled_deepslate"
+  },
+  "dependencies": [
+    "stillwatchingcore:first_cave_run"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:cobbled_deepslate",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": -3.45,
+    "y": 3.26,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

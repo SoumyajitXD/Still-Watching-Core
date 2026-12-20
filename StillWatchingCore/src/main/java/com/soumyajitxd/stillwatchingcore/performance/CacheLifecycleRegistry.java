@@ -10,25 +10,70 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Central lifecycle coordinator for Still Watching Core's bounded caches.
- * Ensures caches are invalidated on resource reloads, config reloads, and world/server teardown.
+ * Distinguishes static registry-key caches from dynamic tag/datapack caches so player logins
+ * do not unnecessarily thrash registry key caches.
  */
 public final class CacheLifecycleRegistry {
-    private static final List<BoundedLookupCache<?, ?>> CACHES = new CopyOnWriteArrayList<>();
+    public enum CacheScope {
+        REGISTRY,
+        TAG_AND_DATAPACK,
+        DYNAMIC
+    }
+
+    private record Entry(BoundedLookupCache<?, ?> cache, CacheScope scope) {}
+
+    private static final List<Entry> CACHES = new CopyOnWriteArrayList<>();
 
     private CacheLifecycleRegistry() {}
 
     public static <K, V> BoundedLookupCache<K, V> register(BoundedLookupCache<K, V> cache) {
-        CACHES.add(cache);
+        return register(cache, CacheScope.TAG_AND_DATAPACK);
+    }
+
+    public static <K, V> BoundedLookupCache<K, V> register(BoundedLookupCache<K, V> cache, CacheScope scope) {
+        CACHES.add(new Entry(cache, scope));
         return cache;
     }
 
+    public static void invalidateScope(CacheScope scope, String reason) {
+        for (Entry entry : CACHES) {
+            if (entry.scope() == scope) {
+                entry.cache().invalidateAll();
+            }
+        }
+    }
+
     public static void invalidateAll(String reason) {
-        for (BoundedLookupCache<?, ?> cache : CACHES) {
-            cache.invalidateAll();
+        for (Entry entry : CACHES) {
+            entry.cache().invalidateAll();
         }
     }
 
     public static int registeredCount() {
         return CACHES.size();
+    }
+
+    public static long totalHits() {
+        long sum = 0L;
+        for (Entry entry : CACHES) {
+            sum += entry.cache().hits();
+        }
+        return sum;
+    }
+
+    public static long totalMisses() {
+        long sum = 0L;
+        for (Entry entry : CACHES) {
+            sum += entry.cache().misses();
+        }
+        return sum;
+    }
+
+    public static int totalEntries() {
+        int sum = 0;
+        for (Entry entry : CACHES) {
+            sum += entry.cache().size();
+        }
+        return sum;
     }
 }

@@ -23,14 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 65
     }
   ],
   "layout": {
-    "x": -3.26,
-    "y": 0.95,
+    "x": -1.15,
+    "y": -9.72,
     "size": 1.0,
     "style": "standard"
   },

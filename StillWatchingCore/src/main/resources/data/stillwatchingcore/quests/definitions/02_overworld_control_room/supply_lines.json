@@ -23,14 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:chest",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:redstone",
+      "count": 16
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 65
     }
   ],
   "layout": {
-    "x": -6.55,
-    "y": 3.38,
+    "x": -2.30,
+    "y": 4.52,
     "size": 1.0,
     "style": "standard"
   },

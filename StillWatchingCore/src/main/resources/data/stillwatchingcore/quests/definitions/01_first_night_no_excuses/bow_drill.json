@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bow_drill",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Range Calibration",
+  "subtitle": "Keep threats at twenty paces.",
+  "description": "Stockpile feathers and flint, then craft a batch of arrows to keep your bow fed.",
+  "icon": {
+    "item": "minecraft:arrow"
+  },
+  "dependencies": [
+    "stillwatchingcore:ranged_answer"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:arrow",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": 0.02,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:weakness_cure",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Field Antidote Prep",
+  "subtitle": "Fermented eyes and gold cure the infected.",
+  "description": "Prepare a fermented spider eye and a golden apple for field curing or tactical debuffs.",
+  "icon": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "dependencies": [
+    "stillwatchingcore:awkward_chemistry"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:fermented_spider_eye",
+      "count": 2
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": -2.38,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

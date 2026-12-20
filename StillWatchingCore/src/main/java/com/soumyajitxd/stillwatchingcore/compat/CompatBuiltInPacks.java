@@ -47,7 +47,7 @@ public final class CompatBuiltInPacks {
         if (!StillWatchingConfig.compatBuiltInPacksEnabled || spec == null || env == null) {
             return false;
         }
-        if (spec.folderName().equals("c1_knocker") && !StillWatchingConfig.compatKnockerTagOverrideEnabled) {
+        if ("c1_knocker".equals(spec.folderName()) && !StillWatchingConfig.compatKnockerTagOverrideEnabled) {
             return false;
         }
         Optional<String> version = env.getModVersion(spec.targetModId());

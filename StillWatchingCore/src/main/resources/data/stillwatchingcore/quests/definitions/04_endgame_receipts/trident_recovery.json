@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:trident_recovery",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Stormcaller's Spear",
+  "subtitle": "A rare relic wrested from the drowned.",
+  "description": "Recover a Trident from drowned patrols.",
+  "icon": {
+    "item": "minecraft:trident"
+  },
+  "dependencies": [
+    "stillwatchingcore:ocean_monument_raid"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:trident",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 8.42,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

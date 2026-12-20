@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:pumpkin_watch",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Jack o'Lantern Line",
+  "subtitle": "Carved light that wards off endermen.",
+  "description": "Craft and place six jack o'lanterns along your outer perimeter.",
+  "icon": {
+    "item": "minecraft:jack_o_lantern"
+  },
+  "dependencies": [
+    "stillwatchingcore:crop_engine"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:jack_o_lantern",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 2.58,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

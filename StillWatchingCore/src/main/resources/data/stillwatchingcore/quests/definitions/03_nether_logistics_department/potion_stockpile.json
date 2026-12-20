@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:potion_stockpile",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Field Pharmacy",
+  "subtitle": "Six brewed potions ready in your pack.",
+  "description": "Stockpile six potions of any type for sustained boss and stronghold runs.",
+  "icon": {
+    "item": "minecraft:potion"
+  },
+  "dependencies": [
+    "stillwatchingcore:fireproof_planning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glowstone_dust",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 95
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": 2.66,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

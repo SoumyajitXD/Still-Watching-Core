@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ghast_interception",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Airspace Control",
+  "subtitle": "Silence the screaming above your bridges.",
+  "description": "Kill two ghasts in open Nether airspace.",
+  "icon": {
+    "item": "minecraft:ghast_tear"
+  },
+  "dependencies": [
+    "stillwatchingcore:ghast_tear_claim"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:ghast",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 32
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": 1.28,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

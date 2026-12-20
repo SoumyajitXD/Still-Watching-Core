@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:iron_starts_here",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Iron Starts Here",
   "subtitle": "Grey ore, steady hands.",
   "description": "Smelt 12 Iron Ingots. Iron turns desperate improvisation into real survival.",
@@ -25,21 +25,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:iron_ingot",
       "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
-      "count": 8
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
     }
   ],
   "layout": {
-    "x": 0.2,
-    "y": 2.7,
+    "x": -3.45,
+    "y": -0.40,
     "size": 1.0,
     "style": "standard"
   },

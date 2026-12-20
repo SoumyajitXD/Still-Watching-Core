@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:emergency_extraction",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Emergency Extraction",
   "subtitle": "A successful expedition is one you return from.",
   "description": "Carry a backup Flint and Steel, 4 Ender Pearls, and marked return breadcrumbs\u2014then extract back to the Overworld alive.",
@@ -34,20 +34,31 @@
       "type": "stillwatchingcore:visit_dimension",
       "dimension": "minecraft:overworld",
       "count": 1,
-      "label": "Visit minecraft:overworld"
+      "label": "Return to the Overworld"
     }
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_carrot",
       "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:obsidian",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
     }
   ],
   "layout": {
-    "x": 2.2,
-    "y": -3.2,
+    "x": -8.05,
+    "y": 6.52,
     "size": 1.2,
     "style": "milestone"
   },

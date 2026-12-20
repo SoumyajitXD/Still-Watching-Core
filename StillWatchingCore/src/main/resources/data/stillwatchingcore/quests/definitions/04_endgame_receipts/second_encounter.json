@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:second_encounter",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Second Encounter",
   "subtitle": "Summon the Ender Dragon back into the central ring.",
   "description": "Respawn the Ender Dragon.",
@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 120
     }
   ],
   "layout": {
-    "x": -1.92,
-    "y": -0.45,
+    "x": -1.15,
+    "y": -0.88,
     "size": 1.0,
     "style": "standard"
   },

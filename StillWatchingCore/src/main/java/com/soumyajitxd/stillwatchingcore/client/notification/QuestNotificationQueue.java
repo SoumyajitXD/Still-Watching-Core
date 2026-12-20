@@ -14,9 +14,9 @@ public final class QuestNotificationQueue {
     public enum Kind { QUEST_COMPLETED, MILESTONE_COMPLETED, CHAPTER_COMPLETED, CAMPAIGN_COMPLETED, REWARD_CLAIMED }
     public record Entry(Kind kind, String key, String header, String title, String chapter,
                         String itemIcon, boolean rewardReady, long displayDurationMs) {}
-    // A campaign contains 128 quests and four chapters. This accommodates all distinct
+    // Allow all 256 quest identities, eight chapter cards and the campaign finale. This accommodates all distinct
     // milestone cards in a legitimate campaign burst while imposing a hard memory bound.
-    private static final int MAX_QUEUED = 136;
+    private static final int MAX_QUEUED = 265;
     private static final int MAX_ORDINARY_CARDS = 3;
     private static final String SUMMARY_KEY = "internal:completion-summary";
     private static final Deque<Entry> QUEUE = new ArrayDeque<>();
@@ -43,8 +43,7 @@ public final class QuestNotificationQueue {
             long ordinary = QUEUE.stream().filter(e -> e.kind() == Kind.QUEST_COMPLETED).count();
             if (active.kind() == Kind.QUEST_COMPLETED && !active.key().equals(SUMMARY_KEY)) ordinary++;
             if (ordinary >= MAX_ORDINARY_CARDS || QUEUE.size() >= MAX_QUEUED) {
-                // The server's campaign has at most 128 quest identities. Never allow an
-                // untrusted or faulty sender to grow this set without bound.
+                // Retain a bounded sum of distinct quests during a notification burst.
                 if (summarized.size() >= MAX_QUEUED) return false;
                 summarized.add(entry.key()); summaryDurationMs = entry.displayDurationMs();
                 return true;

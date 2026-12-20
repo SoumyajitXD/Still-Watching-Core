@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:enderman_contact",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Static in the Rain",
+  "subtitle": "Do not meet their gaze without a ceiling overhead.",
+  "description": "Defeat three endermen and collect four ender pearls for Nether and stronghold logistics.",
+  "icon": {
+    "item": "minecraft:ender_pearl"
+  },
+  "dependencies": [
+    "stillwatchingcore:hostile_territory"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:enderman",
+      "count": 3
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": -1.54,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

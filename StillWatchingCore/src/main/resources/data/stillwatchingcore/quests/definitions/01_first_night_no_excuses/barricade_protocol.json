@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:oak_door",
       "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
     }
   ],
   "layout": {
-    "x": 4.2,
-    "y": -3.2,
+    "x": 4.60,
+    "y": 4.54,
     "size": 1.0,
     "style": "standard"
   },

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:golden_harvest",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Gilded Rations",
+  "subtitle": "High-saturation rations for long expeditions.",
+  "description": "Craft eight golden carrots\u2014the gold standard for sustained combat regeneration.",
+  "icon": {
+    "item": "minecraft:golden_carrot"
+  },
+  "dependencies": [
+    "stillwatchingcore:supply_chain_established"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:golden_carrot",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_nugget",
+      "count": 18
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": -3.64,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:extraction_complete",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Extraction Complete",
   "subtitle": "Bring Nether reagents safely back to base.",
   "description": "After returning to the Overworld, secure blaze rods and Nether wart from the expedition.",
@@ -32,14 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 12
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 105
     }
   ],
   "layout": {
-    "x": 6.35,
-    "y": -1.32,
+    "x": 5.75,
+    "y": 3.72,
     "size": 1.0,
     "style": "standard"
   },

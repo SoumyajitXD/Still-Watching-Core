@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:elytra_equipped",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Airborne",
+  "subtitle": "Strap on the wings and leave the ground behind.",
+  "description": "Equip your Elytra in the chest slot.",
+  "icon": {
+    "item": "minecraft:elytra"
+  },
+  "dependencies": [
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:elytra",
+      "slot": "chest",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": 10.35,
+    "y": 2.78,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

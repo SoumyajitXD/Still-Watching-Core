@@ -4,7 +4,7 @@
   "chapter": "stillwatchingcore:endgame_receipts",
   "title": "Still Watching",
   "subtitle": "You conquered every dimension. The treeline is still there.",
-  "description": "Complete the Trophy Wall, activate a Beacon, forge full Netherite, and survive the endgame trial. You have mastered Still Watching—for now.",
+  "description": "Complete the Trophy Wall, activate a Beacon, forge full Netherite, and survive the endgame trial. You have mastered Still Watching\u2014for now.",
   "icon": {
     "texture": "stillwatchingcore:textures/quests/still_watching.png"
   },
@@ -24,28 +24,33 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:nether_star",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:enchanted_golden_apple",
-      "count": 2
+      "count": 1
     },
     {
-      "id": "reward_3",
+      "id": "r3",
       "type": "stillwatchingcore:item",
       "item": "minecraft:totem_of_undying",
       "count": 1
+    },
+    {
+      "id": "r4",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 350
     }
   ],
   "layout": {
-    "x": 6.8,
-    "y": 3.1,
-    "size": 2.0,
+    "x": 2.30,
+    "y": 0.60,
+    "size": 1.43,
     "style": "finale"
   },
   "optional": false,

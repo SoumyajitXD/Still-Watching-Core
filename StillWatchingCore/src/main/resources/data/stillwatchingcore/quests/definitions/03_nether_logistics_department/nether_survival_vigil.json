@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:nether_survival_vigil",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Infernal Endurance",
+  "subtitle": "Hold position in the Nether for three minutes.",
+  "description": "Survive continuously inside `minecraft:the_nether` without fleeing back through the portal.",
+  "icon": {
+    "item": "minecraft:netherrack"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_other_side_is_worse"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:survive",
+      "dimension": "minecraft:the_nether",
+      "duration_ticks": 3600
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 90
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": 3.22,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

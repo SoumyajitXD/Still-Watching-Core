@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_doors_lockdown",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Airlock Threshold",
+  "subtitle": "Zombies cannot splinter solid iron.",
+  "description": "Upgrade your main control room entrance with iron doors and a lever mechanism.",
+  "icon": {
+    "item": "minecraft:iron_door"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_stockpile"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:iron_door",
+      "count": 2
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:lever",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:redstone",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": -0.20,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

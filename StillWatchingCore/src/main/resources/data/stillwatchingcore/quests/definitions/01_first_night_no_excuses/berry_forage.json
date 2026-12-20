@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:berry_forage",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Thornbush Rations",
+  "subtitle": "Bitter fruit still keeps you moving.",
+  "description": "Sweet berries grow in taiga clearings and double as emergency ground cover. Gather a pocketful before dusk.",
+  "icon": {
+    "item": "minecraft:sweet_berries"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_first_warning"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:sweet_berries",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 3
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 20
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": 0.44,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:first_night_no_excuses",
+  "order_index": 0,
+  "title": "First Night, No Excuses",
+  "subtitle": "Find food, make shelter, and hold out until dawn.",
+  "icon": {
+    "item": "minecraft:lantern"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_01.png"
+}

@@ -36,9 +36,9 @@ class QuestOfflineWorkloadTest {
         JsonParser.parseString(Files.readString(Path.of("quest-inventory-dev3-before.json")))
                 .getAsJsonArray().forEach(element -> baseline.add(element.toString()));
         assertEquals(100, baseline.size());
-        assertEquals(128, current.size());
+        assertEquals(256, current.size());
         run("baseline-100", chapters, baseline);
-        run("current-128", chapters, current);
+        run("current-256", chapters, current);
     }
 
     private static void run(String name, List<ChapterDefinition> chapters, List<String> json) {

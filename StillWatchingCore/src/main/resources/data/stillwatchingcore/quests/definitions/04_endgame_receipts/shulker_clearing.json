@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:shulker_clearing",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Levitation Hazard",
+  "subtitle": "Clear the tower sentries before climbing.",
+  "description": "Defeat six more shulkers across End Cities.",
+  "icon": {
+    "item": "minecraft:shulker_shell"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_city_that_shouldnt_exist"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:shulker",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": 5.75,
+    "y": -3.42,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

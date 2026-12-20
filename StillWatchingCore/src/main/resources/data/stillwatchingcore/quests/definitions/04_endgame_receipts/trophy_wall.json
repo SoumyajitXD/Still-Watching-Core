@@ -46,34 +46,33 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:diamond",
-      "count": 16
+      "count": 6
     },
     {
-      "id": "reward_2",
-      "type": "stillwatchingcore:item",
-      "item": "minecraft:netherite_ingot",
-      "count": 1
-    },
-    {
-      "id": "reward_3_1",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:firework_rocket",
-      "count": 64
+      "count": 32
     },
     {
-      "id": "reward_3_2",
+      "id": "r3",
       "type": "stillwatchingcore:item",
-      "item": "minecraft:firework_rocket",
-      "count": 64
+      "item": "minecraft:experience_bottle",
+      "count": 32
+    },
+    {
+      "id": "r4",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 320
     }
   ],
   "layout": {
-    "x": 3.6,
-    "y": 1.2,
-    "size": 1.45,
+    "x": 0.00,
+    "y": -0.02,
+    "size": 1.43,
     "style": "milestone"
   },
   "optional": false,

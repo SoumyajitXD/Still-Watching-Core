@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:sculk_catalyst_hunt",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Echoes of the City",
+  "subtitle": "Ancient Cities hold the echoes of earlier survivors.",
+  "description": "Recover an echo shard from the Deep Dark.",
+  "icon": {
+    "item": "minecraft:echo_shard"
+  },
+  "dependencies": [
+    "stillwatchingcore:nothing_left_to_fear"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:echo_shard",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 3
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": -1.12,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -7,11 +7,14 @@ import com.soumyajitxd.stillwatchingcore.network.packet.S2CProgressDeltaPacket;
 import com.soumyajitxd.stillwatchingcore.network.packet.S2CRewardClaimResultPacket;
 import com.soumyajitxd.stillwatchingcore.network.packet.S2CSyncPlayerProgressPacket;
 import com.soumyajitxd.stillwatchingcore.quest.reward.RewardClaimResult;
+import com.soumyajitxd.stillwatchingcore.quest.reward.QuestRewardService;
+import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -44,6 +47,13 @@ class NetworkProtocolTest {
         FriendlyByteBuf oversizedBuf = new FriendlyByteBuf(Unpooled.buffer());
         oversizedBuf.writeVarInt(999999);
         assertThrows(IllegalArgumentException.class, () -> PacketCodecBounds.readBoundedCount(oversizedBuf, PacketCodecBounds.MAX_QUESTS));
+
+        // Reject out-of-bounds QuestIcon count
+        FriendlyByteBuf badIconBuf = new FriendlyByteBuf(Unpooled.buffer());
+        badIconBuf.writeEnum(com.soumyajitxd.stillwatchingcore.quest.definition.QuestIcon.Kind.ITEM);
+        PacketCodecBounds.writeBoundedString(badIconBuf, "minecraft:book", PacketCodecBounds.MAX_SHORT_STR);
+        badIconBuf.writeVarInt(65);
+        assertThrows(IllegalArgumentException.class, () -> PacketCodecBounds.readIcon(badIconBuf));
 
         // Round-trip S2CProgressDeltaPacket
         FriendlyByteBuf deltaBuf = new FriendlyByteBuf(Unpooled.buffer());
@@ -81,6 +91,41 @@ class NetworkProtocolTest {
                 2, qId, List.of(new S2CSyncPlayerProgressPacket.QuestProgressEntry(qId, true, 100L, Map.of("o", 1L), Set.of("r1")))
         ), syncProgBuf);
         assertEquals(1, S2CSyncPlayerProgressPacket.decode(syncProgBuf).entries().size());
+    }
+
+    @Test
+    void oversizedUpdateAndClaimBatchesRemainDecodableOnTheExistingProtocol() {
+        int capacity = PacketCodecBounds.MAX_QUESTS;
+        ResourceLocation quest = new ResourceLocation("stillwatchingcore:quest");
+        ProgressDelta delta = new ProgressDelta();
+        List<QuestRewardService.ClaimedReward> claims = new ArrayList<>();
+        for (int i = 0; i <= capacity; i++) {
+            delta.recordObjectiveUpdate(quest, "objective_" + i, 1);
+            claims.add(new QuestRewardService.ClaimedReward(quest, "reward_" + i));
+        }
+        delta.recordQuestCompleted(quest);
+        var progressPackets = S2CProgressDeltaPacket.fromDeltaBatches(1, delta);
+        assertEquals(2, progressPackets.size());
+        assertEquals(capacity, roundTrip(progressPackets.get(0)).objectiveUpdates().size());
+        assertTrue(roundTrip(progressPackets.get(0)).newlyCompletedQuests().isEmpty());
+        assertEquals(List.of(quest), roundTrip(progressPackets.get(1)).newlyCompletedQuests());
+        assertEquals("objective_" + capacity, roundTrip(progressPackets.get(1)).objectiveUpdates().get(0).objectiveId());
+
+        var claimPackets = S2CProgressDeltaPacket.fromClaimBatches(1, claims);
+        assertEquals(2, claimPackets.size());
+        assertEquals(capacity, roundTrip(claimPackets.get(0)).claimedRewards().size());
+        assertEquals(List.of(new S2CProgressDeltaPacket.ClaimedRewardEntry(quest, "reward_" + capacity)),
+                roundTrip(claimPackets.get(1)).claimedRewards());
+    }
+
+    private static S2CProgressDeltaPacket roundTrip(S2CProgressDeltaPacket packet) {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            S2CProgressDeltaPacket.encode(packet, buffer);
+            return S2CProgressDeltaPacket.decode(buffer);
+        } finally {
+            buffer.release();
+        }
     }
 
     @Test

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:nether_check_in",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Nether Check-In",
   "subtitle": "Step through the violet static\u2014and come back.",
   "description": "Enter the Nether and confirm you survived the crossing.",
@@ -23,22 +23,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:gold_ingot",
       "count": 8
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cobblestone",
-      "count": 16
+      "count": 32
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 130
     }
   ],
   "layout": {
-    "x": 7.0,
-    "y": -2.1,
-    "size": 2.0,
+    "x": 0.00,
+    "y": 4.52,
+    "size": 1.43,
     "style": "finale"
   },
   "optional": false,

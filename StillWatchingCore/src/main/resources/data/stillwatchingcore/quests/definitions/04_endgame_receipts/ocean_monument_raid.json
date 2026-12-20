@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:sea_lantern",
-      "count": 16
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:prismarine",
-      "count": 64
+      "count": 48
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
     }
   ],
   "layout": {
-    "x": -5.8,
-    "y": 5.1,
+    "x": -4.60,
+    "y": 6.50,
     "size": 1.0,
     "style": "optional"
   },

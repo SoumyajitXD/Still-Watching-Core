@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:overworld_control_room",
+  "order_index": 2,
+  "title": "Overworld Control Room",
+  "subtitle": "Build supply lines, chart the surface, and unlock deeper mining.",
+  "icon": {
+    "item": "minecraft:compass"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_03.png"
+}

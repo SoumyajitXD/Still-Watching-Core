@@ -1,0 +1,27 @@
+# Still Watching Core V1.1.0 — Release Notes
+
+**Still Watching Core `1.1.0`** is finalized and ready for publication for **Minecraft 1.20.1 (Forge)**.
+
+## Why V1.1.0 Instead of V1.0.2?
+
+During development, this update was tracked under `V1.0.2-dev.*` checkpoints, concluding with the manually tested **`V1.0.2-dev.7`** build. Because the finished update doubles the native quest campaign and ships substantial UI, persistence, and stability improvements, it has been intentionally promoted to **`V1.1.0`**.
+
+## Highlights
+
+- **256 Quests Across 8 Chapters:** Your entire progression book has doubled from 128 quests (4 chapters) to 256 quests (8 chapters), with 32 quests per chapter and all 128 original V1.0.1 quests preserved.
+  - *First Night, No Excuses* (32 quests)
+  - *Beyond the Darkness* (32 quests)
+  - *Overworld Control Room* (32 quests)
+  - *Fortress of the Living* (32 quests)
+  - *Nether Logistics Department* (32 quests)
+  - *Into the Inferno* (32 quests)
+  - *The Final Horizon* (32 quests)
+  - *Endgame Receipts* (32 quests)
+- **Complete FTB Independence:** No FTB Quests, FTB Library, FTB Teams, or Architectury API required.
+- **Safer Integrated-Server Stability:** Adds a version-guarded compatibility mitigation for Midnight Lurker `3.3.7` on Forge `47.4.29` to isolate Stare `FEET` equipment caches from incoming equipment packets.
+- **Improved Onboarding & Accessibility:** Explicit visual-effects notice acknowledgement, safer persistence failure handling, and refined Voice Chat setup reminders.
+- **Seamless Progression Preservation:** Existing completed quests stay completed and previously claimed rewards cannot be re-claimed when upgrading from `1.0.0`, `1.0.1`, or `1.0.2-dev.*`.
+
+## Quality & Approval Note
+
+The developer manually gameplay-tested and approved **`V1.0.2-dev.7`** in Minecraft. The final **`1.1.0`** JAR was produced offline from the frozen source tree and verified to match `V1.0.2-dev.7` across **503 of 505 archive entries byte-for-byte**, differing solely in the product version metadata (`META-INF/MANIFEST.MF` and `META-INF/mods.toml`).

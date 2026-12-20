@@ -17,13 +17,18 @@ import com.soumyajitxd.stillwatchingcore.quest.definition.QuestRegistrySnapshot;
 import com.soumyajitxd.stillwatchingcore.quest.persistence.QuestStorageService;
 import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
+import com.soumyajitxd.stillwatchingcore.quest.reward.QuestRewardService;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import javax.annotation.Nullable;
+import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
@@ -124,13 +129,50 @@ public final class StillWatchingNetwork {
         if (data == null) {
             data = new PlayerQuestData(player.getUUID());
         }
-        sendToPlayer(player, S2CSyncPlayerProgressPacket.fromPlayerData(snapshot.revision(), data));
+        sendToPlayer(player, S2CSyncPlayerProgressPacket.fromCampaign(snapshot, data));
     }
 
     public static void syncDeltaToPlayer(ServerPlayer player, QuestRegistrySnapshot snapshot, ProgressDelta delta) {
-        if (!delta.isDirty() && delta.getNewlyUnlockedQuests().isEmpty() && delta.getNewlyCompletedChapters().isEmpty()) {
-            return;
+        for (var packet : S2CProgressDeltaPacket.fromDeltaBatches(snapshot.revision(), delta)) {
+            sendToPlayer(player, packet);
         }
-        sendToPlayer(player, S2CProgressDeltaPacket.fromDelta(snapshot.revision(), delta));
+    }
+
+    public static void syncClaimedRewardsToPlayer(
+            ServerPlayer player, QuestRegistrySnapshot snapshot, List<QuestRewardService.ClaimedReward> claims
+    ) {
+        for (var packet : S2CProgressDeltaPacket.fromClaimBatches(snapshot.revision(), claims)) {
+            sendToPlayer(player, packet);
+        }
+    }
+
+    @Nullable
+    public static ServerPlayer validateC2SSender(NetworkEvent.Context ctx) {
+        if (ctx == null || ctx.getDirection() != NetworkDirection.PLAY_TO_SERVER) {
+            return null;
+        }
+        ServerPlayer sender = ctx.getSender();
+        if (sender == null || !sender.isAlive() || sender.hasDisconnected()) {
+            return null;
+        }
+        return sender;
+    }
+
+    public static void onPlayerDisconnect(UUID playerId) {
+        C2SClaimRewardPacket.evictRateLimit(playerId);
+        C2SRequestSnapshotPacket.evictRateLimit(playerId);
+        C2SSetTrackedQuestPacket.evictRateLimit(playerId);
+    }
+
+    public static void onServerStopped() {
+        C2SClaimRewardPacket.clearRateLimits();
+        C2SRequestSnapshotPacket.clearRateLimits();
+        C2SSetTrackedQuestPacket.clearRateLimits();
+    }
+
+    public static long getTotalRateLimitRejections() {
+        return C2SClaimRewardPacket.getRateLimitRejections()
+                + C2SRequestSnapshotPacket.getRateLimitRejections()
+                + C2SSetTrackedQuestPacket.getRateLimitRejections();
     }
 }

@@ -1,10 +1,21 @@
 {
   "key.categories.stillwatchingcore": "Still Watching Core",
+  "onboarding.stillwatchingcore.title": "STILL WATCHING",
+  "onboarding.stillwatchingcore.greeting": "Welcome, survivor.",
+  "onboarding.stillwatchingcore.world": "The world may look familiar. It isn't.",
+  "onboarding.stillwatchingcore.survival": "Gather supplies. Build shelter. Watch the darkness.",
+  "onboarding.stillwatchingcore.archive": "Your Survivor's Archive contains %s quests across %s chapters. Every completed objective brings you closer to survival.",
+  "onboarding.stillwatchingcore.open_archive": "Press %s to open the Archive.",
+  "onboarding.stillwatchingcore.ending": "You are not alone. You never were.",
   "key.stillwatchingcore.open_quest_book": "Open Survivor's Archive (Quest Book)",
   "screen.stillwatchingcore.quest_book": "Still Watching \u2014 The Survivor's Archive",
   "screen.stillwatchingcore.visual_notice": "Still Watching \u2014 Visual Effects & Audio Notice",
   "chapter.stillwatchingcore.first_night_no_excuses.title": "First Night, No Excuses",
+  "chapter.stillwatchingcore.beyond_the_darkness.title": "Beyond the Darkness",
   "chapter.stillwatchingcore.overworld_control_room.title": "Overworld Control Room",
+  "chapter.stillwatchingcore.fortress_of_the_living.title": "Fortress of the Living",
   "chapter.stillwatchingcore.nether_logistics_department.title": "Nether Logistics Department",
+  "chapter.stillwatchingcore.into_the_inferno.title": "Into the Inferno",
+  "chapter.stillwatchingcore.the_final_horizon.title": "The Final Horizon",
   "chapter.stillwatchingcore.endgame_receipts.title": "Endgame Receipts"
 }

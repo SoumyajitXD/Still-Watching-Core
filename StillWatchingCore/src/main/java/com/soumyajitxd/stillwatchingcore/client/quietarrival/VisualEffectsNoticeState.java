@@ -12,114 +12,91 @@ import com.google.gson.JsonParser;
 import com.soumyajitxd.stillwatchingcore.StillWatchingCore;
 import net.minecraftforge.fml.loading.FMLPaths;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Locale;
+import java.nio.file.StandardCopyOption;
 
-/**
- * Persists whether the first-run visual-effects accessibility notice has been reliably
- * delivered to the player, and reads (never mutates) Anomaly Rephased's anxiety flag.
- */
+/** Tracks acknowledgement of the current version of the accessibility instructions. */
 public final class VisualEffectsNoticeState {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String STATE_FILE = "stillwatchingcore-client-state.json";
-    private static final String ANOMALY_CLIENT_CONFIG = "anomaly_client.toml";
+    private static final String ACKNOWLEDGED_REVISION = "visualEffectsNoticeAcknowledgedRevision";
+    private static final int NOTICE_REVISION = 2;
 
-    private static volatile boolean loaded = false;
-    private static volatile boolean visualEffectsNoticeDelivered = false;
+    private static JsonObject state;
+    private static boolean delivered;
 
     private VisualEffectsNoticeState() {}
 
     public static synchronized boolean isNoticeDelivered() {
         ensureLoaded();
-        return visualEffectsNoticeDelivered;
+        return delivered;
     }
 
-    public static synchronized void markNoticeDelivered() {
+    public static synchronized boolean markNoticeDelivered() {
         ensureLoaded();
-        if (visualEffectsNoticeDelivered) {
-            return;
-        }
-        visualEffectsNoticeDelivered = true;
-        saveQuietly();
-    }
-
-    public static synchronized void resetForTesting() {
-        loaded = true;
-        visualEffectsNoticeDelivered = false;
-    }
-
-    public static boolean isAnomalyAnxietyEnabledReadOnly() {
-        Path path = resolveConfigFile(ANOMALY_CLIENT_CONFIG);
-        if (path == null || !Files.isRegularFile(path)) {
+        if (delivered) {
             return true;
         }
         try {
-            for (String line : Files.readAllLines(path, StandardCharsets.UTF_8)) {
-                String trimmed = line.trim().toLowerCase(Locale.ROOT);
-                if (trimmed.startsWith("anxiety")) {
-                    int eq = trimmed.indexOf('=');
-                    if (eq > 0) {
-                        String val = trimmed.substring(eq + 1).trim();
-                        if (val.startsWith("false")) {
-                            return false;
-                        }
-                        if (val.startsWith("true")) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            StillWatchingCore.LOGGER.debug("Could not read {} for advisory display: {}", path, e.getMessage());
+            state = persistAcknowledgement(FMLPaths.CONFIGDIR.get().resolve(STATE_FILE), state);
+            delivered = true;
+        } catch (IOException | RuntimeException ex) {
+            StillWatchingCore.LOGGER.warn("Could not persist the visual effects acknowledgement: {}", ex.toString());
         }
-        return true;
+        return delivered;
+    }
+
+    static boolean hasCurrentAcknowledgement(JsonObject state) {
+        if (state == null || !state.has(ACKNOWLEDGED_REVISION)
+                || !state.get(ACKNOWLEDGED_REVISION).isJsonPrimitive()) {
+            return false;
+        }
+        var value = state.getAsJsonPrimitive(ACKNOWLEDGED_REVISION);
+        return value.isNumber() && value.getAsString().equals(Integer.toString(NOTICE_REVISION));
     }
 
     private static void ensureLoaded() {
-        if (loaded) {
+        if (state != null) {
             return;
         }
-        loaded = true;
-        Path path = resolveConfigFile(STATE_FILE);
-        if (path == null || !Files.isRegularFile(path)) {
-            return;
-        }
+        state = new JsonObject();
         try {
-            String raw = Files.readString(path, StandardCharsets.UTF_8);
-            JsonObject obj = JsonParser.parseString(raw).getAsJsonObject();
-            if (obj.has("visualEffectsNoticeDelivered")) {
-                visualEffectsNoticeDelivered = obj.get("visualEffectsNoticeDelivered").getAsBoolean();
+            Path path = FMLPaths.CONFIGDIR.get().resolve(STATE_FILE);
+            if (Files.isRegularFile(path)) {
+                state = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
+                delivered = hasCurrentAcknowledgement(state);
             }
-        } catch (Exception e) {
-            StillWatchingCore.LOGGER.warn("Unable to read {}: {}", path, e.getMessage());
-            visualEffectsNoticeDelivered = false;
+        } catch (IOException | RuntimeException ex) {
+            StillWatchingCore.LOGGER.warn("Could not load the visual effects acknowledgement: {}", ex.toString());
         }
     }
 
-    private static void saveQuietly() {
-        Path path = resolveConfigFile(STATE_FILE);
-        if (path == null) {
-            return;
+    static JsonObject persistAcknowledgement(Path path, JsonObject previous) throws IOException {
+        JsonObject updated = previous.deepCopy();
+        updated.addProperty(ACKNOWLEDGED_REVISION, NOTICE_REVISION);
+        if (!updated.has("schema_version")) {
+            updated.addProperty("schema_version", 1);
         }
-        try {
-            Files.createDirectories(path.getParent());
-            JsonObject obj = new JsonObject();
-            obj.addProperty("schema_version", 1);
-            obj.addProperty("visualEffectsNoticeDelivered", visualEffectsNoticeDelivered);
-            Files.writeString(path, GSON.toJson(obj) + "\n", StandardCharsets.UTF_8);
-        } catch (Exception e) {
-            StillWatchingCore.LOGGER.warn("Unable to persist {}: {}", path, e.getMessage());
-        }
+        save(path, updated);
+        return updated;
     }
 
-    private static Path resolveConfigFile(String fileName) {
+    private static void save(Path path, JsonObject data) throws IOException {
+        Files.createDirectories(path.getParent());
+        Path temporary = Files.createTempFile(path.getParent(), "visual-effects-notice-", ".json");
         try {
-            Path configDir = FMLPaths.CONFIGDIR.get();
-            return configDir != null ? configDir.resolve(fileName) : null;
-        } catch (Throwable ignored) {
-            return null;
+            Files.writeString(temporary, GSON.toJson(data) + "\n", StandardCharsets.UTF_8);
+            try {
+                Files.move(temporary, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException ex) {
+                Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporary);
         }
     }
 }

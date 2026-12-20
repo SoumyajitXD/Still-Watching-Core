@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:bucket_brigade",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Antidote Milk",
+  "subtitle": "Neutralize venom before it finishes you.",
+  "description": "Fill a bucket with milk. It clears cave spider poison, witch hexes, and hunger rot on demand.",
+  "icon": {
+    "item": "minecraft:milk_bucket"
+  },
+  "dependencies": [
+    "stillwatchingcore:water_is_life"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:milk_bucket",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 4.10,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

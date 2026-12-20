@@ -5,17 +5,18 @@
 
 package com.soumyajitxd.stillwatchingcore.gameplay.detection;
 
-import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
+import com.soumyajitxd.stillwatchingcore.performance.BoundedLookupCache;
+import com.soumyajitxd.stillwatchingcore.performance.CacheLifecycleRegistry;
 import com.soumyajitxd.stillwatchingcore.quest.definition.ObjectiveDefinition;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestDefinition;
+import com.soumyajitxd.stillwatchingcore.quest.definition.QuestObjectiveRef;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestRegistrySnapshot;
 import com.soumyajitxd.stillwatchingcore.quest.objective.QuestObjectiveType;
-import com.soumyajitxd.stillwatchingcore.quest.persistence.QuestStorageService;
 import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressRecord;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressionEngine;
-import com.soumyajitxd.stillwatchingcore.quest.progression.QuestState;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -35,6 +36,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -42,17 +46,52 @@ import java.util.Map;
  * player state and gameplay events.
  */
 public final class NativeObjectiveEvaluator {
+    private static final EquipmentSlot[] ARMOR_SLOTS = {
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
+    };
+
+    private static final BoundedLookupCache<ResourceLocation, TagKey<Item>> ITEM_TAG_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(256), CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK);
+    private static final BoundedLookupCache<ResourceLocation, TagKey<EntityType<?>>> ENTITY_TAG_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(128), CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK);
+    private static final BoundedLookupCache<ResourceLocation, TagKey<Block>> BLOCK_TAG_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(128), CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK);
+    private static final BoundedLookupCache<Item, ResourceLocation> ITEM_KEY_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(1024), CacheLifecycleRegistry.CacheScope.REGISTRY);
+    private static final BoundedLookupCache<EntityType<?>, ResourceLocation> ENTITY_KEY_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(256), CacheLifecycleRegistry.CacheScope.REGISTRY);
+    private static final BoundedLookupCache<Block, ResourceLocation> BLOCK_KEY_CACHE =
+            CacheLifecycleRegistry.register(new BoundedLookupCache<>(256), CacheLifecycleRegistry.CacheScope.REGISTRY);
+
     private NativeObjectiveEvaluator() {}
 
     public static QuestProgressionEngine.StateObjectiveEvaluator createStateEvaluator(ServerPlayer player) {
-        return (quest, objective) -> evaluateStateObjective(player, objective);
+        // Share inventory data only within one synchronous evaluation and its unlock cascade.
+        return new StateEvaluation(player);
     }
 
-    public static long evaluateStateObjective(ServerPlayer player, ObjectiveDefinition obj) {
-        ResourceLocation type = obj.type();
-        if (QuestObjectiveType.INVENTORY_COUNT.equals(type)) {
-            return countMatchingInventoryItems(player.getInventory(), obj);
+    private static final class StateEvaluation implements QuestProgressionEngine.StateObjectiveEvaluator {
+        private final ServerPlayer player;
+        private InventoryCounts inventory;
+
+        StateEvaluation(ServerPlayer player) {
+            this.player = player;
         }
+
+        @Override
+        public long evaluate(QuestDefinition quest, ObjectiveDefinition objective) {
+            if (QuestObjectiveType.INVENTORY_COUNT.equals(objective.type())) {
+                if (inventory == null) {
+                    inventory = new InventoryCounts(player.getInventory());
+                }
+                return inventory.count(objective);
+            }
+            return evaluateStateObjective(player, objective);
+        }
+    }
+
+    private static long evaluateStateObjective(ServerPlayer player, ObjectiveDefinition obj) {
+        ResourceLocation type = obj.type();
         if (QuestObjectiveType.EQUIPMENT.equals(type)) {
             return matchesEquipment(player, obj) ? obj.target() : 0L;
         }
@@ -73,12 +112,78 @@ public final class NativeObjectiveEvaluator {
         return 0L;
     }
 
+    static final class InventoryCounts {
+        private final List<ItemStack> stacks = new ArrayList<>(16);
+        private final Map<ResourceLocation, Long> items = new HashMap<>(24);
+        private Map<ResourceLocation, Long> tags;
+        private long total;
+
+        InventoryCounts(Inventory inventory) {
+            OverwatchDiagnostics.recordInventoryScan();
+            for (int slot = 0, size = inventory.getContainerSize(); slot < size; slot++) {
+                ItemStack stack = inventory.getItem(slot);
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                stacks.add(stack);
+                total += stack.getCount();
+                ResourceLocation item = resolveItemKey(stack.getItem());
+                if (item != null) {
+                    items.merge(item, (long) stack.getCount(), Long::sum);
+                }
+            }
+        }
+
+        long count(ObjectiveDefinition objective) {
+            long matches;
+            if (objective.anyItem()) {
+                matches = total;
+            } else if (isSimpleItemCountObjective(objective)) {
+                matches = items.getOrDefault(objective.item(), 0L);
+            } else if (objective.itemTag() != null && objective.item() == null && objective.items().isEmpty()
+                    && objective.minEnchantLevel() <= 0 && objective.potion() == null) {
+                if (tags == null) {
+                    tags = new HashMap<>();
+                }
+                matches = tags.computeIfAbsent(objective.itemTag(), this::countTag);
+            } else {
+                matches = countMatchingStacks(stacks, objective);
+            }
+            return Math.min(objective.target(), matches);
+        }
+
+        private long countTag(ResourceLocation tagId) {
+            TagKey<Item> tag = ITEM_TAG_CACHE.getOrCompute(tagId, id -> TagKey.create(Registries.ITEM, id));
+            long count = 0L;
+            for (ItemStack stack : stacks) {
+                if (stack.is(tag)) {
+                    count += stack.getCount();
+                }
+            }
+            return count;
+        }
+    }
+
     public static long countMatchingInventoryItems(Inventory inventory, ObjectiveDefinition obj) {
         long total = 0L;
         int size = inventory.getContainerSize();
         for (int i = 0; i < size; i++) {
             ItemStack stack = inventory.getItem(i);
             if (!stack.isEmpty() && matchesItemCriteria(stack, obj)) {
+                total = Math.min(obj.target(), total + stack.getCount());
+                if (total >= obj.target()) {
+                    return obj.target();
+                }
+            }
+        }
+        return total;
+    }
+
+    private static long countMatchingStacks(List<ItemStack> nonEmptyStacks, ObjectiveDefinition obj) {
+        long total = 0L;
+        for (int i = 0, n = nonEmptyStacks.size(); i < n; i++) {
+            ItemStack stack = nonEmptyStacks.get(i);
+            if (matchesItemCriteria(stack, obj)) {
                 total = Math.min(obj.target(), total + stack.getCount());
                 if (total >= obj.target()) {
                     return obj.target();
@@ -117,7 +222,7 @@ public final class NativeObjectiveEvaluator {
                 return false;
             }
         }
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation itemKey = resolveItemKey(stack.getItem());
         if (obj.item() != null && obj.item().equals(itemKey)) {
             return true;
         }
@@ -125,7 +230,8 @@ public final class NativeObjectiveEvaluator {
             return true;
         }
         if (obj.itemTag() != null) {
-            TagKey<Item> tag = TagKey.create(Registries.ITEM, obj.itemTag());
+            TagKey<Item> tag = ITEM_TAG_CACHE.getOrCompute(
+                    obj.itemTag(), id -> TagKey.create(Registries.ITEM, id));
             return stack.is(tag);
         }
         return obj.potion() != null && obj.item() == null && obj.items().isEmpty() && obj.itemTag() == null;
@@ -139,7 +245,7 @@ public final class NativeObjectiveEvaluator {
                     return false;
                 }
                 ItemStack stack = player.getItemBySlot(slot);
-                ResourceLocation key = stack.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(stack.getItem());
+                ResourceLocation key = stack.isEmpty() ? null : resolveItemKey(stack.getItem());
                 if (!entry.getValue().equals(key)) {
                     return false;
                 }
@@ -148,7 +254,7 @@ public final class NativeObjectiveEvaluator {
         }
         if (obj.slot() != null) {
             if ("ANY_ARMOR".equalsIgnoreCase(obj.slot())) {
-                for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+                for (EquipmentSlot slot : ARMOR_SLOTS) {
                     if (matchesItemCriteria(player.getItemBySlot(slot), obj)) {
                         return true;
                     }
@@ -174,7 +280,7 @@ public final class NativeObjectiveEvaluator {
             return HostileEntityPolicy.isQualifyingHostile(entity);
         }
         EntityType<?> type = entity.getType();
-        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(type);
+        ResourceLocation key = resolveEntityKey(type);
         if (obj.entity() != null && obj.entity().equals(key)) {
             return true;
         }
@@ -182,7 +288,8 @@ public final class NativeObjectiveEvaluator {
             return true;
         }
         if (obj.entityTag() != null) {
-            TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, obj.entityTag());
+            TagKey<EntityType<?>> tag = ENTITY_TAG_CACHE.getOrCompute(
+                    obj.entityTag(), id -> TagKey.create(Registries.ENTITY_TYPE, id));
             return type.is(tag);
         }
         return false;
@@ -192,61 +299,62 @@ public final class NativeObjectiveEvaluator {
         if (obj.dimension() != null && !player.level().dimension().location().equals(obj.dimension())) {
             return false;
         }
-        ResourceLocation key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        ResourceLocation key = resolveBlockKey(state.getBlock());
         if (obj.block() != null && obj.block().equals(key)) {
             return true;
         }
         if (obj.blockTag() != null) {
-            TagKey<Block> tag = TagKey.create(Registries.BLOCK, obj.blockTag());
+            TagKey<Block> tag = BLOCK_TAG_CACHE.getOrCompute(
+                    obj.blockTag(), id -> TagKey.create(Registries.BLOCK, id));
             return state.is(tag);
         }
         return false;
     }
 
-    public static void mergeDelta(ProgressDelta target, ProgressDelta addition) {
-        for (ProgressDelta.ObjectiveUpdate upd : addition.getObjectiveUpdates()) {
-            target.recordObjectiveUpdate(upd.questId(), upd.objectiveId(), upd.progress());
-        }
-        for (ResourceLocation u : addition.getNewlyUnlockedQuests()) {
-            target.recordQuestUnlocked(u);
-        }
-        for (ResourceLocation c : addition.getNewlyCompletedQuests()) {
-            target.recordQuestCompleted(c);
-        }
-        for (ResourceLocation ch : addition.getNewlyCompletedChapters()) {
-            target.recordChapterCompleted(ch);
-        }
-    }
-
-    public static ProgressDelta evaluateIndexedType(
-            ServerPlayer player,
-            QuestRegistrySnapshot snapshot,
-            ResourceLocation objectiveType
+    public static void evaluateStateCandidates(
+            QuestRegistrySnapshot snapshot, PlayerQuestData data,
+            List<QuestObjectiveRef> candidates, QuestProgressionEngine.StateObjectiveEvaluator evaluator,
+            ProgressDelta combined
     ) {
-        ProgressDelta combined = new ProgressDelta();
-        if (!StillWatchingConfig.questSystemEnabled || QuestStorageService.isReadOnly(player.server)) {
-            return combined;
-        }
-        PlayerQuestData data = QuestStorageService.getPlayerData(player);
-        var stateEvaluator = createStateEvaluator(player);
-
-        for (var ref : snapshot.objectivesOfType(objectiveType)) {
+        OverwatchDiagnostics.recordQuestEvent(candidates.size());
+        int evaluated = 0;
+        for (QuestObjectiveRef ref : candidates) {
             QuestDefinition quest = ref.quest();
-            QuestState state = QuestProgressionEngine.getQuestState(snapshot, data, quest);
-            if (!state.isUnlocked() || state.isCompletedOrClaimed()) {
+            if (!QuestProgressionEngine.canUpdateObjective(snapshot, data, quest)) {
                 continue;
             }
-            long value = evaluateStateObjective(player, ref.objective());
-            QuestProgressRecord rec = data.getRecord(quest.id());
-            long prev = rec != null ? rec.getObjectiveProgress(ref.objective().id()) : 0L;
-            if (value != prev) {
-                ProgressDelta sub = QuestProgressionEngine.setObjectiveProgress(
-                        snapshot, data, quest.id(), ref.objective().id(), value, stateEvaluator
-                );
-                mergeDelta(combined, sub);
+            evaluated++;
+            ObjectiveDefinition objective = ref.objective();
+            long value = evaluator.evaluate(quest, objective);
+            QuestProgressRecord record = data.getRecord(quest.id());
+            long previous = record != null ? record.getObjectiveProgress(objective.id()) : 0L;
+            if (value != previous) {
+                QuestProgressionEngine.setObjectiveProgress(
+                        snapshot, data, quest.id(), objective.id(), value, evaluator, combined);
             }
         }
-        return combined;
+        OverwatchDiagnostics.recordCandidateObjectives(evaluated);
+    }
+
+    private static boolean isSimpleItemCountObjective(ObjectiveDefinition obj) {
+        return obj.item() != null
+                && !obj.anyItem()
+                && obj.minEnchantLevel() <= 0
+                && obj.potion() == null
+                && obj.items().isEmpty()
+                && obj.itemTag() == null;
+    }
+
+    public static ResourceLocation resolveItemKey(Item item) {
+        return ITEM_KEY_CACHE.getOrCompute(item, ForgeRegistries.ITEMS::getKey);
+    }
+
+    public static ResourceLocation resolveEntityKey(EntityType<?> type) {
+        return ENTITY_KEY_CACHE.getOrCompute(type, ForgeRegistries.ENTITY_TYPES::getKey);
+    }
+
+    public static ResourceLocation resolveBlockKey(Block block) {
+        return BLOCK_KEY_CACHE.getOrCompute(block, ForgeRegistries.BLOCKS::getKey);
     }
 
     private static EquipmentSlot parseSlot(String raw) {

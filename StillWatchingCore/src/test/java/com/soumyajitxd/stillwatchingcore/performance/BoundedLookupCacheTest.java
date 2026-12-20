@@ -9,7 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BoundedLookupCacheTest {
 
@@ -31,5 +32,32 @@ class BoundedLookupCacheTest {
 
         CacheLifecycleRegistry.invalidateAll("test");
         assertEquals(0, cache.size());
+    }
+
+    @Test
+    void selectiveScopeInvalidationPreservesRegistryCacheAcrossTagReloads() {
+        BoundedLookupCache<String, String> registryCache = CacheLifecycleRegistry.register(
+                new BoundedLookupCache<>(8), CacheLifecycleRegistry.CacheScope.REGISTRY
+        );
+        BoundedLookupCache<String, String> tagCache = CacheLifecycleRegistry.register(
+                new BoundedLookupCache<>(8), CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK
+        );
+
+        registryCache.getOrCompute("minecraft:oak_log", k -> k);
+        tagCache.getOrCompute("minecraft:logs", k -> k);
+
+        assertEquals(1, registryCache.size());
+        assertEquals(1, tagCache.size());
+
+        // Datapack / tag reload clears TAG_AND_DATAPACK without thrashing REGISTRY
+        CacheLifecycleRegistry.invalidateScope(CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK, "tags_updated");
+        assertEquals(1, registryCache.size());
+        assertEquals(0, tagCache.size());
+
+        // Full teardown clears everything
+        CacheLifecycleRegistry.invalidateAll("server_stopped");
+        assertEquals(0, registryCache.size());
+        assertEquals(0, tagCache.size());
+        assertTrue(CacheLifecycleRegistry.registeredCount() >= 2);
     }
 }

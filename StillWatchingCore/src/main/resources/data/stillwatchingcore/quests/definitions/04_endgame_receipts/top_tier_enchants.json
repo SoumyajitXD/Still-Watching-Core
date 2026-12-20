@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:lapis_lazuli",
-      "count": 64
+      "count": 32
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_apple",
-      "count": 3
+      "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
     }
   ],
   "layout": {
-    "x": -0.6,
-    "y": 1.0,
+    "x": 0.00,
+    "y": -6.90,
     "size": 1.0,
     "style": "optional"
   },

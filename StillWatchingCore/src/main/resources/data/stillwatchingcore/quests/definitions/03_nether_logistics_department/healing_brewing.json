@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:healing_brewing",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Trauma Tincture",
+  "subtitle": "Instant recovery mid-fight.",
+  "description": "Brew three potions of Healing using glistering melon slices.",
+  "icon": {
+    "item": "minecraft:glistering_melon_slice"
+  },
+  "dependencies": [
+    "stillwatchingcore:awkward_chemistry"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "potion": "minecraft:healing",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_nugget",
+      "count": 18
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 100
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": -0.66,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

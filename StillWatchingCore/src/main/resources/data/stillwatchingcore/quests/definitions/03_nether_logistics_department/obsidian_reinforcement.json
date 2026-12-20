@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:obsidian_reinforcement",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Portal Redundancy",
+  "subtitle": "Never rely on a single unguarded gate.",
+  "description": "Stockpile sixteen obsidian in case a ghast shatters your return portal.",
+  "icon": {
+    "item": "minecraft:obsidian"
+  },
+  "dependencies": [
+    "stillwatchingcore:emergency_extraction"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:obsidian",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:flint_and_steel",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 95
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": 4.94,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

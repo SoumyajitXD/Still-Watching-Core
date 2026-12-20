@@ -18,6 +18,7 @@ import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
 import com.soumyajitxd.stillwatchingcore.performance.CacheLifecycleRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
@@ -43,6 +44,7 @@ public final class ClientBootstrap {
 
     private static long clientTickStartNs = 0L;
     private static long renderFrameStartNs = 0L;
+    private static boolean offeredMenuAdvisory;
 
     private ClientBootstrap() {}
 
@@ -85,6 +87,12 @@ public final class ClientBootstrap {
         Minecraft mc = Minecraft.getInstance();
         // Do not replay cards or pending audio after notifications are switched back on.
         if (!StillWatchingConfig.notificationsEnabled) QuestNotificationQueue.clear();
+        if (!offeredMenuAdvisory && mc.screen instanceof TitleScreen
+                && QuietArrivalClientService.shouldOfferFirstRunNotice()) {
+            offeredMenuAdvisory = true;
+            mc.setScreen(new VisualEffectsNoticeScreen(mc.screen));
+            return;
+        }
         if (QuietArrivalClientService.consumePendingFirstRunNotice(mc)) {
             mc.setScreen(new VisualEffectsNoticeScreen(mc.screen));
             return;

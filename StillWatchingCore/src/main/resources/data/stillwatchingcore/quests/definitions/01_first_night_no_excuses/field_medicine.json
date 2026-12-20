@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:field_medicine",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "First Aid Kit",
   "subtitle": "Keep emergency golden rations on hand.",
   "description": "Prepare an optional emergency healing reserve by carrying a golden apple.",
@@ -24,14 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 16
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 55
     }
   ],
   "layout": {
-    "x": 0.85,
-    "y": -2.18,
+    "x": -5.75,
+    "y": -7.10,
     "size": 1.0,
     "style": "standard"
   },

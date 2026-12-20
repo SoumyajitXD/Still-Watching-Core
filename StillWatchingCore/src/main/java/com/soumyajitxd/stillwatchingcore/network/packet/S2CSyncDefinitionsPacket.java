@@ -5,6 +5,7 @@
 
 package com.soumyajitxd.stillwatchingcore.network.packet;
 
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.network.PacketCodecBounds;
 import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
 import com.soumyajitxd.stillwatchingcore.quest.definition.ChapterDefinition;
@@ -36,6 +37,7 @@ public record S2CSyncDefinitionsPacket(
     }
 
     public static void encode(S2CSyncDefinitionsPacket msg, FriendlyByteBuf buf) {
+        int start = buf.writerIndex();
         buf.writeVarInt(msg.revision);
         buf.writeBoolean(msg.reloadTriggered);
         buf.writeVarInt(msg.chapters.size());
@@ -46,6 +48,7 @@ public record S2CSyncDefinitionsPacket(
         for (QuestDefinition q : msg.quests) {
             PacketCodecBounds.writeQuest(buf, q);
         }
+        OverwatchDiagnostics.recordDefinitionPayload(buf.writerIndex() - start);
     }
 
     public static S2CSyncDefinitionsPacket decode(FriendlyByteBuf buf) {

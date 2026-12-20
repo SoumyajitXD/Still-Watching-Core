@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:sculk_silence",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Acoustic Dampening",
+  "subtitle": "Wool muffles footsteps where sensors listen.",
+  "description": "Craft shears and stockpile white wool to bridge safely through acoustic hazards.",
+  "icon": {
+    "item": "minecraft:white_wool"
+  },
+  "dependencies": [
+    "stillwatchingcore:ranch_starter"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:shears",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:white_wool",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 50
+    }
+  ],
+  "layout": {
+    "x": -4.60,
+    "y": 8.62,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

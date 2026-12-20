@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:netherite_smithing_template",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Bastion Smithing Template",
+  "subtitle": "Ancient patterns for netherite forging.",
+  "description": "Recover a Netherite Upgrade smithing template and set up a smithing table.",
+  "icon": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "dependencies": [
+    "stillwatchingcore:ancient_debris_grind"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:smithing_table",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": 3.00,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

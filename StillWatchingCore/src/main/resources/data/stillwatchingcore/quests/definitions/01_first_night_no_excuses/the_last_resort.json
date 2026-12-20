@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:the_last_resort",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "The Last Resort",
   "subtitle": "Deflect incoming fire before it lands.",
   "description": "Block a projectile with a shield.",
@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 55
     }
   ],
   "layout": {
-    "x": -0.95,
-    "y": 3.72,
+    "x": 1.15,
+    "y": -1.74,
     "size": 1.0,
     "style": "standard"
   },

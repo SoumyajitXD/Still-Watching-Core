@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:endgame_receipts",
+  "order_index": 7,
+  "title": "Endgame Receipts",
+  "subtitle": "Build the final arsenal, defeat the Wither, and prove what you brought home.",
+  "icon": {
+    "item": "minecraft:nether_star"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_08.png"
+}

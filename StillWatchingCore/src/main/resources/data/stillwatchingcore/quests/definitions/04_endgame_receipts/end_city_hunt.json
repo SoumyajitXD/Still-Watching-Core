@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:end_city_hunt",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "End City Hunt",
   "subtitle": "Purpur towers floating over nothing.",
   "description": "Spot and approach an End City in the outer islands.",
@@ -23,20 +23,20 @@
   ],
   "rewards": [
     {
-      "id": "xp_bonus",
-      "type": "stillwatchingcore:xp_points",
-      "amount": 100
-    },
-    {
-      "id": "rocket_assist",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:firework_rocket",
       "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 3.2,
-    "y": -3.1,
+    "x": 3.45,
+    "y": 1.08,
     "size": 1.0,
     "style": "standard"
   },

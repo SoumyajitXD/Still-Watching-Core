@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:creeper_discipline",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Silent Detonation",
+  "subtitle": "Never let them reach the door.",
+  "description": "Eliminate two creepers before they can breach your shelter walls.",
+  "icon": {
+    "item": "minecraft:gunpowder"
+  },
+  "dependencies": [
+    "stillwatchingcore:shield_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:creeper",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": -5.40,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

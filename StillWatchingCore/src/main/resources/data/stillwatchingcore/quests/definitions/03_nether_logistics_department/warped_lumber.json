@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:warped_lumber",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Warped Timber",
+  "subtitle": "Blue fungi wood that endermen tolerate.",
+  "description": "Gather warped stems for fire-safe Nether scaffolding and chest rooms.",
+  "icon": {
+    "item": "minecraft:warped_stem"
+  },
+  "dependencies": [
+    "stillwatchingcore:nether_samples"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:warped_stem",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 2.36,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

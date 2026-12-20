@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:rain_collector",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Greywater Basin",
+  "subtitle": "Clean water in camp saves a trip to the river.",
+  "description": "Set a cauldron near your shelter entrance. Even in a storm, you should not have to wander into the treeline for water.",
+  "icon": {
+    "item": "minecraft:cauldron"
+  },
+  "dependencies": [
+    "stillwatchingcore:water_is_life",
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:cauldron",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:glass_bottle",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 0.42,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

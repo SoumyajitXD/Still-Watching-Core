@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:blaze_breaker",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Blaze Breaker",
   "subtitle": "Fuel for brewing, powder for eyes.",
   "description": "Collect 8 Blaze Rods from Fortress Blazes.",
@@ -24,21 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:brewing_stand",
       "count": 1
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:glass_bottle",
-      "count": 16
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 0.0,
-    "y": 1.5,
+    "x": -3.45,
+    "y": -0.00,
     "size": 1.2,
     "style": "milestone"
   },

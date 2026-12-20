@@ -27,6 +27,18 @@ import java.util.function.Supplier;
 public record C2SSetTrackedQuestPacket(@Nullable ResourceLocation questId) {
     private static final ServerRateLimiter RATE_LIMITER = new ServerRateLimiter(100L);
 
+    public static void evictRateLimit(java.util.UUID playerId) {
+        RATE_LIMITER.evict(playerId);
+    }
+
+    public static void clearRateLimits() {
+        RATE_LIMITER.clearAll();
+    }
+
+    public static long getRateLimitRejections() {
+        return RATE_LIMITER.getRejectedCount();
+    }
+
     public static void encode(C2SSetTrackedQuestPacket msg, FriendlyByteBuf buf) {
         PacketCodecBounds.writeNullableRl(buf, msg.questId);
     }
@@ -38,22 +50,27 @@ public record C2SSetTrackedQuestPacket(@Nullable ResourceLocation questId) {
     public static void handle(C2SSetTrackedQuestPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
         NetworkEvent.Context ctx = ctxSupplier.get();
         ctx.enqueueWork(() -> {
-            ServerPlayer sender = ctx.getSender();
+            ServerPlayer sender = StillWatchingNetwork.validateC2SSender(ctx);
             if (sender == null || !RATE_LIMITER.tryAcquire(sender.getUUID(), System.currentTimeMillis())) {
                 return;
             }
             QuestRegistrySnapshot snapshot = QuestRegistryManager.getSnapshot();
-            if (QuestStorageService.isReadOnly(sender.server)) {
-                StillWatchingNetwork.syncProgressToPlayer(sender, snapshot);
-                return;
-            }
-            if (msg.questId != null && snapshot.getQuest(msg.questId) == null) {
+            if (!com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig.questSystemEnabled
+                    || QuestStorageService.isReadOnly(sender.server)) {
                 return;
             }
             PlayerQuestData data = QuestStorageService.getPlayerData(sender);
-            if (data.setTrackedQuestId(msg.questId)) {
-                QuestStorageService.markDirty(sender);
+            if (msg.questId != null) {
+                var quest = snapshot.getQuest(msg.questId);
+                if (quest == null || !com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressionEngine
+                        .getQuestState(snapshot, data, quest).isUnlocked()) {
+                    return;
+                }
             }
+            if (!data.setTrackedQuestId(msg.questId)) {
+                return;
+            }
+            QuestStorageService.markDirty(sender);
             StillWatchingNetwork.sendToPlayer(sender, new S2CProgressDeltaPacket(
                     snapshot.revision(),
                     List.of(),

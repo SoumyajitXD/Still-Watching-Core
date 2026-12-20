@@ -24,7 +24,7 @@ class QuietArrivalFilterTest {
     }
 
     @Test
-    void suppressesKnownPromotionalAndOnboardingMessagesInWindow() {
+    void suppressesKnownPromotionsAndAcknowledgedAdvisoryInWindow() {
         QuietArrivalFilter filter = newActiveFilter(1000L, "man", "securitycraft", "voicechat", "anomaly_rephased");
         var cfg = enabledConfig(true);
 
@@ -40,7 +40,7 @@ class QuietArrivalFilterTest {
         var sc = filter.evaluate(new QuietArrivalFilter.MessageInput(
                 QuietArrivalFilter.MessageOrigin.LOCAL_CLIENT_SYSTEM,
                 "[SecurityCraft] Thanks for using SecurityCraft v1.10.2.1! Tip: The official SecurityCraft Minecraft server is back! Join using this IP: securitycraft.nodecraft.gg",
-                List.of("messages.securitycraft:thanks"),
+                List.of("messages.securitycraft:thanks", "messages.securitycraft:tip.scserver"),
                 List.of()
         ), cfg, 2600L);
         assertTrue(sc.suppress());
@@ -52,8 +52,7 @@ class QuietArrivalFilterTest {
                 List.of("message.voicechat.set_up"),
                 List.of()
         ), cfg, 2700L);
-        assertTrue(vc.suppress());
-        assertEquals(QuietArrivalFilter.SuppressionCategory.ONBOARDING_HINT, vc.category());
+        assertFalse(vc.suppress());
 
         for (String line : List.of(
                 "\u00a7e\u26a0WARNING\u26a0",
@@ -67,7 +66,7 @@ class QuietArrivalFilterTest {
             assertTrue(anomaly.suppress(), "Expected suppression for line: " + line);
             assertEquals(QuietArrivalFilter.SuppressionCategory.VISUAL_EFFECTS_WARNING, anomaly.category());
         }
-        assertEquals(7, filter.diagnostics().totalSuppressed());
+        assertEquals(6, filter.diagnostics().totalSuppressed());
     }
 
     @Test
@@ -102,6 +101,17 @@ class QuietArrivalFilterTest {
                 new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,
                         "Soumyajit7038 fell from a high place",
                         List.of("death.attack.fall"), List.of()),
+                new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,
+                        "Thanks for using SecurityCraft! Your SecurityCraft version is outdated!",
+                        List.of("messages.securitycraft:thanks", "messages.securitycraft:tip.outdated"), List.of()),
+                new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,
+                        "Thanks for using SecurityCraft! The SecurityCraft server is back! Your version is outdated!",
+                        List.of("messages.securitycraft:thanks", "messages.securitycraft:tip.scserver",
+                                "messages.securitycraft:tip.outdated"), List.of()),
+                new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,
+                        "?WARNING?", List.of(), List.of()),
+                new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.LOCAL_CLIENT_SYSTEM,
+                        "\u26a0WARNING\u26a0", List.of(), List.of()),
                 new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,
                         "Server maintenance in 5 minutes.", List.of(), List.of()),
                 new QuietArrivalFilter.MessageInput(QuietArrivalFilter.MessageOrigin.SERVER_SYSTEM_CHAT,

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:ender_chest_field",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Void Locker",
+  "subtitle": "Carry an ender chest for irreplaceable loot.",
+  "description": "Craft an ender chest so your rarest supplies survive a bad Nether fall.",
+  "icon": {
+    "item": "minecraft:ender_chest"
+  },
+  "dependencies": [
+    "stillwatchingcore:piglin_business"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:ender_chest",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 90
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": -4.32,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

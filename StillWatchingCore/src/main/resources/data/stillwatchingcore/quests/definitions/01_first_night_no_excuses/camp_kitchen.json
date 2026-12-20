@@ -23,14 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:baked_potato",
+      "count": 6
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 35
     }
   ],
   "layout": {
-    "x": 2.45,
-    "y": -0.08,
+    "x": 6.90,
+    "y": -1.98,
     "size": 1.0,
     "style": "standard"
   },

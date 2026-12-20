@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:prismarine_conduit",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Heart of the Reef",
+  "subtitle": "Command the ocean depths as well as the sky.",
+  "description": "Recover a Heart of the Sea and prismarine crystals from ocean ruins and monuments.",
+  "icon": {
+    "item": "minecraft:heart_of_the_sea"
+  },
+  "dependencies": [
+    "stillwatchingcore:ocean_monument_raid"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:heart_of_the_sea",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:prismarine_crystals",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:nautilus_shell",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 6.70,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

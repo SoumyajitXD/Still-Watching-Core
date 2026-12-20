@@ -31,21 +31,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:repeater",
       "count": 4
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:comparator",
       "count": 2
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
     }
   ],
   "layout": {
-    "x": -3.4,
-    "y": 2.8,
+    "x": -2.30,
+    "y": 7.96,
     "size": 1.0,
     "style": "optional"
   },

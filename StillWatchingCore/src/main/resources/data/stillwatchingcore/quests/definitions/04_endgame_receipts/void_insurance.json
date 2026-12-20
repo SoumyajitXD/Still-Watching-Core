@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:void_insurance",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Void Insurance",
   "subtitle": "Carry pearls and slow-falling brews over the abyss.",
   "description": "Pack ender pearls and slow falling potions for End exploration.",
@@ -33,14 +33,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:firework_rocket",
+      "count": 16
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 4.35,
-    "y": -2.22,
+    "x": 5.75,
+    "y": 0.02,
     "size": 1.0,
     "style": "standard"
   },

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:void_logistics",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Void Logistics",
   "subtitle": "One missed pearl and your gear is gone forever.",
   "description": "Carry Chorus Fruit, Ender Pearls, and Slow Falling / scaffolding blocks while operating over the void.",
@@ -32,15 +32,20 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:firework_rocket",
-      "count": 16
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 3.2,
-    "y": -1.1,
+    "x": 5.75,
+    "y": -1.70,
     "size": 1.0,
     "style": "standard"
   },

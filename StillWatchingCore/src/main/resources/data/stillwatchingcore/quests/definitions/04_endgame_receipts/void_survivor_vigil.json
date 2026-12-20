@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:void_survivor_vigil",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Void Vigil",
+  "subtitle": "Stand in the End for three minutes without blinking.",
+  "description": "Survive three continuous minutes in `minecraft:the_end`.",
+  "icon": {
+    "item": "minecraft:end_stone"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_arrival"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:survive",
+      "dimension": "minecraft:the_end",
+      "duration_ticks": 3600
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 12
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": -1.28,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

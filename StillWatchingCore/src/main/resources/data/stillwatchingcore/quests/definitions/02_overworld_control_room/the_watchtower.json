@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:the_watchtower",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "The Watchtower",
   "subtitle": "High ground sees the silhouette before it reaches your door.",
   "description": "Gather 16 Ladders and place 8 Torches or Lanterns to establish an elevated perimeter lookout.",
@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
-      "type": "stillwatchingcore:item",
-      "item": "minecraft:spyglass",
-      "count": 1
-    },
-    {
-      "id": "reward_2",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:lantern",
       "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bread",
+      "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 60
     }
   ],
   "layout": {
-    "x": 0.0,
-    "y": 0.7,
+    "x": -4.60,
+    "y": -5.36,
     "size": 1.2,
     "style": "milestone"
   },

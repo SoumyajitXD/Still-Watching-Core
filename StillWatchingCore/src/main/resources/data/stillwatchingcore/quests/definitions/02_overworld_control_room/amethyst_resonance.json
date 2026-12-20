@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:amethyst_resonance",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Geode Resonance",
+  "subtitle": "Crystalline shards for optics and calibration.",
+  "description": "Locate an amethyst geode and harvest sixteen shards.",
+  "icon": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "dependencies": [
+    "stillwatchingcore:cartographers_brief"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:amethyst_shard",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:tinted_glass",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 60
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": -7.96,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

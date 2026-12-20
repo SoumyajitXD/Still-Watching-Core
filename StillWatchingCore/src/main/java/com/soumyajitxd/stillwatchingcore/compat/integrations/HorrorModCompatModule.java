@@ -25,14 +25,14 @@ public final class HorrorModCompatModule implements CompatibilityModule {
             "man",
             "the_knocker",
             "cave_dweller",
-            "the_midnight_lurker",
+            "midnightlurker",
             "the_one_who_watches",
             "siren_head",
             "goat_man",
             "apollyon",
             "anomaly_rephased",
             "eyesinthedarkness",
-            "fromthefog"
+            "watching"
     );
 
     @Override

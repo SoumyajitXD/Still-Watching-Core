@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:tactical_enchanting",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Gear Conditioning",
+  "subtitle": "Strip bad curses and prepare clean steel.",
+  "description": "Use an anvil in your control room to maintain or combine your frontline gear.",
+  "icon": {
+    "item": "minecraft:anvil"
+  },
+  "dependencies": [
+    "stillwatchingcore:anvil_authority"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:interact_action",
+      "action": "anvil_use",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 6.02,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

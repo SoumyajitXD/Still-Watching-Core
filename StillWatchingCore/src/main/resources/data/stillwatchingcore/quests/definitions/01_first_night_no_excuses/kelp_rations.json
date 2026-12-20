@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:kelp_rations",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Dried Kelp Bricks",
+  "subtitle": "Emergency rations that never spoil.",
+  "description": "Dry kelp in your furnace for compact, fast-eating survival rations during long watches.",
+  "icon": {
+    "item": "minecraft:dried_kelp"
+  },
+  "dependencies": [
+    "stillwatchingcore:furnace_first"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:smelt_item",
+      "item": "minecraft:dried_kelp",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": -3.66,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

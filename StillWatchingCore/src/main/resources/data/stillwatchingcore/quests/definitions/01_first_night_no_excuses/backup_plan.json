@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:backup_plan",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Backup Plan",
   "subtitle": "Redundant iron tools and defense before dark.",
   "description": "Craft a spare iron pickaxe. Craft a spare shield.",
@@ -30,14 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 12
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 40
     }
   ],
   "layout": {
-    "x": 3.55,
-    "y": 3.58,
+    "x": 1.15,
+    "y": 1.92,
     "size": 1.0,
     "style": "standard"
   },

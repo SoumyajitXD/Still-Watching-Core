@@ -39,6 +39,10 @@ public final class StillWatchingConfig {
             .comment("Enable the native Still Watching Core quest progression and detector system.")
             .define("questSystemEnabled", true);
 
+    private static final ForgeConfigSpec.BooleanValue SHOW_SURVIVOR_WELCOME = COMMON_BUILDER
+            .comment("Opt in to the Still Watching greeting, once per player per world. Enable only on intended instances or servers.")
+            .define("showSurvivorWelcome", false);
+
     private static final ForgeConfigSpec.BooleanValue REWARD_CLAIMING_ENABLED = COMMON_BUILDER
             .comment("Allow players to claim quest rewards from the Still Watching quest book.")
             .define("rewardClaimingEnabled", true);
@@ -84,11 +88,11 @@ public final class StillWatchingConfig {
             .define("compatHudCoordinationEnabled", true);
 
     private static final ForgeConfigSpec.BooleanValue COMPAT_BUILTIN_PACKS = COMMON_BUILDER
-            .comment("Enable available version-gated built-in compatibility packs.")
+            .comment("Enable version-gated built-in compatibility datapacks (C1 when opted in, C2).")
             .define("compatBuiltInPacksEnabled", true);
 
-    private static final ForgeConfigSpec.BooleanValue COMPAT_KNOCKER_TAG = COMMON_BUILDER
-            .comment("Opt in to C1: replaces the entire minecraft:enchantable/durability item tag and may remove contributions from other mods.")
+    private static final ForgeConfigSpec.BooleanValue COMPAT_KNOCKER_TAG_OVERRIDE = COMMON_BUILDER
+            .comment("Opt-in: enable the C1 built-in datapack overriding minecraft:enchantable/durability for the_knocker 1.5.x.")
             .define("compatKnockerTagOverrideEnabled", false);
 
     public static final ForgeConfigSpec COMMON_SPEC = COMMON_BUILDER.build();
@@ -153,11 +157,11 @@ public final class StillWatchingConfig {
             .define("suppressPromotionalMessages", true);
 
     private static final ForgeConfigSpec.BooleanValue SUPPRESS_REPEATED_ONBOARDING_HINTS = CLIENT_BUILDER
-            .comment("Suppress repetitive startup onboarding reminders (e.g. Simple Voice Chat setup prompt, and Anomaly Rephased warning after notice delivery).")
+            .comment("Suppress the verified Anomaly Rephased warning in local worlds only after the replacement notice is acknowledged.")
             .define("suppressRepeatedOnboardingHints", true);
 
     private static final ForgeConfigSpec.BooleanValue SHOW_VISUAL_EFFECTS_ADVISORY = CLIENT_BUILDER
-            .comment("Show a prominent first-run Visual Effects & Audio Setup notice when Anomaly Rephased is installed.")
+            .comment("Show a prominent first-run Visual Effects notice when Anomaly Rephased is installed.")
             .define("showVisualEffectsAdvisory", true);
 
     private static final ForgeConfigSpec.IntValue STARTUP_ANNOUNCEMENT_WINDOW_SECONDS = CLIENT_BUILDER
@@ -167,40 +171,41 @@ public final class StillWatchingConfig {
     public static final ForgeConfigSpec CLIENT_SPEC = CLIENT_BUILDER.build();
 
     // Common cached values
-    public static boolean questSystemEnabled = true;
-    public static boolean rewardClaimingEnabled = true;
-    public static boolean diagnosticLogging = false;
-    public static boolean strictValidationMode = true;
-    public static int reconciliationIntervalTicks = 40;
-    public static Set<ResourceLocation> additionalHostileEntities = Collections.emptySet();
-    public static Set<ResourceLocation> excludedHostileEntities = Collections.emptySet();
-    public static boolean overwatchDiagnosticsEnabled = false;
-    public static boolean compatCompiliumBoundaryEnabled = true;
-    public static boolean compatHorrorEcosystemEnabled = true;
-    public static boolean compatWorldgenAdvisoryEnabled = true;
-    public static boolean compatHudCoordinationEnabled = true;
-    public static boolean compatBuiltInPacksEnabled = true;
-    public static boolean compatKnockerTagOverrideEnabled = false;
+    public static volatile boolean questSystemEnabled = true;
+    public static volatile boolean showSurvivorWelcome = false;
+    public static volatile boolean rewardClaimingEnabled = true;
+    public static volatile boolean diagnosticLogging = false;
+    public static volatile boolean strictValidationMode = true;
+    public static volatile int reconciliationIntervalTicks = 40;
+    public static volatile Set<ResourceLocation> additionalHostileEntities = Collections.emptySet();
+    public static volatile Set<ResourceLocation> excludedHostileEntities = Collections.emptySet();
+    public static volatile boolean overwatchDiagnosticsEnabled = false;
+    public static volatile boolean compatCompiliumBoundaryEnabled = true;
+    public static volatile boolean compatHorrorEcosystemEnabled = true;
+    public static volatile boolean compatWorldgenAdvisoryEnabled = true;
+    public static volatile boolean compatHudCoordinationEnabled = true;
+    public static volatile boolean compatBuiltInPacksEnabled = true;
+    public static volatile boolean compatKnockerTagOverrideEnabled = false;
 
     // Client cached values
-    public static boolean notificationsEnabled = true;
-    public static boolean notificationSoundsEnabled = true;
-    public static double notificationVolume = 0.6D;
-    public static boolean interfaceSoundsEnabled = true;
-    public static int notificationDurationMs = 4000;
-    public static boolean trackingHudEnabled = true;
-    public static boolean reducedAnimations = false;
-    public static boolean rememberViewportPerChapter = true;
-    public static NotificationAnchor notificationAnchor = NotificationAnchor.BOTTOM_RIGHT;
-    public static int notificationOffsetX = 0;
-    public static int notificationOffsetY = 0;
-    public static int notificationSafeMargin = 8;
-    public static boolean quietArrivalEnabled = true;
-    public static boolean quietArrivalPackScoped = true;
-    public static boolean suppressPromotionalMessages = true;
-    public static boolean suppressRepeatedOnboardingHints = true;
-    public static boolean showVisualEffectsAdvisory = true;
-    public static int startupAnnouncementWindowSeconds = 30;
+    public static volatile boolean notificationsEnabled = true;
+    public static volatile boolean notificationSoundsEnabled = true;
+    public static volatile double notificationVolume = 0.6D;
+    public static volatile boolean interfaceSoundsEnabled = true;
+    public static volatile int notificationDurationMs = 4000;
+    public static volatile boolean trackingHudEnabled = true;
+    public static volatile boolean reducedAnimations = false;
+    public static volatile boolean rememberViewportPerChapter = true;
+    public static volatile NotificationAnchor notificationAnchor = NotificationAnchor.BOTTOM_RIGHT;
+    public static volatile int notificationOffsetX = 0;
+    public static volatile int notificationOffsetY = 0;
+    public static volatile int notificationSafeMargin = 8;
+    public static volatile boolean quietArrivalEnabled = true;
+    public static volatile boolean quietArrivalPackScoped = true;
+    public static volatile boolean suppressPromotionalMessages = true;
+    public static volatile boolean suppressRepeatedOnboardingHints = true;
+    public static volatile boolean showVisualEffectsAdvisory = true;
+    public static volatile int startupAnnouncementWindowSeconds = 30;
 
     private StillWatchingConfig() {}
 
@@ -212,6 +217,7 @@ public final class StillWatchingConfig {
     public static void onLoad(final ModConfigEvent event) {
         if (event.getConfig().getSpec() == COMMON_SPEC) {
             questSystemEnabled = QUEST_SYSTEM_ENABLED.get();
+            showSurvivorWelcome = SHOW_SURVIVOR_WELCOME.get();
             rewardClaimingEnabled = REWARD_CLAIMING_ENABLED.get();
             diagnosticLogging = DIAGNOSTIC_LOGGING.get();
             strictValidationMode = STRICT_VALIDATION_MODE.get();
@@ -224,7 +230,7 @@ public final class StillWatchingConfig {
             compatWorldgenAdvisoryEnabled = COMPAT_WORLDGEN_ADVISORY.get();
             compatHudCoordinationEnabled = COMPAT_HUD_COORDINATION.get();
             compatBuiltInPacksEnabled = COMPAT_BUILTIN_PACKS.get();
-            compatKnockerTagOverrideEnabled = COMPAT_KNOCKER_TAG.get();
+            compatKnockerTagOverrideEnabled = COMPAT_KNOCKER_TAG_OVERRIDE.get();
             OverwatchDiagnostics.setActive(overwatchDiagnosticsEnabled);
             CacheLifecycleRegistry.invalidateAll("config_reload");
         } else if (event.getConfig().getSpec() == CLIENT_SPEC) {

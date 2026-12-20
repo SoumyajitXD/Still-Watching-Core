@@ -76,11 +76,26 @@ public final class DiagnosticsExporter {
         metrics.add("clientTick", statsJson(s.clientTick()));
         metrics.add("frameTime", statsJson(s.frameTime()));
         metrics.add("questEval", statsJson(s.questEval()));
+        metrics.add("dependencyPropagation", statsJson(s.questMetrics().propagation()));
+        metrics.add("rewardClaim", statsJson(s.questMetrics().rewardClaim()));
+        metrics.add("persistence", statsJson(s.questMetrics().persistence()));
+        metrics.add("archiveRender", statsJson(s.questMetrics().archiveRender()));
         root.add("metrics", metrics);
 
         JsonObject quests = new JsonObject();
         quests.addProperty("chapters", s.loadedChapters());
         quests.addProperty("quests", s.loadedQuests());
+        var metricsSnapshot = s.questMetrics();
+        quests.add("candidateBatches", countJson(metricsSnapshot.candidateBatches()));
+        quests.addProperty("evaluatedStateObjectives", metricsSnapshot.evaluatedStateObjectives());
+        quests.addProperty("inventoryScans", metricsSnapshot.inventoryScans());
+        quests.add("definitionPayloadBytes", countJson(metricsSnapshot.definitionPayloadBytes()));
+        quests.add("progressPayloadBytes", countJson(metricsSnapshot.progressPayloadBytes()));
+        quests.addProperty("archiveRebuilds", metricsSnapshot.archiveRebuilds());
+        quests.addProperty("archiveCacheHits", metricsSnapshot.archiveCacheHits());
+        quests.addProperty("lookupCacheHits", metricsSnapshot.lookupCacheHits());
+        quests.addProperty("lookupCacheMisses", metricsSnapshot.lookupCacheMisses());
+        quests.addProperty("questSyncCount", OverwatchDiagnostics.getQuestSyncCount());
         root.add("questEngine", quests);
 
         JsonArray compat = new JsonArray();
@@ -104,6 +119,10 @@ public final class DiagnosticsExporter {
         appendCsvRow(sb, "client_tick", s.clientTick());
         appendCsvRow(sb, "frame_time", s.frameTime());
         appendCsvRow(sb, "quest_eval", s.questEval());
+        appendCsvRow(sb, "dependency_propagation", s.questMetrics().propagation());
+        appendCsvRow(sb, "reward_claim", s.questMetrics().rewardClaim());
+        appendCsvRow(sb, "persistence", s.questMetrics().persistence());
+        appendCsvRow(sb, "archive_render", s.questMetrics().archiveRender());
         return sb.toString();
     }
 
@@ -116,6 +135,14 @@ public final class DiagnosticsExporter {
                 .append(String.format(Locale.ROOT, "%.3f", st.p99Ms())).append(',')
                 .append(String.format(Locale.ROOT, "%.3f", st.maxMs())).append(',')
                 .append(st.overrunCount()).append('\n');
+    }
+
+    private static JsonObject countJson(OverwatchDiagnostics.CountStatistics count) {
+        JsonObject stats = new JsonObject();
+        stats.addProperty("samples", count.samples());
+        stats.addProperty("total", count.total());
+        stats.addProperty("maximum", count.maximum());
+        return stats;
     }
 
     private static JsonObject statsJson(RollingLatencyBuffer.Stats st) {

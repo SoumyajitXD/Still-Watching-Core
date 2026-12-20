@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:swiftness_brewing",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Evasion Draught",
+  "subtitle": "Outrun what you cannot outfight.",
+  "description": "Brew three potions of Swiftness for rapid extraction across Nether bridges.",
+  "icon": {
+    "item": "minecraft:sugar"
+  },
+  "dependencies": [
+    "stillwatchingcore:awkward_chemistry"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:potion",
+      "potion": "minecraft:swiftness",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:redstone",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 95
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": 1.06,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

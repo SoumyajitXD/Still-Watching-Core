@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:gravel_sifting",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Flint Extraction",
+  "subtitle": "Sharp stone for arrows and sparks.",
+  "description": "Sift gravel beds along riverbanks to stockpile flint for early arrows and fire-starters.",
+  "icon": {
+    "item": "minecraft:flint"
+  },
+  "dependencies": [
+    "stillwatchingcore:stone_upgrade"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:flint",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:feather",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 30
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": -5.38,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

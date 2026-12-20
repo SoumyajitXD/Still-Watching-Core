@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:midnight_vigil",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Midnight Vigil",
+  "subtitle": "Four minutes in the dark when the watchers stir.",
+  "description": "Endure an extended night watch without skipping to dawn. Every minute teaches you what hunts out there.",
+  "icon": {
+    "item": "minecraft:lantern"
+  },
+  "dependencies": [
+    "stillwatchingcore:night_watch_one",
+    "stillwatchingcore:iron_armor_check"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:survive",
+      "duration_ticks": 4800,
+      "night_only": true
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:lantern",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 3
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": 3.90,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

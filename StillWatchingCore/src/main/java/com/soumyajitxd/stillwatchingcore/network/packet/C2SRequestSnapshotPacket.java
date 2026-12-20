@@ -20,6 +20,18 @@ import java.util.function.Supplier;
 public record C2SRequestSnapshotPacket(int clientKnownRevision) {
     private static final ServerRateLimiter RATE_LIMITER = new ServerRateLimiter(1000L);
 
+    public static void evictRateLimit(java.util.UUID playerId) {
+        RATE_LIMITER.evict(playerId);
+    }
+
+    public static void clearRateLimits() {
+        RATE_LIMITER.clearAll();
+    }
+
+    public static long getRateLimitRejections() {
+        return RATE_LIMITER.getRejectedCount();
+    }
+
     public static void encode(C2SRequestSnapshotPacket msg, FriendlyByteBuf buf) {
         buf.writeVarInt(msg.clientKnownRevision);
     }
@@ -31,8 +43,11 @@ public record C2SRequestSnapshotPacket(int clientKnownRevision) {
     public static void handle(C2SRequestSnapshotPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
         NetworkEvent.Context ctx = ctxSupplier.get();
         ctx.enqueueWork(() -> {
-            ServerPlayer sender = ctx.getSender();
+            ServerPlayer sender = StillWatchingNetwork.validateC2SSender(ctx);
             if (sender == null || !RATE_LIMITER.tryAcquire(sender.getUUID(), System.currentTimeMillis())) {
+                return;
+            }
+            if (!com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig.questSystemEnabled) {
                 return;
             }
             var snapshot = QuestRegistryManager.getSnapshot();

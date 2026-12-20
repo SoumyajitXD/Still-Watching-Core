@@ -24,21 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:baked_potato",
-      "count": 16
+      "count": 8
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:fishing_rod",
       "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 38
     }
   ],
   "layout": {
-    "x": -2.4,
-    "y": -1.3,
+    "x": -2.30,
+    "y": 2.16,
     "size": 1.0,
     "style": "standard"
   },

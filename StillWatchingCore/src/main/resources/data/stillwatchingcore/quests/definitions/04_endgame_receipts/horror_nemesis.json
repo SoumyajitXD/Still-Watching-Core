@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:horror_nemesis",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Hunter of the Dark",
+  "subtitle": "You are no longer the one being hunted.",
+  "description": "Eliminate fifteen qualifying hostile threats under Still Watching's hostile-entity policy.",
+  "icon": {
+    "item": "minecraft:netherite_axe"
+  },
+  "dependencies": [
+    "stillwatchingcore:nothing_left_to_fear"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "hostile_policy": true,
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 24
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": -4.56,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

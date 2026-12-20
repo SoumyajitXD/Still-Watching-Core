@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:emerald_treasury",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Merchant Reserve",
+  "subtitle": "Four emerald blocks for beacon tiers or master trades.",
+  "description": "Compact four emerald blocks into your endgame treasury.",
+  "icon": {
+    "item": "minecraft:emerald_block"
+  },
+  "dependencies": [
+    "stillwatchingcore:beacon_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:emerald_block",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 4.04,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

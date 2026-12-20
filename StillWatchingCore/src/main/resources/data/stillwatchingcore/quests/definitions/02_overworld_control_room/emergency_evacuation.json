@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:emergency_evacuation",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Emergency Evacuation",
   "subtitle": "Keep river transport and rations ready to flee.",
   "description": "Prepare emergency transport: carry a chest boat or chest raft and provisions.",
@@ -32,14 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 55
     }
   ],
   "layout": {
-    "x": 3.08,
-    "y": 1.15,
+    "x": 0.00,
+    "y": -3.24,
     "size": 1.0,
     "style": "standard"
   },

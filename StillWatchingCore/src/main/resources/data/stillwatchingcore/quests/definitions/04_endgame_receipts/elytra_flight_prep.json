@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:elytra_flight_prep",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Wing Maintenance",
+  "subtitle": "Never launch over the void with red durability.",
+  "description": "Stockpile phantom membranes and firework rockets for sustained flight.",
+  "icon": {
+    "item": "minecraft:phantom_membrane"
+  },
+  "dependencies": [
+    "stillwatchingcore:elytra_acquired"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:phantom_membrane",
+      "count": 12
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:firework_rocket",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 170
+    }
+  ],
+  "layout": {
+    "x": 10.35,
+    "y": 0.84,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

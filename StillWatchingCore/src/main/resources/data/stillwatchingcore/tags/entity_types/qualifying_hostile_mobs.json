@@ -44,6 +44,46 @@
     {
       "id": "apollyon:the_infector",
       "required": false
+    },
+    {
+      "id": "the_one_who_watches:toww_hunting",
+      "required": false
+    },
+    {
+      "id": "the_one_who_watches:toww_running",
+      "required": false
+    },
+    {
+      "id": "the_one_who_watches:toww_crawling",
+      "required": false
+    },
+    {
+      "id": "the_one_who_watches:toww_stalking",
+      "required": false
+    },
+    {
+      "id": "anomaly_rephased:a_chase",
+      "required": false
+    },
+    {
+      "id": "anomaly_rephased:a_hunt",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:midnight_lurker_aggressive",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:midnight_lurker_unprovoked",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:midnight_lurker_stalking",
+      "required": false
+    },
+    {
+      "id": "midnightlurker:midnight_lurker_seen_angressive",
+      "required": false
     }
   ]
 }

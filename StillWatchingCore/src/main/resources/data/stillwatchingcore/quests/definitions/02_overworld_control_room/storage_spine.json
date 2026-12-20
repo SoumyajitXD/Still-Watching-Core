@@ -30,21 +30,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:hopper",
       "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:item_frame",
       "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 60
     }
   ],
   "layout": {
-    "x": -5.4,
-    "y": 2.5,
+    "x": -4.60,
+    "y": 4.56,
     "size": 1.0,
     "style": "standard"
   },

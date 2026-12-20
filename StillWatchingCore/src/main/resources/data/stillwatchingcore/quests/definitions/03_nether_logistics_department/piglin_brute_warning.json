@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:piglin_brute_warning",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Bastion Enforcers",
+  "subtitle": "Gold armor will not fool a Brute.",
+  "description": "Defeat a Piglin Brute while contesting a Bastion Remnant.",
+  "icon": {
+    "item": "minecraft:golden_axe"
+  },
+  "dependencies": [
+    "stillwatchingcore:bastion_recon"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:piglin_brute",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": -2.16,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

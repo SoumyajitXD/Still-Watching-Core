@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Bounded per-player cooldown rate limiter for client-to-server quest requests.
@@ -26,19 +27,49 @@ public final class ServerRateLimiter {
     );
 
     private final long minIntervalMs;
+    private final AtomicLong rejectedCount = new AtomicLong();
 
     public ServerRateLimiter(long minIntervalMs) {
         this.minIntervalMs = minIntervalMs;
     }
 
     public boolean tryAcquire(UUID playerId, long nowMs) {
+        if (playerId == null) {
+            rejectedCount.incrementAndGet();
+            return false;
+        }
         synchronized (lastRequestMs) {
             Long prev = lastRequestMs.get(playerId);
             if (prev != null && (nowMs - prev) < minIntervalMs) {
+                rejectedCount.incrementAndGet();
                 return false;
             }
             lastRequestMs.put(playerId, nowMs);
             return true;
+        }
+    }
+
+    public void evict(UUID playerId) {
+        if (playerId != null) {
+            synchronized (lastRequestMs) {
+                lastRequestMs.remove(playerId);
+            }
+        }
+    }
+
+    public void clearAll() {
+        synchronized (lastRequestMs) {
+            lastRequestMs.clear();
+        }
+    }
+
+    public long getRejectedCount() {
+        return rejectedCount.get();
+    }
+
+    public int getTrackedPlayerCount() {
+        synchronized (lastRequestMs) {
+            return lastRequestMs.size();
         }
     }
 }

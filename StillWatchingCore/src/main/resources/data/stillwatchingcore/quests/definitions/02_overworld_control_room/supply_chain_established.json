@@ -32,15 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:golden_carrot",
       "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 2
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 60
     }
   ],
   "layout": {
-    "x": 2.2,
-    "y": -3.9,
+    "x": 2.30,
+    "y": -1.04,
     "size": 1.0,
     "style": "standard"
   },

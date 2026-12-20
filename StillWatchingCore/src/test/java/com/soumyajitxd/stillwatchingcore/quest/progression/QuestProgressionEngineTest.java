@@ -19,6 +19,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QuestProgressionEngineTest {
@@ -85,6 +86,29 @@ class QuestProgressionEngineTest {
 
         // Player isolation
         assertEquals(QuestState.AVAILABLE, QuestProgressionEngine.getQuestState(snap, p2, snap.getQuest(Q1)));
+    }
+
+    @Test
+    void secondAnyPrerequisiteDoesNotReemitUnlockOrReevaluateState() {
+        ChapterDefinition chapter = new ChapterDefinition(CH, 0, "Chapter", "",
+                QuestIcon.item(new ResourceLocation("minecraft:book")), null, null);
+        QuestRegistrySnapshot snapshot = new QuestRegistrySnapshot(1, List.of(chapter), List.of(
+                quest(Q1, List.of(), DependencyMode.ALL, 1, QuestObjectiveType.KILL_ENTITY),
+                quest(Q2, List.of(), DependencyMode.ALL, 1, QuestObjectiveType.KILL_ENTITY),
+                quest(Q3, List.of(Q1, Q2), DependencyMode.ANY, 16, QuestObjectiveType.INVENTORY_COUNT)
+        ), List.of());
+        PlayerQuestData player = new PlayerQuestData(UUID.randomUUID());
+
+        ProgressDelta first = QuestProgressionEngine.addObjectiveProgress(
+                snapshot, player, Q1, "obj", 1, (q, obj) -> 0);
+        assertEquals(List.of(Q3), List.copyOf(first.getNewlyUnlockedQuests()));
+        assertNull(player.getRecord(Q3), "Zero-valued state should not allocate a persistent record");
+
+        ProgressDelta second = QuestProgressionEngine.addObjectiveProgress(snapshot, player, Q2, "obj", 1, (q, obj) -> {
+            throw new AssertionError("An already unlocked dependent was re-evaluated");
+        });
+        assertTrue(second.getNewlyUnlockedQuests().isEmpty());
+        assertEquals(QuestState.AVAILABLE, QuestProgressionEngine.getQuestState(snapshot, player, snapshot.getQuest(Q3)));
     }
 
     @Test

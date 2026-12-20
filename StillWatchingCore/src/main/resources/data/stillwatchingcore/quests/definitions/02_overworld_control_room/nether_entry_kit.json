@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:nether_entry_kit",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Nether Entry Kit",
   "subtitle": "Check your pockets twice before lighting the frame.",
   "description": "Assemble a Shield, Flint and Steel, 16 Cooked Beef, and 32 Cobblestone before lighting the portal.",
@@ -45,22 +45,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:magma_cream",
       "count": 2
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:cobblestone",
       "count": 32
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 110
     }
   ],
   "layout": {
-    "x": 4.5,
-    "y": -2.1,
-    "size": 1.45,
+    "x": -2.30,
+    "y": 4.52,
+    "size": 1.43,
     "style": "milestone"
   },
   "optional": false,

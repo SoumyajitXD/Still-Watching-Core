@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:wart_farm_online",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Wart Farm Online",
   "subtitle": "Never raid a fortress twice just for wart.",
   "description": "Plant a Soul Sand Nether Wart patch inside a safe base.",
@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:glass_bottle",
-      "count": 16
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:blaze_powder",
-      "count": 12
+      "count": 8
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 85
     }
   ],
   "layout": {
-    "x": 1.6,
-    "y": 3.1,
+    "x": -1.15,
+    "y": -3.44,
     "size": 1.0,
     "style": "standard"
   },

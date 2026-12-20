@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:gateway_jump",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Gateway Jump",
   "subtitle": "An Ender Pearl into the void-light.",
-  "description": "Enter an End gateway. The advancement records gateway entry; collect chorus fruit to confirm an outer-island expedition.",
+  "description": "Enter an End gateway to reach the outer islands of the End.",
   "icon": {
     "texture": "stillwatchingcore:textures/quests/gateway_jump.png"
   },
@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_pearl",
       "count": 4
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:end_stone",
       "count": 16
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 130
     }
   ],
   "layout": {
-    "x": -0.6,
-    "y": -1.6,
+    "x": -1.15,
+    "y": 0.84,
     "size": 1.2,
     "style": "milestone"
   },

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:compass_zero",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "True North",
+  "subtitle": "Know the way back when the fog blinds you.",
+  "description": "Craft a compass using iron and redstone\u2014or salvage one\u2014so you can always find your way back to spawn.",
+  "icon": {
+    "item": "minecraft:compass"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:compass",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": -4.96,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

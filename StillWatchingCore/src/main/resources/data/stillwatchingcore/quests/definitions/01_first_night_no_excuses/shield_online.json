@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:shield_online",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Shield Online",
   "subtitle": "Block first, ask questions never.",
   "description": "Craft a Shield. Blocking a sudden ambush buys the second you need to escape.",
@@ -24,15 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:arrow",
-      "count": 24
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 40
     }
   ],
   "layout": {
-    "x": 0.2,
-    "y": 4.6,
+    "x": -1.15,
+    "y": -3.02,
     "size": 1.0,
     "style": "standard"
   },

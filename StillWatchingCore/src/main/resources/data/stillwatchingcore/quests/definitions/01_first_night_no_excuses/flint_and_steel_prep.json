@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:flint_and_steel_prep",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Spark on Demand",
+  "subtitle": "Fire is a weapon and a signal.",
+  "description": "Keep a flint and steel ready before the fog rolls in. You may need to clear brush, light a hearth, or burn a retreat.",
+  "icon": {
+    "item": "minecraft:flint_and_steel"
+  },
+  "dependencies": [
+    "stillwatchingcore:iron_starts_here"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:flint_and_steel",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": -1.30,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

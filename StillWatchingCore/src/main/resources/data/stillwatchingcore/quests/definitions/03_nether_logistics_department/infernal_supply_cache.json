@@ -24,15 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:obsidian",
       "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 75
     }
   ],
   "layout": {
-    "x": 1.8,
-    "y": -0.2,
+    "x": 3.45,
+    "y": -2.60,
     "size": 1.0,
     "style": "standard"
   },

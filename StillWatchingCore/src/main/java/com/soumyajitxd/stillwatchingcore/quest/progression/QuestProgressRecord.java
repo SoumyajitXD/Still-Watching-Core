@@ -15,27 +15,42 @@ import java.util.Set;
  * Mutable per-quest progress record owned by a player's {@link PlayerQuestData}.
  */
 public final class QuestProgressRecord {
-    private final Map<String, Long> objectiveProgress = new LinkedHashMap<>();
-    private final Set<String> claimedRewardIds = new LinkedHashSet<>();
+    // Unstarted objectives and unclaimed rewards need no per-record containers.
+    private Map<String, Long> objectiveProgress;
+    private Set<String> claimedRewardIds;
     private boolean completed;
     private long completedAtEpochMs;
 
+    public boolean hasObjectiveEntries() {
+        return objectiveProgress != null && !objectiveProgress.isEmpty();
+    }
+
+    public boolean hasRewardEntries() {
+        return claimedRewardIds != null && !claimedRewardIds.isEmpty();
+    }
+
     public Map<String, Long> getObjectiveProgressView() {
+        if (objectiveProgress == null) objectiveProgress = new LinkedHashMap<>(4);
         return Collections.unmodifiableMap(objectiveProgress);
     }
 
     public long getObjectiveProgress(String objectiveId) {
-        return objectiveProgress.getOrDefault(objectiveId, 0L);
+        return objectiveProgress == null ? 0L : objectiveProgress.getOrDefault(objectiveId, 0L);
     }
 
     public boolean setObjectiveProgress(String objectiveId, long value) {
         long clamped = Math.max(0L, value);
-        long prev = objectiveProgress.getOrDefault(objectiveId, 0L);
+        long prev = getObjectiveProgress(objectiveId);
         if (prev == clamped) {
             return false;
         }
+        if (objectiveProgress == null) objectiveProgress = new LinkedHashMap<>(4);
         objectiveProgress.put(objectiveId, clamped);
         return true;
+    }
+
+    public boolean removeObjectiveProgress(String objectiveId) {
+        return objectiveProgress != null && objectiveProgress.remove(objectiveId) != null;
     }
 
     public boolean isCompleted() {
@@ -61,14 +76,16 @@ public final class QuestProgressRecord {
     }
 
     public Set<String> getClaimedRewardIdsView() {
+        if (claimedRewardIds == null) claimedRewardIds = new LinkedHashSet<>(4);
         return Collections.unmodifiableSet(claimedRewardIds);
     }
 
     public boolean isRewardClaimed(String rewardId) {
-        return claimedRewardIds.contains(rewardId);
+        return claimedRewardIds != null && claimedRewardIds.contains(rewardId);
     }
 
     public boolean markRewardClaimed(String rewardId) {
+        if (claimedRewardIds == null) claimedRewardIds = new LinkedHashSet<>(4);
         return claimedRewardIds.add(rewardId);
     }
 }

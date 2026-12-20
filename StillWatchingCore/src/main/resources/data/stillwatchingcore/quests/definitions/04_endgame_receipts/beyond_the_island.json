@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:beyond_the_island",
-  "chapter": "stillwatchingcore:endgame_receipts",
+  "chapter": "stillwatchingcore:the_final_horizon",
   "title": "Beyond the Island",
   "subtitle": "Nothing below you. Nothing ahead of you.",
   "description": "Cross through the End Gateway and establish a foothold on the outer End islands.",
@@ -24,15 +24,20 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_pearl",
-      "count": 4
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
     }
   ],
   "layout": {
-    "x": 1.2,
-    "y": -3.1,
+    "x": 1.15,
+    "y": -1.06,
     "size": 1.0,
     "style": "standard"
   },

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:blast_smelting",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Industrial Foundry",
+  "subtitle": "Double throughput for heavy iron.",
+  "description": "Run iron ore through your blast furnace to keep pace with outpost construction.",
+  "icon": {
+    "item": "minecraft:blast_furnace"
+  },
+  "dependencies": [
+    "stillwatchingcore:smelting_upgrade"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:smelt_item",
+      "item": "minecraft:iron_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:coal",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 60
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": 1.08,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

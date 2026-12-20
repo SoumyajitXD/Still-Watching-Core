@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:outpost_established",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Outpost Established",
   "subtitle": "Assemble a heavy iron defender for your outpost.",
   "description": "Summon an iron golem.",
@@ -22,14 +22,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 6
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 80
     }
   ],
   "layout": {
-    "x": -1.15,
-    "y": -0.18,
+    "x": -2.30,
+    "y": -4.30,
     "size": 1.0,
     "style": "standard"
   },

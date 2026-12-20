@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:blaze_quota",
+  "chapter": "stillwatchingcore:into_the_inferno",
+  "title": "Spawner Suppression",
+  "subtitle": "Control the blaze spawner before it overwhelms you.",
+  "description": "Kill eight blazes inside a Nether fortress.",
+  "icon": {
+    "item": "minecraft:blaze_rod"
+  },
+  "dependencies": [
+    "stillwatchingcore:fortress_reconnaissance"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:blaze",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_carrot",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 105
+    }
+  ],
+  "layout": {
+    "x": -3.45,
+    "y": 1.81,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

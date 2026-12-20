@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:basalt_bunker",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Basalt Fortification",
+  "subtitle": "Blast-resistant volcanic columns.",
+  "description": "Place basalt blocks to reinforce your Nether bridgeheads against ghast fire.",
+  "icon": {
+    "item": "minecraft:basalt"
+  },
+  "dependencies": [
+    "stillwatchingcore:portal_bunker"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:basalt",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cobblestone",
+      "count": 32
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 70
+    }
+  ],
+  "layout": {
+    "x": -1.15,
+    "y": 8.18,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

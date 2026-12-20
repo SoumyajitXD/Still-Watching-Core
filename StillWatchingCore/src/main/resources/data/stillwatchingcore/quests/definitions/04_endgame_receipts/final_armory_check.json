@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:final_armory_check",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Full Battle Rattle",
+  "subtitle": "Netherite, bow, and blade verified.",
+  "description": "Carry a netherite sword, netherite pickaxe, and bow together.",
+  "icon": {
+    "item": "minecraft:netherite_sword"
+  },
+  "dependencies": [
+    "stillwatchingcore:netherite_blade",
+    "stillwatchingcore:netherite_pick"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_sword",
+      "count": 1
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:netherite_pickaxe",
+      "count": 1
+    },
+    {
+      "id": "o3",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:bow",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 64
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 5.36,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

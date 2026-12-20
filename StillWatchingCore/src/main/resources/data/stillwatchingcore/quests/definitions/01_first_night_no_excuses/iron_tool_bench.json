@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:iron_tool_bench",
-  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
   "title": "Iron Tool Bench",
   "subtitle": "Tools that won't fail mid-breach.",
   "description": "Craft an Iron Pickaxe, Iron Axe, and Iron Sword.",
@@ -37,21 +37,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:iron_ingot",
-      "count": 6
+      "count": 3
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
-      "count": 24
+      "count": 16
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
     }
   ],
   "layout": {
-    "x": 2.4,
-    "y": 2.7,
+    "x": -1.15,
+    "y": 4.08,
     "size": 1.2,
     "style": "milestone"
   },

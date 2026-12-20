@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:moss_and_spore",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Lush Cavern Forage",
+  "subtitle": "Bioluminescent vines in the deep dark.",
+  "description": "Explore a lush cave and gather glow berries and moss blocks for underground farms.",
+  "icon": {
+    "item": "minecraft:glow_berries"
+  },
+  "dependencies": [
+    "stillwatchingcore:navigation_tools"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:glow_berries",
+      "count": 12
+    },
+    {
+      "id": "o2",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:moss_block",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bone_meal",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 55
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -4.08,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

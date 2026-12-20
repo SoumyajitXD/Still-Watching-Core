@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:wither_arena_bunker",
+  "chapter": "stillwatchingcore:endgame_receipts",
+  "title": "Killbox Excavation",
+  "subtitle": "Never fight a Wither in open sky above your base.",
+  "description": "Reinforce a deep underground killbox with obsidian and cobblestone before summoning.",
+  "icon": {
+    "item": "minecraft:obsidian"
+  },
+  "dependencies": [
+    "stillwatchingcore:wither_materials"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:obsidian",
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:golden_apple",
+      "count": 1
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 140
+    }
+  ],
+  "layout": {
+    "x": -2.30,
+    "y": -6.44,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

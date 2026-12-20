@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:melon_reserve",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Melon Field",
+  "subtitle": "Sweet hydration and future alchemy.",
+  "description": "Harvest thirty-two melon slices for camp rations and future glistering potions.",
+  "icon": {
+    "item": "minecraft:melon_slice"
+  },
+  "dependencies": [
+    "stillwatchingcore:crop_engine"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:melon_slice",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bone_meal",
+      "count": 12
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 0.86,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

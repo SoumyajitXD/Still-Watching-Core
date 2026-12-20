@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:pillager_scouts",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Raider Intercept",
+  "subtitle": "They scout your walls before they bring the horn.",
+  "description": "Eliminate three pillagers spotted near settlements or outposts.",
+  "icon": {
+    "item": "minecraft:crossbow"
+  },
+  "dependencies": [
+    "stillwatchingcore:village_contact",
+    "stillwatchingcore:hostile_territory"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:pillager",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 6
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:arrow",
+      "count": 24
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 80
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 2.34,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

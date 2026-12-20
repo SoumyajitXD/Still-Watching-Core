@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:soul_lantern_line",
+  "chapter": "stillwatchingcore:nether_logistics_department",
+  "title": "Soul-Fire Markers",
+  "subtitle": "Blue light marks safe return routes.",
+  "description": "Craft and place soul lanterns along your Nether tunnels so you never lose your portal.",
+  "icon": {
+    "item": "minecraft:soul_lantern"
+  },
+  "dependencies": [
+    "stillwatchingcore:infernal_supply_cache"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:soul_lantern",
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 75
+    }
+  ],
+  "layout": {
+    "x": 5.75,
+    "y": -2.62,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

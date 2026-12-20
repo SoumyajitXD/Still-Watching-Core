@@ -5,6 +5,7 @@
 
 package com.soumyajitxd.stillwatchingcore.quest.progression;
 
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.quest.definition.DependencyMode;
 import com.soumyajitxd.stillwatchingcore.quest.definition.ObjectiveDefinition;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestDefinition;
@@ -88,6 +89,12 @@ public final class QuestProgressionEngine {
         return QuestState.AVAILABLE;
     }
 
+    public static boolean canUpdateObjective(QuestRegistrySnapshot snapshot, PlayerQuestData data,
+                                             QuestDefinition quest) {
+        QuestProgressRecord record = data.getRecord(quest.id());
+        return (record == null || !record.isCompleted()) && areDependenciesSatisfied(snapshot, data, quest);
+    }
+
     public static boolean areAllRewardsClaimed(QuestDefinition quest, QuestProgressRecord rec) {
         if (quest.rewards().isEmpty()) {
             return false;
@@ -112,22 +119,9 @@ public final class QuestProgressionEngine {
             PlayerQuestData data,
             ResourceLocation chapterId
     ) {
-        List<QuestDefinition> chapterQuests = snapshot.questsInChapter(chapterId);
+        List<QuestDefinition> chapterQuests = snapshot.questsRequiredForChapter(chapterId);
         if (chapterQuests.isEmpty()) {
             return false;
-        }
-        boolean hasMandatory = false;
-        for (QuestDefinition q : chapterQuests) {
-            if (!q.optional()) {
-                hasMandatory = true;
-                QuestProgressRecord rec = data.getRecord(q.id());
-                if (rec == null || !rec.isCompleted()) {
-                    return false;
-                }
-            }
-        }
-        if (hasMandatory) {
-            return true;
         }
         for (QuestDefinition q : chapterQuests) {
             QuestProgressRecord rec = data.getRecord(q.id());
@@ -146,7 +140,16 @@ public final class QuestProgressionEngine {
             long value,
             StateObjectiveEvaluator unlockEvaluator
     ) {
-        return updateObjective(snapshot, data, questId, objectiveId, value, false, unlockEvaluator);
+        ProgressDelta result = new ProgressDelta();
+        setObjectiveProgress(snapshot, data, questId, objectiveId, value, unlockEvaluator, result);
+        return result;
+    }
+
+    public static void setObjectiveProgress(
+            QuestRegistrySnapshot snapshot, PlayerQuestData data, ResourceLocation questId,
+            String objectiveId, long value, StateObjectiveEvaluator unlockEvaluator, ProgressDelta result
+    ) {
+        updateObjective(snapshot, data, questId, objectiveId, value, false, unlockEvaluator, result);
     }
 
     public static ProgressDelta addObjectiveProgress(
@@ -157,10 +160,18 @@ public final class QuestProgressionEngine {
             long delta,
             StateObjectiveEvaluator unlockEvaluator
     ) {
-        if (delta <= 0L) {
-            return new ProgressDelta();
+        ProgressDelta result = new ProgressDelta();
+        addObjectiveProgress(snapshot, data, questId, objectiveId, delta, unlockEvaluator, result);
+        return result;
+    }
+
+    public static void addObjectiveProgress(
+            QuestRegistrySnapshot snapshot, PlayerQuestData data, ResourceLocation questId,
+            String objectiveId, long value, StateObjectiveEvaluator unlockEvaluator, ProgressDelta result
+    ) {
+        if (value > 0) {
+            updateObjective(snapshot, data, questId, objectiveId, value, true, unlockEvaluator, result);
         }
-        return updateObjective(snapshot, data, questId, objectiveId, delta, true, unlockEvaluator);
     }
 
     public static ProgressDelta evaluateAllUnlockedStateObjectives(
@@ -176,8 +187,7 @@ public final class QuestProgressionEngine {
         Set<ResourceLocation> queuedOrProcessed = new HashSet<>();
 
         for (QuestDefinition quest : snapshot.quests()) {
-            QuestState state = getQuestState(snapshot, data, quest);
-            if (!state.isCompletedOrClaimed() && state.isUnlocked()) {
+            if (canUpdateObjective(snapshot, data, quest)) {
                 queue.add(quest);
                 queuedOrProcessed.add(quest.id());
             }
@@ -187,43 +197,41 @@ public final class QuestProgressionEngine {
         return delta;
     }
 
-    private static ProgressDelta updateObjective(
+    private static void updateObjective(
             QuestRegistrySnapshot snapshot,
             PlayerQuestData data,
             ResourceLocation questId,
             String objectiveId,
             long value,
             boolean additive,
-            StateObjectiveEvaluator unlockEvaluator
+            StateObjectiveEvaluator unlockEvaluator,
+            ProgressDelta delta
     ) {
-        ProgressDelta delta = new ProgressDelta();
         QuestDefinition quest = snapshot.getQuest(questId);
-        if (quest == null) {
-            return delta;
+        if (quest == null || !canUpdateObjective(snapshot, data, quest)) {
+            return;
         }
         ObjectiveDefinition objective = quest.findObjective(objectiveId);
         if (objective == null) {
-            return delta;
+            return;
         }
 
-        QuestState state = getQuestState(snapshot, data, quest);
-        if (!state.isUnlocked() || state.isCompletedOrClaimed()) {
-            return delta;
-        }
-
-        QuestProgressRecord rec = data.getOrCreateRecord(questId);
-        long current = rec.getObjectiveProgress(objectiveId);
+        QuestProgressRecord rec = data.getRecord(questId);
+        long current = rec == null ? 0L : rec.getObjectiveProgress(objectiveId);
         long next = additive ? safeAdd(current, value) : value;
         long clamped = Math.max(0L, Math.min(objective.target(), next));
-
+        if (rec == null && clamped == 0L) {
+            return;
+        }
+        if (rec == null) {
+            rec = data.getOrCreateRecord(questId);
+        }
         if (rec.setObjectiveProgress(objectiveId, clamped)) {
             delta.recordObjectiveUpdate(questId, objectiveId, clamped);
         }
-
-        if (allObjectivesMet(quest, rec)) {
+        if (clamped >= objective.target() && allObjectivesMet(quest, rec)) {
             completeQuestAndCascade(snapshot, data, quest, rec, unlockEvaluator, delta);
         }
-        return delta;
     }
 
     private static void completeQuestAndCascade(
@@ -234,20 +242,19 @@ public final class QuestProgressionEngine {
             StateObjectiveEvaluator unlockEvaluator,
             ProgressDelta delta
     ) {
-        boolean wasChapterDoneBefore = isChapterCompleted(snapshot, data, completedQuest.chapterId());
-        if (!completedRec.markCompleted(System.currentTimeMillis())) {
+        markCompleted(snapshot, data, completedQuest, completedRec, delta);
+        if (snapshot.directDependents(completedQuest.id()).isEmpty()) {
             return;
         }
-        delta.recordQuestCompleted(completedQuest.id());
-
-        if (!wasChapterDoneBefore && isChapterCompleted(snapshot, data, completedQuest.chapterId())) {
-            delta.recordChapterCompleted(completedQuest.chapterId());
+        long timing = OverwatchDiagnostics.startTiming();
+        try {
+            Queue<QuestDefinition> unlockQueue = new ArrayDeque<>();
+            Set<ResourceLocation> seen = new HashSet<>();
+            enqueueNewlyUnlockedDependents(snapshot, data, completedQuest.id(), unlockQueue, seen, delta);
+            processUnlockQueue(snapshot, data, unlockQueue, seen, unlockEvaluator, delta);
+        } finally {
+            OverwatchDiagnostics.recordPropagation(timing);
         }
-
-        Queue<QuestDefinition> unlockQueue = new ArrayDeque<>();
-        Set<ResourceLocation> seen = new HashSet<>();
-        enqueueNewlyUnlockedDependents(snapshot, data, completedQuest.id(), unlockQueue, seen, delta);
-        processUnlockQueue(snapshot, data, unlockQueue, seen, unlockEvaluator, delta);
     }
 
     private static void enqueueNewlyUnlockedDependents(
@@ -263,11 +270,42 @@ public final class QuestProgressionEngine {
             if (depRec != null && depRec.isCompleted()) {
                 continue;
             }
-            if (areDependenciesSatisfied(snapshot, data, depQuest)) {
+            if (newlySatisfiesDependencies(snapshot, data, depQuest, completedQuestId)) {
                 delta.recordQuestUnlocked(depQuest.id());
                 if (seen.add(depQuest.id())) {
                     queue.add(depQuest);
                 }
+            }
+        }
+    }
+
+    private static boolean newlySatisfiesDependencies(
+            QuestRegistrySnapshot snapshot, PlayerQuestData data,
+            QuestDefinition dependent, ResourceLocation justCompleted
+    ) {
+        if (dependent.dependencyMode() == DependencyMode.ALL) {
+            return areDependenciesSatisfied(snapshot, data, dependent);
+        }
+        for (ResourceLocation prerequisite : dependent.dependencies()) {
+            if (prerequisite.equals(justCompleted)) {
+                continue;
+            }
+            QuestProgressRecord record = data.getRecord(prerequisite);
+            if (record != null && record.isCompleted()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void markCompleted(QuestRegistrySnapshot snapshot, PlayerQuestData data,
+                                      QuestDefinition quest, QuestProgressRecord record, ProgressDelta delta) {
+        boolean countsForChapter = !quest.optional()
+                || snapshot.questsRequiredForChapter(quest.chapterId()).size() == snapshot.questsInChapter(quest.chapterId()).size();
+        if (record.markCompleted(System.currentTimeMillis())) {
+            delta.recordQuestCompleted(quest.id());
+            if (countsForChapter && isChapterCompleted(snapshot, data, quest.chapterId())) {
+                delta.recordChapterCompleted(quest.chapterId());
             }
         }
     }
@@ -285,28 +323,25 @@ public final class QuestProgressionEngine {
         }
         while (!queue.isEmpty()) {
             QuestDefinition q = queue.poll();
-            QuestProgressRecord rec = data.getOrCreateRecord(q.id());
-            if (rec.isCompleted() || !areDependenciesSatisfied(snapshot, data, q)) {
+            if (!canUpdateObjective(snapshot, data, q)) {
                 continue;
             }
+            QuestProgressRecord rec = data.getRecord(q.id());
             for (ObjectiveDefinition obj : q.objectives()) {
                 if (obj.isStateBased()) {
                     long evaluated = evaluator.evaluate(q, obj);
                     long clamped = Math.max(0L, Math.min(obj.target(), evaluated));
-                    if (rec.setObjectiveProgress(obj.id(), clamped)) {
+                    if (rec == null && clamped != 0L) {
+                        rec = data.getOrCreateRecord(q.id());
+                    }
+                    if (rec != null && rec.setObjectiveProgress(obj.id(), clamped)) {
                         delta.recordObjectiveUpdate(q.id(), obj.id(), clamped);
                     }
                 }
             }
-            if (allObjectivesMet(q, rec)) {
-                boolean wasChapterDone = isChapterCompleted(snapshot, data, q.chapterId());
-                if (rec.markCompleted(System.currentTimeMillis())) {
-                    delta.recordQuestCompleted(q.id());
-                    if (!wasChapterDone && isChapterCompleted(snapshot, data, q.chapterId())) {
-                        delta.recordChapterCompleted(q.chapterId());
-                    }
-                    enqueueNewlyUnlockedDependents(snapshot, data, q.id(), queue, seen, delta);
-                }
+            if (rec != null && allObjectivesMet(q, rec)) {
+                markCompleted(snapshot, data, q, rec, delta);
+                enqueueNewlyUnlockedDependents(snapshot, data, q.id(), queue, seen, delta);
             }
         }
     }

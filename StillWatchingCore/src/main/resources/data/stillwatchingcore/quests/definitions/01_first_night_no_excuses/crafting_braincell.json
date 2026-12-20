@@ -23,21 +23,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:oak_planks",
-      "count": 16
+      "count": 8
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:torch",
       "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 15
     }
   ],
   "layout": {
-    "x": -2.4,
-    "y": 0.8,
+    "x": -2.30,
+    "y": -4.72,
     "size": 1.0,
     "style": "standard"
   },

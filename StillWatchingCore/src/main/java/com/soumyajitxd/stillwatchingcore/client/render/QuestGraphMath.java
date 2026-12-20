@@ -16,6 +16,21 @@ public final class QuestGraphMath {
 
     private QuestGraphMath() {}
 
+    public record BoardBounds(double minX, double minY, double maxX, double maxY) {
+        public double centerX() {
+            return (minX + maxX) * 0.5;
+        }
+
+        public double centerY() {
+            return (minY + maxY) * 0.5;
+        }
+    }
+
+    /** Covers the node glyph and its fixed-size outline and state decorations. */
+    public static double boardNodeExtent(double nodeSize) {
+        return BASE_NODE_PIXELS * nodeSize / (2 * BASE_GRID_PIXELS) + 1.35;
+    }
+
     public static double clampZoom(double zoom) {
         if (!Double.isFinite(zoom)) {
             return 1.0;
@@ -50,7 +65,7 @@ public final class QuestGraphMath {
     }
 
     public static int nodePixelRadius(double nodeSize, double zoom) {
-        return Math.max(8, (int) Math.round((BASE_NODE_PIXELS * nodeSize * zoom) * 0.5));
+        return Math.max(2, (int) Math.round((BASE_NODE_PIXELS * nodeSize * zoom) * 0.5));
     }
 
     public static boolean isPointInsideNode(double mouseX, double mouseY, double nodeScreenX, double nodeScreenY, int radius) {
@@ -70,6 +85,23 @@ public final class QuestGraphMath {
                 && (nodeScreenX - radius) <= clipRight
                 && (nodeScreenY + radius) >= clipTop
                 && (nodeScreenY - radius) <= clipBottom;
+    }
+
+    public static boolean isEdgeVisible(
+            double x1,
+            double y1,
+            double x2,
+            double y2,
+            int clipLeft,
+            int clipTop,
+            int clipRight,
+            int clipBottom
+    ) {
+        double minX = Math.min(x1, x2);
+        double maxX = Math.max(x1, x2);
+        double minY = Math.min(y1, y2);
+        double maxY = Math.max(y1, y2);
+        return maxX >= clipLeft && minX <= clipRight && maxY >= clipTop && minY <= clipBottom;
     }
 
     public static int completionPercentage(int completed, int total) {

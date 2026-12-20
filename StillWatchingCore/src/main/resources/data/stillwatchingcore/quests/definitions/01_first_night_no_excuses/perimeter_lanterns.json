@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:perimeter_lanterns",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Windproof Beacons",
+  "subtitle": "Rain cannot douse enclosed iron.",
+  "description": "Place four iron lanterns around your main doorway and watch points.",
+  "icon": {
+    "item": "minecraft:lantern"
+  },
+  "dependencies": [
+    "stillwatchingcore:the_light_stays_on",
+    "stillwatchingcore:barricade_protocol"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:lantern",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": 5.16,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

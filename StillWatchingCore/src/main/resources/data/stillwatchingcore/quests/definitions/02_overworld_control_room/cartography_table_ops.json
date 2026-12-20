@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:cartography_table_ops",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Map Room",
+  "subtitle": "Duplicate charts before risking them in the wild.",
+  "description": "Craft a cartography table for locking and scaling outpost maps.",
+  "icon": {
+    "item": "minecraft:cartography_table"
+  },
+  "dependencies": [
+    "stillwatchingcore:cartographers_nightmare"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:cartography_table",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:paper",
+      "count": 16
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 45
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": -6.24,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

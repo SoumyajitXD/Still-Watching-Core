@@ -33,11 +33,16 @@ public final class ClientPacketHandler implements ClientPacketSink {
 
     @Override
     public void onSyncDefinitions(S2CSyncDefinitionsPacket packet) {
-        ClientQuestCache.applyDefinitions(packet.revision(), packet.chapters(), packet.quests());
+        if (ClientQuestCache.getSnapshot().revision() != packet.revision()) {
+            ClientQuestCache.applyDefinitions(packet.revision(), packet.chapters(), packet.quests());
+        }
     }
 
     @Override
     public void onSyncPlayerProgress(S2CSyncPlayerProgressPacket packet) {
+        if (ClientQuestCache.getSnapshot().revision() != packet.definitionRevision()) {
+            return;
+        }
         PlayerQuestData data = new PlayerQuestData(new UUID(0L, 0L));
         data.setTrackedQuestId(packet.trackedQuestId());
         for (S2CSyncPlayerProgressPacket.QuestProgressEntry entry : packet.entries()) {
@@ -56,25 +61,34 @@ public final class ClientPacketHandler implements ClientPacketSink {
     @Override
     public void onProgressDelta(S2CProgressDeltaPacket packet) {
         QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
+        if (snapshot.revision() != packet.definitionRevision()) {
+            return;
+        }
         PlayerQuestData data = ClientQuestCache.getPlayerData();
-
-        for (S2CProgressDeltaPacket.ObjectiveUpdateEntry upd : packet.objectiveUpdates()) {
-            data.getOrCreateRecord(upd.questId()).setObjectiveProgress(upd.objectiveId(), upd.progress());
+        boolean changed = false;
+        for (S2CProgressDeltaPacket.ObjectiveUpdateEntry update : packet.objectiveUpdates()) {
+            QuestDefinition quest = snapshot.getQuest(update.questId());
+            var objective = quest == null ? null : quest.findObjective(update.objectiveId());
+            if (objective != null) {
+                changed |= data.getOrCreateRecord(update.questId()).setObjectiveProgress(
+                        update.objectiveId(), Math.min(update.progress(), objective.target()));
+            }
         }
         boolean newlyCompleted = false;
         for (ResourceLocation completedId : packet.newlyCompletedQuests()) {
-            // Full sync establishes the baseline; repeated deltas cannot replay historical completions.
-            boolean fresh = data.getOrCreateRecord(completedId).markCompleted(System.currentTimeMillis());
-            if (!fresh) continue;
-            newlyCompleted = true;
             QuestDefinition q = snapshot.getQuest(completedId);
+            // Full sync establishes the baseline; repeated deltas cannot replay historical completions.
+            if (q == null || !data.getOrCreateRecord(completedId).markCompleted(System.currentTimeMillis())) {
+                continue;
+            }
+            newlyCompleted = true;
             if (StillWatchingConfig.notificationsEnabled) {
-                QuestNotificationQueue.Kind kind = q != null && q.majorMilestone()
+                QuestNotificationQueue.Kind kind = q.majorMilestone()
                         ? QuestNotificationQueue.Kind.MILESTONE_COMPLETED : QuestNotificationQueue.Kind.QUEST_COMPLETED;
-                ChapterDefinition chapter = q == null ? null : snapshot.getChapter(q.chapterId());
-                enqueue(kind, "quest:" + completedId, q != null && q.majorMilestone() ? "MILESTONE COMPLETE" : "QUEST COMPLETE",
-                        q == null ? completedId.getPath() : q.title(), chapter == null ? "" : chapter.title(),
-                        q == null ? null : q.icon(), q != null && !q.rewards().isEmpty());
+                ChapterDefinition chapter = snapshot.getChapter(q.chapterId());
+                enqueue(kind, "quest:" + completedId, q.majorMilestone() ? "MILESTONE COMPLETE" : "QUEST COMPLETE",
+                        q.title(), chapter == null ? "" : chapter.title(),
+                        q.icon(), !q.rewards().isEmpty());
             }
         }
         if (newlyCompleted && StillWatchingConfig.notificationsEnabled) {
@@ -91,10 +105,16 @@ public final class ClientPacketHandler implements ClientPacketSink {
             }
         }
         for (S2CProgressDeltaPacket.ClaimedRewardEntry claimed : packet.claimedRewards()) {
-            data.getOrCreateRecord(claimed.questId()).markRewardClaimed(claimed.rewardId());
+            QuestDefinition quest = snapshot.getQuest(claimed.questId());
+            if (quest != null && quest.findReward(claimed.rewardId()) != null) {
+                changed |= data.getOrCreateRecord(claimed.questId()).markRewardClaimed(claimed.rewardId());
+            }
         }
         if (packet.updateTrackedQuest()) {
-            data.setTrackedQuestId(packet.trackedQuestId());
+            changed |= data.setTrackedQuestId(packet.trackedQuestId());
+        }
+        if (changed || newlyCompleted) {
+            ClientQuestCache.markProgressDirty();
         }
     }
 
@@ -109,7 +129,7 @@ public final class ClientPacketHandler implements ClientPacketSink {
     public void onRewardClaimResult(S2CRewardClaimResultPacket packet) {
         String msg = switch (packet.status()) {
             case SUCCESS -> "Claimed " + packet.claimedCount() + " reward(s).";
-            case PARTIAL_SUCCESS -> "Claimed " + packet.claimedCount() + " reward(s); inventory full for remainder.";
+            case PARTIAL_SUCCESS -> "Claimed " + packet.claimedCount() + " reward(s); remaining rewards still pending.";
             case INSUFFICIENT_INVENTORY_SPACE -> "Inventory full — free space before claiming.";
             case ALREADY_CLAIMED -> "Reward already claimed.";
             case QUEST_NOT_COMPLETED -> "Complete the quest before claiming.";

@@ -5,6 +5,9 @@
 
 package com.soumyajitxd.stillwatchingcore.client.hud;
 
+import com.soumyajitxd.stillwatchingcore.client.ObjectiveText;
+import com.soumyajitxd.stillwatchingcore.compat.integrations.HudCompatModule;
+
 import com.soumyajitxd.stillwatchingcore.client.ClientQuestCache;
 import com.soumyajitxd.stillwatchingcore.client.notification.QuestNotificationQueue;
 import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
@@ -85,7 +88,9 @@ public final class QuestHudOverlays {
         if (StillWatchingConfig.notificationsEnabled) {
             notificationBottom = renderNotification(graphics, font, screenWidth, screenHeight);
         }
-        if (StillWatchingConfig.trackingHudEnabled && mc.screen == null) {
+        if (StillWatchingConfig.trackingHudEnabled && mc.screen == null
+                && ClientQuestCache.getPlayerData().getTrackedQuestId() != null) {
+            int trackerEdge = trackerRightEdge(screenWidth, HudCompatModule.isXaeroMinimapDetected());
             int margin = Math.max(0, StillWatchingConfig.notificationSafeMargin);
             StillWatchingConfig.NotificationAnchor anchor = StillWatchingConfig.notificationAnchor;
             boolean notificationAtTop = anchor == StillWatchingConfig.NotificationAnchor.TOP_LEFT
@@ -93,14 +98,14 @@ public final class QuestHudOverlays {
                     || anchor == StillWatchingConfig.NotificationAnchor.TOP_RIGHT;
             int notificationWidth = Math.min(218, Math.max(100, screenWidth - margin * 2));
             boolean overlapsHorizontally = anchor == StillWatchingConfig.NotificationAnchor.TOP_RIGHT
-                    || (anchor == StillWatchingConfig.NotificationAnchor.TOP_LEFT && margin + notificationWidth + 8 > screenWidth - 180)
-                    || (anchor == StillWatchingConfig.NotificationAnchor.TOP_CENTER && (screenWidth + notificationWidth) / 2 + 8 > screenWidth - 180);
+                    || (anchor == StillWatchingConfig.NotificationAnchor.TOP_LEFT && margin + notificationWidth + 8 > trackerEdge - 180)
+                    || (anchor == StillWatchingConfig.NotificationAnchor.TOP_CENTER && (screenWidth + notificationWidth) / 2 + 8 > trackerEdge - 180);
             int trackingY = (notificationAtTop && notificationBottom > 0 && overlapsHorizontally)
                     ? notificationBottom + 8
                     : 8;
             // On compact GUIs temporarily hide the tracker if moving it would cover the crosshair.
             if (!notificationAtTop || !overlapsHorizontally || notificationBottom == 0 || trackingY + 58 < screenHeight / 2 - 8) {
-                renderTrackedQuest(graphics, font, screenWidth, trackingY);
+                renderTrackedQuest(graphics, font, trackerEdge, trackingY);
             }
         }
     }
@@ -184,6 +189,11 @@ public final class QuestHudOverlays {
         graphics.fill(x, y + 3, x + w, y + h - 3, color);
     }
 
+    // Leave the top-right map and vanilla toast lane free on wide GUIs.
+    static int trackerRightEdge(int width, boolean minimap) {
+        return minimap && width >= 368 ? width - 176 : width;
+    }
+
     private static void renderTrackedQuest(GuiGraphics graphics, Font font, int screenWidth, int y) {
         ResourceLocation trackedId = ClientQuestCache.getPlayerData().getTrackedQuestId();
         if (trackedId == null) {
@@ -213,7 +223,7 @@ public final class QuestHudOverlays {
         for (int i = 0; i < maxShown; i++) {
             ObjectiveDefinition obj = quest.objectives().get(i);
             long cur = rec != null ? rec.getObjectiveProgress(obj.id()) : 0L;
-            String label = obj.label().isBlank() ? obj.id() : obj.label();
+            String label = ObjectiveText.describe(obj);
             String progressText = cur + "/" + obj.target();
             int progW = font.width(progressText);
             String trimmedLabel = font.plainSubstrByWidth(label, boxW - progW - 16);

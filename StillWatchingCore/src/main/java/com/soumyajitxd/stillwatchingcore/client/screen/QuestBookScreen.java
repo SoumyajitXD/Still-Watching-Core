@@ -5,10 +5,14 @@
 
 package com.soumyajitxd.stillwatchingcore.client.screen;
 
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.soumyajitxd.stillwatchingcore.client.ObjectiveText;
+
+import com.mojang.math.Axis;
 import com.soumyajitxd.stillwatchingcore.client.ClientQuestCache;
+import com.soumyajitxd.stillwatchingcore.client.render.ArchiveGraphCache;
 import com.soumyajitxd.stillwatchingcore.client.render.QuestGraphMath;
 import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
+import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
 import com.soumyajitxd.stillwatchingcore.network.packet.C2SClaimRewardPacket;
 import com.soumyajitxd.stillwatchingcore.network.packet.C2SRequestSnapshotPacket;
@@ -61,6 +65,10 @@ public final class QuestBookScreen extends Screen {
 
     private static final int HEADER_H = 28;
     private static final int FOOTER_H = 24;
+    private static final int GRAPH_TOOLS_H = 28;
+    private static final int CHAPTER_LIST_TOP = HEADER_H + 20;
+    private static final int BOARD_TEXTURE_WIDTH = 256;
+    private static final int BOARD_TEXTURE_HEIGHT = 144;
 
     private ResourceLocation selectedChapterId;
     @Nullable
@@ -68,8 +76,14 @@ public final class QuestBookScreen extends Screen {
     private boolean showChapters = true;
     private boolean showDetails = true;
     private boolean draggingGraph = false;
+    private boolean panelDefaultsSet;
+    private boolean fitViewport;
+    private ResourceLocation fittedOrVisitedChapter;
+    private QuestRegistrySnapshot fittedSnapshot;
+    private int chapterScroll;
     private enum StateFilter { ALL, AVAILABLE, UNCLAIMED, COMPLETED }
     private StateFilter stateFilter = StateFilter.ALL;
+    private final ArchiveGraphCache archiveCache = new ArchiveGraphCache();
     private double detailScrollY = 0.0;
     private double detailScrollMax = 0.0;
 
@@ -115,14 +129,13 @@ public final class QuestBookScreen extends Screen {
             selectedQuestId = ClientQuestCache.getLastSelectedQuestId();
         }
 
-        if (this.width < 560) {
-            showChapters = false;
+        if (!panelDefaultsSet) {
+            showChapters = this.width >= 560;
+            showDetails = this.width >= 440;
+            panelDefaultsSet = true;
         }
-        if (this.width < 440) {
-            showDetails = false;
-        }
-
         recomputePanelLayout();
+        ensureValidSelection(snapshot);
 
         this.searchBox = new EditBox(this.font, 8, this.height - FOOTER_H + 4, this.width < 430 ? 94 : 132, 16, Component.literal("Search"));
         this.searchBox.setMaxLength(48);
@@ -140,18 +153,20 @@ public final class QuestBookScreen extends Screen {
         if (this.searchBox != null) {
             this.searchBox.setValue(prevSearch);
         }
-        recomputePanelLayout();
     }
 
     private void recomputePanelLayout() {
-        this.chaptersW = showChapters ? Math.min(192, Math.max(146, this.width / 4)) : 0;
-        this.detailsW = showDetails ? Math.min(208, Math.max(158, this.width / 3)) : 0;
+        this.chaptersW = showChapters ? Math.min(192, this.width / (showDetails ? 3 : 2)) : 0;
+        this.detailsW = showDetails ? Math.min(208, this.width / (showChapters ? 3 : 2)) : 0;
         this.graphX = chaptersW;
-        this.graphY = HEADER_H;
-        this.graphW = Math.max(100, this.width - chaptersW - detailsW);
-        this.graphH = Math.max(80, this.height - HEADER_H - FOOTER_H);
+        this.graphY = HEADER_H + GRAPH_TOOLS_H;
+        this.graphW = this.width - chaptersW - detailsW;
+        this.graphH = Math.max(1, this.height - graphY - FOOTER_H);
         if (this.searchBox != null) {
             this.searchBox.setWidth(this.width < 430 ? 94 : 132);
+        }
+        if (fitViewport) {
+            fitChapter(ClientQuestCache.getSnapshot());
         }
     }
 
@@ -162,18 +177,7 @@ public final class QuestBookScreen extends Screen {
             return;
         }
         QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
-        List<QuestDefinition> matches = new ArrayList<>();
-        for (QuestDefinition q : snapshot.quests()) {
-            if (q.title().toLowerCase(Locale.ROOT).contains(this.searchQuery)
-                    || q.subtitle().toLowerCase(Locale.ROOT).contains(this.searchQuery)
-                    || q.description().toLowerCase(Locale.ROOT).contains(this.searchQuery)) {
-                matches.add(q);
-                if (matches.size() >= 8) {
-                    break;
-                }
-            }
-        }
-        this.searchResults = matches;
+        this.searchResults = archiveCache.search(snapshot, this.searchQuery, 8);
     }
 
     @Override
@@ -199,12 +203,9 @@ public final class QuestBookScreen extends Screen {
             renderSearchDropdown(graphics, mouseX, mouseY);
         } else if (inRect(mouseX, mouseY, this.width - 70, 5, 18, 18)) {
             graphics.renderTooltip(this.font, Component.literal("Visual Effects & Audio Notice"), mouseX, mouseY);
-        } else if (showChapters && mouseX >= 4 && mouseX < chaptersW - 4
-                && mouseY >= HEADER_H + 20 && mouseY < this.height - FOOTER_H) {
-            int rowStep = chapterRowStep(snapshot);
-            int offset = mouseY - (HEADER_H + 20);
-            int index = offset / rowStep;
-            if (offset % rowStep < rowStep - 3 && index < snapshot.chapters().size()) {
+        } else if (overChapterList(mouseX, mouseY)) {
+            int index = chapterRowAt(snapshot, mouseY);
+            if (index >= 0) {
                 graphics.renderTooltip(this.font, Component.literal(snapshot.chapters().get(index).title()), mouseX, mouseY);
             }
         } else {
@@ -216,16 +217,28 @@ public final class QuestBookScreen extends Screen {
         if (snapshot.chapters().isEmpty()) {
             return;
         }
+        if (fittedSnapshot != snapshot) {
+            // A datapack reload can move a selected quest to a different board.
+            QuestDefinition selected = selectedQuestId == null ? null : snapshot.getQuest(selectedQuestId);
+            if (selected != null) {
+                selectedChapterId = selected.chapterId();
+            }
+            fittedSnapshot = snapshot;
+            fittedOrVisitedChapter = null;
+        }
         if (selectedChapterId == null || snapshot.getChapter(selectedChapterId) == null) {
             selectedChapterId = snapshot.chapters().get(0).id();
-            ClientQuestCache.setLastSelectedChapterId(selectedChapterId);
         }
-        if (selectedQuestId == null || snapshot.getQuest(selectedQuestId) == null) {
-            List<QuestDefinition> inCh = snapshot.questsInChapter(selectedChapterId);
-            if (!inCh.isEmpty()) {
-                selectedQuestId = inCh.get(0).id();
-                ClientQuestCache.setLastSelectedQuestId(selectedQuestId);
-            }
+        QuestDefinition selected = selectedQuestId == null ? null : snapshot.getQuest(selectedQuestId);
+        if (selected == null || !selected.chapterId().equals(selectedChapterId)) {
+            List<QuestDefinition> inChapter = snapshot.questsInChapter(selectedChapterId);
+            selectedQuestId = inChapter.isEmpty() ? null : inChapter.get(0).id();
+        }
+        if (!selectedChapterId.equals(fittedOrVisitedChapter)) {
+            prepareChapterViewport(snapshot);
+            revealSelectedChapter(snapshot);
+            ClientQuestCache.setLastSelectedChapterId(selectedChapterId);
+            ClientQuestCache.setLastSelectedQuestId(selectedQuestId);
         }
     }
 
@@ -265,9 +278,39 @@ public final class QuestBookScreen extends Screen {
     }
 
     private int chapterRowStep(QuestRegistrySnapshot snapshot) {
-        int available = Math.max(48, this.height - FOOTER_H - (HEADER_H + 22));
+        int available = Math.max(1, this.height - FOOTER_H - CHAPTER_LIST_TOP);
         int count = Math.max(1, snapshot.chapters().size());
         return Math.min(47, Math.max(38, available / count));
+    }
+
+    private int maxChapterScroll(QuestRegistrySnapshot snapshot) {
+        int available = Math.max(1, this.height - FOOTER_H - CHAPTER_LIST_TOP);
+        return Math.max(0, snapshot.chapters().size() * chapterRowStep(snapshot) - available);
+    }
+
+    private boolean overChapterList(double x, double y) {
+        return showChapters && x >= 4 && x < chaptersW - 4
+                && y >= CHAPTER_LIST_TOP && y < this.height - FOOTER_H;
+    }
+
+    private int chapterRowAt(QuestRegistrySnapshot snapshot, double mouseY) {
+        int rowStep = chapterRowStep(snapshot);
+        int offset = (int) mouseY - CHAPTER_LIST_TOP + chapterScroll;
+        int index = offset / rowStep;
+        return offset % rowStep < rowStep - 3 && index < snapshot.chapters().size() ? index : -1;
+    }
+
+    private void revealSelectedChapter(QuestRegistrySnapshot snapshot) {
+        int available = Math.max(1, this.height - FOOTER_H - CHAPTER_LIST_TOP);
+        int rowStep = chapterRowStep(snapshot);
+        for (int i = 0; i < snapshot.chapters().size(); i++) {
+            if (snapshot.chapters().get(i).id().equals(selectedChapterId)) {
+                int rowTop = i * rowStep;
+                chapterScroll = Math.min(rowTop, Math.max(chapterScroll, rowTop + rowStep - available));
+                break;
+            }
+        }
+        chapterScroll = Math.max(0, Math.min(maxChapterScroll(snapshot), chapterScroll));
     }
 
     private void renderChapterSidebar(GuiGraphics graphics, QuestRegistrySnapshot snapshot, int mouseX, int mouseY) {
@@ -277,10 +320,18 @@ public final class QuestBookScreen extends Screen {
 
         int rowStep = chapterRowStep(snapshot);
         int rowH = rowStep - 3;
-        int y = HEADER_H + 20;
+        int listBottom = this.height - FOOTER_H;
+        int maxScroll = maxChapterScroll(snapshot);
+        chapterScroll = Math.min(chapterScroll, maxScroll);
+        int y = CHAPTER_LIST_TOP - chapterScroll;
+        graphics.enableScissor(0, CHAPTER_LIST_TOP, chaptersW, listBottom);
         for (ChapterDefinition ch : snapshot.chapters()) {
+            if (y + rowH <= CHAPTER_LIST_TOP || y >= listBottom) {
+                y += rowStep;
+                continue;
+            }
             boolean selected = ch.id().equals(selectedChapterId);
-            boolean hovered = mouseX >= 4 && mouseX < chaptersW - 4 && mouseY >= y && mouseY < y + rowH;
+            boolean hovered = overChapterList(mouseX, mouseY) && mouseY >= y && mouseY < y + rowH;
 
             int bg = selected ? COL_RAISED : (hovered ? 0xFF1B1B20 : COL_PANEL);
             graphics.fill(4, y, chaptersW - 4, y + rowH, bg);
@@ -319,10 +370,17 @@ public final class QuestBookScreen extends Screen {
 
             y += rowStep;
         }
+        graphics.disableScissor();
+        if (maxScroll > 0) {
+            int listHeight = listBottom - CHAPTER_LIST_TOP;
+            int thumbHeight = Math.max(8, listHeight * listHeight / (listHeight + maxScroll));
+            int thumbY = CHAPTER_LIST_TOP + (listHeight - thumbHeight) * chapterScroll / maxScroll;
+            graphics.fill(chaptersW - 3, thumbY, chaptersW - 1, thumbY + thumbHeight, COL_MUTED);
+        }
     }
 
     private void renderQuestGraph(GuiGraphics graphics, QuestRegistrySnapshot snapshot, int mouseX, int mouseY) {
-        graphics.fill(graphX, graphY, graphX + graphW, graphY + graphH, COL_BG);
+        graphics.fill(graphX, HEADER_H, graphX + graphW, graphY + graphH, COL_BG);
         if (selectedChapterId == null) {
             return;
         }
@@ -339,45 +397,87 @@ public final class QuestBookScreen extends Screen {
         int centerY = graphY + graphH / 2;
 
         graphics.enableScissor(graphX, graphY, graphX + graphW, graphY + graphH);
-
-        // Subtle grid dots for spatial orientation
-        renderSubtleGrid(graphics, centerX, centerY, vp);
-
-        // Optional low-alpha chapter motif sized to frame the graph canvas
-        if (chapter != null && chapter.motifTexture() != null) {
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.14f);
-            int mW = Math.max((int) (graphW * 0.78), (int) Math.round(420 * vp.zoom));
-            int mH = mW / 2;
-            int mX = (int) Math.round(centerX + vp.panX * vp.zoom - mW * 0.5);
-            int mY = (int) Math.round(centerY + (14 + vp.panY) * vp.zoom - mH * 0.5);
-            graphics.blit(chapter.motifTexture(), mX, mY, 0, 0, mW, mH, mW, mH);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        long renderStarted = OverwatchDiagnostics.startTiming();
+        try {
+            drawChapterBoard(graphics, chapter, archiveCache.boardBounds(snapshot, selectedChapterId), centerX, centerY, vp);
+            drawChapterGraph(graphics, snapshot, mouseX, mouseY, centerX, centerY, vp);
+        } finally {
+            graphics.disableScissor();
+            OverwatchDiagnostics.recordArchiveRender(renderStarted);
         }
 
-        // 1. Dependency lines
-        for (QuestDefinition q : quests) {
-            if (!matchesFilter(q)) continue;
+        drawActionButton(graphics, graphX + 6, HEADER_H + 5, Math.min(94, graphW - 12), 18,
+                "Show: " + switch (stateFilter) {
+                    case ALL -> "All";
+                    case AVAILABLE -> "Active";
+                    case UNCLAIMED -> "Unclaimed";
+                    case COMPLETED -> "Complete";
+                }, mouseX, mouseY, false);
+        if (chapter != null && graphW >= 150) {
+            String title = font.plainSubstrByWidth(chapter.title(), graphW - 112);
+            graphics.drawString(font, title, graphX + 108, HEADER_H + 10, COL_MUTED, false);
+        }
+    }
+
+    private void drawChapterBoard(GuiGraphics graphics, @Nullable ChapterDefinition chapter,
+                                  QuestGraphMath.BoardBounds board, int centerX, int centerY,
+                                  ClientQuestCache.ViewportState vp) {
+        int left = (int) Math.floor(QuestGraphMath.worldToScreenX(board.minX(), centerX, vp.panX, vp.zoom));
+        int top = (int) Math.floor(QuestGraphMath.worldToScreenY(board.minY(), centerY, vp.panY, vp.zoom));
+        int right = (int) Math.ceil(QuestGraphMath.worldToScreenX(board.maxX(), centerX, vp.panX, vp.zoom));
+        int bottom = (int) Math.ceil(QuestGraphMath.worldToScreenY(board.maxY(), centerY, vp.panY, vp.zoom));
+        if (right < graphX || bottom < graphY || left >= graphX + graphW || top >= graphY + graphH) {
+            return;
+        }
+        graphics.fill(left, top, right, bottom, COL_PANEL);
+        if (chapter != null && chapter.motifTexture() != null) {
+            graphics.blit(chapter.motifTexture(), left, top, right - left, bottom - top, 0, 0,
+                    BOARD_TEXTURE_WIDTH, BOARD_TEXTURE_HEIGHT, BOARD_TEXTURE_WIDTH, BOARD_TEXTURE_HEIGHT);
+        }
+        drawRectBorder(graphics, left, top, right, bottom, COL_BORDER);
+    }
+
+    private void ensureFilteredGraph(QuestRegistrySnapshot snapshot) {
+        ArchiveGraphCache.FilterMode cacheFilter = switch (stateFilter) {
+            case ALL -> ArchiveGraphCache.FilterMode.ALL;
+            case AVAILABLE -> ArchiveGraphCache.FilterMode.AVAILABLE;
+            case UNCLAIMED -> ArchiveGraphCache.FilterMode.UNCLAIMED;
+            case COMPLETED -> ArchiveGraphCache.FilterMode.COMPLETED;
+        };
+        archiveCache.ensureFilteredGraph(snapshot, selectedChapterId, cacheFilter,
+                ClientQuestCache.getProgressRevision(), ClientQuestCache.getPlayerData());
+    }
+
+    private void drawChapterGraph(GuiGraphics graphics, QuestRegistrySnapshot snapshot, int mouseX, int mouseY,
+                                  int centerX, int centerY, ClientQuestCache.ViewportState vp) {
+        ensureFilteredGraph(snapshot);
+        List<ArchiveGraphCache.FilteredEdge> filteredEdges = archiveCache.filteredEdges();
+        List<ArchiveGraphCache.FilteredNode> filteredNodes = archiveCache.filteredNodes();
+
+        // 1. Dependency lines (pre-filtered & pre-resolved)
+        for (int i = 0, n = filteredEdges.size(); i < n; i++) {
+            ArchiveGraphCache.FilteredEdge edge = filteredEdges.get(i);
+            QuestDefinition dep = edge.from();
+            QuestDefinition q = edge.to();
+            double x1 = QuestGraphMath.worldToScreenX(dep.layout().x(), centerX, vp.panX, vp.zoom);
+            double y1 = QuestGraphMath.worldToScreenY(dep.layout().y(), centerY, vp.panY, vp.zoom);
             double x2 = QuestGraphMath.worldToScreenX(q.layout().x(), centerX, vp.panX, vp.zoom);
             double y2 = QuestGraphMath.worldToScreenY(q.layout().y(), centerY, vp.panY, vp.zoom);
-            for (ResourceLocation depId : q.dependencies()) {
-                QuestDefinition dep = snapshot.getQuest(depId);
-                if (dep == null || !dep.chapterId().equals(selectedChapterId) || !matchesFilter(dep)) {
-                    continue;
-                }
-                double x1 = QuestGraphMath.worldToScreenX(dep.layout().x(), centerX, vp.panX, vp.zoom);
-                double y1 = QuestGraphMath.worldToScreenY(dep.layout().y(), centerY, vp.panY, vp.zoom);
-                boolean depDone = ClientQuestCache.getQuestState(dep).isCompletedOrClaimed();
-                boolean focusEdge = q.id().equals(selectedQuestId) || dep.id().equals(selectedQuestId);
-                int lineColor = focusEdge ? 0xF0E6C896 : (depDone ? 0xE67FB588 : 0xD08B8196);
-                drawDependencyLine(graphics, (int) Math.round(x1), (int) Math.round(y1),
-                        (int) Math.round(x2), (int) Math.round(y2), lineColor, depDone || focusEdge);
+            if (!QuestGraphMath.isEdgeVisible(x1, y1, x2, y2, graphX - 4, graphY - 4, graphX + graphW + 4, graphY + graphH + 4)) {
+                continue;
             }
+            boolean depDone = edge.fromCompleted();
+            boolean focusEdge = q.id().equals(selectedQuestId) || dep.id().equals(selectedQuestId);
+            int lineColor = focusEdge ? 0xFFE6C896 : (depDone ? 0xFF8BC397 : 0xCF9B8CA5);
+            boolean mainPath = !q.optional() && !dep.optional();
+            drawDependencyLine(graphics, x1, y1, x2, y2, lineColor, focusEdge || mainPath);
         }
 
         // 2. Quest nodes (with off-screen culling)
-        PlayerQuestData data = ClientQuestCache.getPlayerData();
-        for (QuestDefinition q : quests) {
-            if (!matchesFilter(q)) continue;
+        int matchingCount = filteredNodes.size();
+        for (int i = 0; i < matchingCount; i++) {
+            ArchiveGraphCache.FilteredNode node = filteredNodes.get(i);
+            QuestDefinition q = node.quest();
             double sx = QuestGraphMath.worldToScreenX(q.layout().x(), centerX, vp.panX, vp.zoom);
             double sy = QuestGraphMath.worldToScreenY(q.layout().y(), centerY, vp.panY, vp.zoom);
             int radius = QuestGraphMath.nodePixelRadius(q.layout().size(), vp.zoom);
@@ -386,61 +486,38 @@ public final class QuestBookScreen extends Screen {
                 continue;
             }
 
-            QuestState state = ClientQuestCache.getQuestState(q);
             boolean selected = q.id().equals(selectedQuestId);
-            boolean hovered = QuestGraphMath.isPointInsideNode(mouseX, mouseY, sx, sy, radius);
-            boolean unclaimed = QuestProgressionEngine.hasUnclaimedRewards(q, data.getRecord(q.id()));
-
-            drawQuestNode(graphics, q, state, (int) Math.round(sx), (int) Math.round(sy), radius, selected, hovered, unclaimed);
+            int cx = (int) Math.round(sx);
+            int cy = (int) Math.round(sy);
+            boolean hovered = overGraph(mouseX, mouseY) && QuestGraphMath.isPointInsideNode(mouseX, mouseY, cx, cy, radius);
+            drawQuestNode(graphics, q, node.state(), cx, cy, radius, selected, hovered, node.unclaimed(), node.crossChapter());
         }
 
-        graphics.disableScissor();
-        drawActionButton(graphics, graphX + 6, graphY + 6, 94, 18,
-                "Show: " + switch (stateFilter) {
-                    case ALL -> "All";
-                    case AVAILABLE -> "Active";
-                    case UNCLAIMED -> "Unclaimed";
-                    case COMPLETED -> "Complete";
-                }, mouseX, mouseY, false);
-    }
-
-    private boolean matchesFilter(QuestDefinition quest) {
-        QuestState state = ClientQuestCache.getQuestState(quest);
-        return switch (stateFilter) {
-            case ALL -> true;
-            case AVAILABLE -> state == QuestState.AVAILABLE || state == QuestState.IN_PROGRESS;
-            case UNCLAIMED -> QuestProgressionEngine.hasUnclaimedRewards(quest,
-                    ClientQuestCache.getPlayerData().getRecord(quest.id()));
-            case COMPLETED -> state.isCompletedOrClaimed();
-        };
-    }
-
-    private void renderSubtleGrid(GuiGraphics graphics, int centerX, int centerY, ClientQuestCache.ViewportState vp) {
-        int step = Math.max(16, (int) Math.round(QuestGraphMath.BASE_GRID_PIXELS * vp.zoom));
-        int offsetX = Math.floorMod((int) Math.round(centerX + vp.panX * vp.zoom), step);
-        int offsetY = Math.floorMod((int) Math.round(centerY + vp.panY * vp.zoom), step);
-        for (int gx = graphX + offsetX; gx < graphX + graphW; gx += step) {
-            for (int gy = graphY + offsetY; gy < graphY + graphH; gy += step) {
-                graphics.fill(gx, gy, gx + 1, gy + 1, 0xFF19191E);
-            }
+        if (matchingCount == 0) {
+            graphics.drawCenteredString(this.font, "No quests match the active filter.", graphX + graphW / 2, graphY + graphH / 2, COL_MUTED);
         }
+
     }
 
-    private void drawDependencyLine(GuiGraphics graphics, int x1, int y1, int x2, int y2, int color, boolean solid) {
-        int steps = Math.max(1, Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)) / 2);
-        for (int i = 0; i <= steps; i++) {
-            if (!solid && (i % 4 == 3)) {
-                continue;
-            }
-            float t = (float) i / (float) steps;
-            int px = Math.round(x1 + (x2 - x1) * t);
-            int py = Math.round(y1 + (y2 - y1) * t);
-            graphics.fill(px - 1, py - 1, px + 1, py + 1, color);
+    private boolean overGraph(double x, double y) {
+        return x >= graphX && x < graphX + graphW && y >= graphY && y < graphY + graphH;
+    }
+
+    private void drawDependencyLine(GuiGraphics graphics, double x1, double y1, double x2, double y2,
+                                    int color, boolean mainPath) {
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        int length = (int) Math.round(Math.hypot(dx, dy));
+        graphics.pose().pushPose();
+        try {
+            graphics.pose().translate(x1, y1, 0);
+            graphics.pose().mulPose(Axis.ZP.rotation((float) Math.atan2(dy, dx)));
+            graphics.fill(0, mainPath ? -1 : 0, length, 1, color);
+            int marker = (int) (length * .68);
+            graphics.fill(marker - 1, -2, marker + 2, 2, color);
+        } finally {
+            graphics.pose().popPose();
         }
-        // Subtle directional marker biased toward the dependent quest
-        int mx = Math.round(x1 + (x2 - x1) * 0.65f);
-        int my = Math.round(y1 + (y2 - y1) * 0.65f);
-        graphics.fill(mx - 2, my - 2, mx + 2, my + 2, color);
     }
 
     private void drawQuestNode(
@@ -452,7 +529,8 @@ public final class QuestBookScreen extends Screen {
             int r,
             boolean selected,
             boolean hovered,
-            boolean unclaimed
+            boolean unclaimed,
+            boolean crossChapter
     ) {
         int fill = switch (state) {
             case LOCKED -> 0xFF131317;
@@ -478,6 +556,16 @@ public final class QuestBookScreen extends Screen {
         int top = cy - r;
         int right = cx + r;
         int bottom = cy + r;
+
+        if (r <= 5) {
+            int accent = unclaimed ? COL_RED : border;
+            graphics.fill(left, top, right, bottom, fill);
+            drawRectBorder(graphics, left, top, right, bottom, accent);
+            if (q.majorMilestone() && r >= 3) {
+                graphics.fill(cx - 1, cy - 1, cx + 1, cy + 1, COL_PARCHMENT);
+            }
+            return;
+        }
 
         if (style == QuestNodeStyle.MILESTONE) {
             // Chamfered diamond-accented frame
@@ -507,8 +595,12 @@ public final class QuestBookScreen extends Screen {
 
         if (q.hidden() && state == QuestState.LOCKED) {
             graphics.drawCenteredString(this.font, "?", cx, cy - 4, COL_MUTED);
-        } else {
+        } else if (r >= 9) {
             renderIcon(graphics, q.icon(), cx - 8, cy - 8);
+        }
+
+        if (crossChapter) {
+            graphics.fill(left, bottom - 4, left + 4, bottom, COL_PARCHMENT);
         }
 
         // Explicit non-color state indicator badges
@@ -596,17 +688,23 @@ public final class QuestBookScreen extends Screen {
         }
         curY += 6;
 
-        // Lock explanation
-        if (state == QuestState.LOCKED && !quest.dependencies().isEmpty()) {
-            graphics.drawString(this.font, "REQUIRES:", px + 8, curY, COL_RED, false);
+        // Cross-chapter links remain available once their prerequisite is completed.
+        if (!quest.dependencies().isEmpty()) {
+            graphics.drawString(this.font, "PREREQUISITES", px + 8, curY,
+                    state == QuestState.LOCKED ? COL_RED : COL_MUTED, false);
             curY += 11;
             for (ResourceLocation depId : quest.dependencies()) {
                 QuestDefinition dep = snapshot.getQuest(depId);
                 String depName = dep != null ? dep.title() : depId.getPath();
                 boolean depDone = dep != null && ClientQuestCache.getQuestState(dep).isCompletedOrClaimed();
+                ChapterDefinition depChapter = dep == null || dep.chapterId().equals(quest.chapterId())
+                        ? null : snapshot.getChapter(dep.chapterId());
                 String prefix = depDone ? "[OK] " : "[--] ";
+                if (depChapter != null) {
+                    prefix += "Ch " + (depChapter.orderIndex() + 1) + " > ";
+                }
                 graphics.drawString(this.font, this.font.plainSubstrByWidth(prefix + depName, innerW),
-                        px + 8, curY, depDone ? COL_SAGE : COL_MUTED, false);
+                        px + 8, curY, depDone ? COL_SAGE : depChapter != null ? COL_PARCHMENT : COL_MUTED, false);
                 if (dep != null && curY + 10 > contentTop && curY < contentBottom) {
                     prerequisiteLinks.add(new PrerequisiteLink(depId, Math.max(contentTop, curY),
                             Math.min(contentBottom, curY + 10)));
@@ -621,7 +719,7 @@ public final class QuestBookScreen extends Screen {
         curY += 11;
         for (ObjectiveDefinition obj : quest.objectives()) {
             long cur = rec != null ? rec.getObjectiveProgress(obj.id()) : 0L;
-            String label = obj.label().isBlank() ? obj.id() : obj.label();
+            String label = ObjectiveText.describe(obj);
             String prog = cur + "/" + obj.target();
             int progW = this.font.width(prog);
             int labelWidth = Math.max(1, innerW - progW - 6);
@@ -704,16 +802,15 @@ public final class QuestBookScreen extends Screen {
         drawActionButton(graphics, toggleStartX, fy + 3, 56, 18, showChapters ? "Chapters-" : "Chapters+", mouseX, mouseY, false);
         drawActionButton(graphics, toggleStartX + 60, fy + 3, 52, 18, showDetails ? "Details-" : "Details+", mouseX, mouseY, false);
 
-        int zoomRight = this.width - detailsW - 8;
-        if (zoomRight < toggleStartX + 236) {
-            zoomRight = this.width - 8;
-        }
+        int zoomRight = this.width - 8;
         double zoom = selectedChapterId != null ? ClientQuestCache.getOrCreateViewport(selectedChapterId).zoom : 1.0;
         String zoomLabel = Math.round(zoom * 100) + "%";
         drawActionButton(graphics, zoomRight - 46, fy + 3, 46, 18, "Fit", mouseX, mouseY, false);
         drawActionButton(graphics, zoomRight - 68, fy + 3, 18, 18, "+", mouseX, mouseY, false);
-        graphics.drawCenteredString(this.font, zoomLabel, zoomRight - 88, fy + 8, COL_MUTED);
-        drawActionButton(graphics, zoomRight - 122, fy + 3, 18, 18, "-", mouseX, mouseY, false);
+        if (this.width >= 430) {
+            graphics.drawCenteredString(this.font, zoomLabel, zoomRight - 88, fy + 8, COL_MUTED);
+        }
+        drawActionButton(graphics, zoomRight - (this.width < 430 ? 90 : 122), fy + 3, 18, 18, "-", mouseX, mouseY, false);
     }
 
     private void renderSearchDropdown(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -736,7 +833,7 @@ public final class QuestBookScreen extends Screen {
     }
 
     private void renderGraphTooltip(GuiGraphics graphics, QuestRegistrySnapshot snapshot, int mouseX, int mouseY) {
-        if (selectedChapterId == null || mouseX < graphX || mouseX > graphX + graphW || mouseY < graphY || mouseY > graphY + graphH) {
+        if (selectedChapterId == null || !overGraph(mouseX, mouseY)) {
             return;
         }
         QuestDefinition hovered = findHoveredQuest(snapshot, mouseX, mouseY);
@@ -751,7 +848,23 @@ public final class QuestBookScreen extends Screen {
             lines.add(Component.literal(hovered.subtitle()).withStyle(s -> s.withColor(0x939097)));
         }
         String roleTag = (hovered.optional() || hovered.layout().style() == QuestNodeStyle.OPTIONAL) ? " (Optional)" : "";
-        lines.add(Component.literal("Status: " + state.name() + roleTag).withStyle(s -> s.withColor(0xD2B7A0)));
+        String status = switch (state) {
+            case LOCKED -> "Locked";
+            case AVAILABLE -> "Available";
+            case IN_PROGRESS -> "In progress";
+            case COMPLETED -> "Completed";
+            case CLAIMED -> "Reward claimed";
+        };
+        lines.add(Component.literal(status + roleTag).withStyle(s -> s.withColor(0xD2B7A0)));
+        for (ResourceLocation dependency : hovered.dependencies()) {
+            QuestDefinition prerequisite = snapshot.getQuest(dependency);
+            if (prerequisite != null && !prerequisite.chapterId().equals(hovered.chapterId())) {
+                ChapterDefinition chapter = snapshot.getChapter(prerequisite.chapterId());
+                if (chapter != null) {
+                    lines.add(Component.literal("Chapter " + (chapter.orderIndex() + 1) + " > " + prerequisite.title()));
+                }
+            }
+        }
         graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
     }
 
@@ -763,12 +876,12 @@ public final class QuestBookScreen extends Screen {
         ClientQuestCache.ViewportState vp = ClientQuestCache.getOrCreateViewport(selectedChapterId);
         int centerX = graphX + graphW / 2;
         int centerY = graphY + graphH / 2;
-        List<QuestDefinition> quests = snapshot.questsInChapter(selectedChapterId);
-        for (int i = quests.size() - 1; i >= 0; i--) {
-            QuestDefinition q = quests.get(i);
-            if (!matchesFilter(q)) continue;
-            double sx = QuestGraphMath.worldToScreenX(q.layout().x(), centerX, vp.panX, vp.zoom);
-            double sy = QuestGraphMath.worldToScreenY(q.layout().y(), centerY, vp.panY, vp.zoom);
+        ensureFilteredGraph(snapshot);
+        List<ArchiveGraphCache.FilteredNode> nodes = archiveCache.filteredNodes();
+        for (int i = nodes.size() - 1; i >= 0; i--) {
+            QuestDefinition q = nodes.get(i).quest();
+            int sx = (int) Math.round(QuestGraphMath.worldToScreenX(q.layout().x(), centerX, vp.panX, vp.zoom));
+            int sy = (int) Math.round(QuestGraphMath.worldToScreenY(q.layout().y(), centerY, vp.panY, vp.zoom));
             int r = QuestGraphMath.nodePixelRadius(q.layout().size(), vp.zoom);
             if (QuestGraphMath.isPointInsideNode(mouseX, mouseY, sx, sy, r)) {
                 return q;
@@ -795,6 +908,9 @@ public final class QuestBookScreen extends Screen {
             }
         }
 
+        if (searchBox != null && searchBox.isFocused() && !searchBox.isMouseOver(mouseX, mouseY)) {
+            searchBox.setFocused(false);
+        }
         if (super.mouseClicked(mouseX, mouseY, button)) {
             return true;
         }
@@ -830,10 +946,7 @@ public final class QuestBookScreen extends Screen {
             recomputePanelLayout();
             return true;
         }
-        int zoomRight = this.width - detailsW - 8;
-        if (zoomRight < toggleStartX + 236) {
-            zoomRight = this.width - 8;
-        }
+        int zoomRight = this.width - 8;
         if (selectedChapterId != null) {
             if (inRect(mouseX, mouseY, zoomRight - 46, fy + 3, 46, 18)) {
                 fitChapter(snapshot);
@@ -844,17 +957,16 @@ public final class QuestBookScreen extends Screen {
                 adjustZoom(0.15);
                 return true;
             }
-            if (inRect(mouseX, mouseY, zoomRight - 122, fy + 3, 18, 18)) {
+            if (inRect(mouseX, mouseY, zoomRight - (this.width < 430 ? 90 : 122), fy + 3, 18, 18)) {
                 adjustZoom(-0.15);
                 return true;
             }
         }
 
         // Chapter sidebar clicks
-        if (showChapters && mouseX < chaptersW && mouseY >= HEADER_H + 20 && mouseY < fy) {
-            int rowStep = chapterRowStep(snapshot);
-            int idx = (int) ((mouseY - (HEADER_H + 20)) / rowStep);
-            if (idx >= 0 && idx < snapshot.chapters().size()) {
+        if (overChapterList(mouseX, mouseY)) {
+            int idx = chapterRowAt(snapshot, mouseY);
+            if (idx >= 0) {
                 selectChapter(snapshot, snapshot.chapters().get(idx).id());
                 playInterfaceClick();
                 return true;
@@ -894,7 +1006,7 @@ public final class QuestBookScreen extends Screen {
         }
 
         if (button == 0 && selectedChapterId != null
-                && inRect(mouseX, mouseY, graphX + 6, graphY + 6, 94, 18)) {
+                && inRect(mouseX, mouseY, graphX + 6, HEADER_H + 5, Math.min(94, graphW - 12), 18)) {
             StateFilter[] filters = StateFilter.values();
             stateFilter = filters[(stateFilter.ordinal() + 1) % filters.length];
             playInterfaceClick();
@@ -902,12 +1014,16 @@ public final class QuestBookScreen extends Screen {
         }
 
         // Graph node selection or pan start
-        if (mouseX >= graphX && mouseX <= graphX + graphW && mouseY >= graphY && mouseY <= graphY + graphH) {
+        if (overGraph(mouseX, mouseY)) {
             QuestDefinition hit = findHoveredQuest(snapshot, mouseX, mouseY);
             if (hit != null) {
                 selectedQuestId = hit.id();
                 ClientQuestCache.setLastSelectedQuestId(hit.id());
                 detailScrollY = 0.0;
+                if (button == 0 && !showDetails) {
+                    showDetails = true;
+                    recomputePanelLayout();
+                }
                 return true;
             }
             if (button == 0) {
@@ -925,6 +1041,52 @@ public final class QuestBookScreen extends Screen {
             searchBox.setFocused(true);
             return true;
         }
+        if (keyCode == 256 && searchBox != null && searchBox.isFocused()) {
+            if (!searchBox.getValue().isEmpty()) {
+                searchBox.setValue("");
+            }
+            searchBox.setFocused(false);
+            setFocused(null);
+            return true;
+        }
+        if (searchBox == null || !searchBox.isFocused()) {
+            QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
+            if (keyCode == 70 && !hasControlDown()) { // F -> Fit to chapter
+                fitChapter(snapshot);
+                playInterfaceClick();
+                return true;
+            }
+            if (keyCode == 61 || keyCode == 334) { // = / KP+
+                adjustZoom(0.15);
+                return true;
+            }
+            if (keyCode == 45 || keyCode == 333) { // - / KP-
+                adjustZoom(-0.15);
+                return true;
+            }
+            if ((keyCode == 91 || keyCode == 93) && !snapshot.chapters().isEmpty()) { // [ or ]
+                int idx = 0;
+                for (int i = 0; i < snapshot.chapters().size(); i++) {
+                    if (snapshot.chapters().get(i).id().equals(selectedChapterId)) {
+                        idx = i;
+                        break;
+                    }
+                }
+                int nextIdx = (idx + (keyCode == 93 ? 1 : -1) + snapshot.chapters().size()) % snapshot.chapters().size();
+                selectChapter(snapshot, snapshot.chapters().get(nextIdx).id());
+                playInterfaceClick();
+                return true;
+            }
+            if (selectedChapterId != null && (keyCode >= 262 && keyCode <= 265)) { // Right/Left/Down/Up
+                ClientQuestCache.ViewportState vp = ClientQuestCache.getOrCreateViewport(selectedChapterId);
+                double step = 24.0 / vp.zoom;
+                double dx = keyCode == 262 ? -step : (keyCode == 263 ? step : 0.0);
+                double dy = keyCode == 264 ? -step : (keyCode == 265 ? step : 0.0);
+                fitViewport = false;
+                ClientQuestCache.setViewport(selectedChapterId, vp.panX + dx, vp.panY + dy, vp.zoom);
+                return true;
+            }
+        }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
@@ -940,6 +1102,7 @@ public final class QuestBookScreen extends Screen {
             ClientQuestCache.ViewportState vp = ClientQuestCache.getOrCreateViewport(selectedChapterId);
             double nextPanX = vp.panX + dragX / vp.zoom;
             double nextPanY = vp.panY + dragY / vp.zoom;
+            fitViewport = false;
             ClientQuestCache.setViewport(selectedChapterId, nextPanX, nextPanY, vp.zoom);
             return true;
         }
@@ -948,11 +1111,17 @@ public final class QuestBookScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        if (showDetails && mouseX >= this.width - detailsW) {
+        if (overChapterList(mouseX, mouseY)) {
+            QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
+            chapterScroll = Math.max(0, Math.min(maxChapterScroll(snapshot),
+                    chapterScroll - (int) Math.round(delta * chapterRowStep(snapshot))));
+            return true;
+        }
+        if (showDetails && mouseX >= this.width - detailsW && mouseY >= HEADER_H && mouseY < this.height - FOOTER_H) {
             detailScrollY = Math.max(0.0, Math.min(detailScrollMax, detailScrollY - delta * 14.0));
             return true;
         }
-        if (mouseX >= graphX && mouseX <= graphX + graphW && mouseY >= graphY && mouseY <= graphY + graphH) {
+        if (overGraph(mouseX, mouseY)) {
             adjustZoomAt(delta * 0.12, mouseX, mouseY);
             return true;
         }
@@ -971,26 +1140,23 @@ public final class QuestBookScreen extends Screen {
     }
 
     private void fitChapter(QuestRegistrySnapshot snapshot) {
-        List<QuestDefinition> quests = snapshot.questsInChapter(selectedChapterId);
-        if (quests.isEmpty()) {
+        if (selectedChapterId == null || snapshot.questsInChapter(selectedChapterId).isEmpty()) {
             return;
         }
-        double minX = Double.POSITIVE_INFINITY, minY = Double.POSITIVE_INFINITY;
-        double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
-        for (QuestDefinition quest : quests) {
-            // Include the scaled node radius; an additional screen-space margin covers
-            // the renderer's minimum radius and selection outline at small zoom levels.
-            double radius = QuestGraphMath.BASE_NODE_PIXELS * quest.layout().size()
-                    / (2.0 * QuestGraphMath.BASE_GRID_PIXELS);
-            minX = Math.min(minX, quest.layout().x() - radius);
-            maxX = Math.max(maxX, quest.layout().x() + radius);
-            minY = Math.min(minY, quest.layout().y() - radius);
-            maxY = Math.max(maxY, quest.layout().y() + radius);
+        QuestGraphMath.BoardBounds board = archiveCache.boardBounds(snapshot, selectedChapterId);
+        double zoom = QuestGraphMath.fitZoom(board.minX(), board.minY(), board.maxX(), board.maxY(), graphW, graphH, 5);
+        ClientQuestCache.setViewport(selectedChapterId, -board.centerX() * QuestGraphMath.BASE_GRID_PIXELS,
+                -board.centerY() * QuestGraphMath.BASE_GRID_PIXELS, zoom);
+        fitViewport = true;
+    }
+
+    private void prepareChapterViewport(QuestRegistrySnapshot snapshot) {
+        ClientQuestCache.ViewportState vp = ClientQuestCache.getOrCreateViewport(selectedChapterId);
+        if (!StillWatchingConfig.rememberViewportPerChapter || fitViewport
+                || (vp.panX == 0.0 && vp.panY == 0.0 && vp.zoom == 1.0)) {
+            fitChapter(snapshot);
         }
-        double zoom = QuestGraphMath.fitZoom(minX, minY, maxX, maxY, graphW, graphH, 20);
-        ClientQuestCache.setViewport(selectedChapterId,
-                -(minX + maxX) * 0.5 * QuestGraphMath.BASE_GRID_PIXELS,
-                -(minY + maxY) * 0.5 * QuestGraphMath.BASE_GRID_PIXELS, zoom);
+        fittedOrVisitedChapter = selectedChapterId;
     }
 
     private void adjustZoomAt(double delta, double mouseX, double mouseY) {
@@ -1003,15 +1169,16 @@ public final class QuestBookScreen extends Screen {
         double centerY = graphY + graphH / 2;
         double panX = vp.panX + (mouseX - centerX) * (1.0 / nextZoom - 1.0 / vp.zoom);
         double panY = vp.panY + (mouseY - centerY) * (1.0 / nextZoom - 1.0 / vp.zoom);
+        fitViewport = false;
         ClientQuestCache.setViewport(selectedChapterId, panX, panY, nextZoom);
     }
 
     private void selectChapter(QuestRegistrySnapshot snapshot, ResourceLocation chapterId) {
         this.selectedChapterId = chapterId;
         ClientQuestCache.setLastSelectedChapterId(chapterId);
-        if (!StillWatchingConfig.rememberViewportPerChapter) {
-            ClientQuestCache.resetViewport(chapterId);
-        }
+        fitViewport = false;
+        prepareChapterViewport(snapshot);
+        revealSelectedChapter(snapshot);
         List<QuestDefinition> quests = snapshot.questsInChapter(chapterId);
         if (!quests.isEmpty()) {
             this.selectedQuestId = quests.get(0).id();
@@ -1025,6 +1192,9 @@ public final class QuestBookScreen extends Screen {
         this.selectedChapterId = quest.chapterId();
         this.selectedQuestId = quest.id();
         this.detailScrollY = 0.0;
+        fitViewport = false;
+        fittedOrVisitedChapter = selectedChapterId;
+        revealSelectedChapter(ClientQuestCache.getSnapshot());
         ClientQuestCache.setLastSelectedChapterId(quest.chapterId());
         ClientQuestCache.setLastSelectedQuestId(quest.id());
         ClientQuestCache.ViewportState vp = ClientQuestCache.getOrCreateViewport(quest.chapterId());

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:enderman_harvest",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "End Island Cull",
+  "subtitle": "Thin the crowd on the obsidian platform.",
+  "description": "Eliminate ten endermen on the End islands.",
+  "icon": {
+    "item": "minecraft:ender_pearl"
+  },
+  "dependencies": [
+    "stillwatchingcore:end_arrival"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:kill_entity",
+      "entity": "minecraft:enderman",
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:ender_pearl",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": -5.75,
+    "y": 2.16,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

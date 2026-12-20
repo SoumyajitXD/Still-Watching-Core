@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:shield_wall",
+  "chapter": "stillwatchingcore:beyond_the_darkness",
+  "title": "Offhand Discipline",
+  "subtitle": "A shield in a chest cannot stop an arrow.",
+  "description": "Equip your shield in your offhand so it is ready the instant something steps out of the fog.",
+  "icon": {
+    "item": "minecraft:shield"
+  },
+  "dependencies": [
+    "stillwatchingcore:shield_online"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:equipment",
+      "item": "minecraft:shield",
+      "slot": "offhand",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": 1.15,
+    "y": -7.12,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

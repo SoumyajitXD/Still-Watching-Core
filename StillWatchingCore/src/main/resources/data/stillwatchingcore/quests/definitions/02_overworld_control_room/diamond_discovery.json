@@ -24,21 +24,26 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:experience_bottle",
-      "count": 8
+      "count": 12
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:obsidian",
       "count": 4
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 95
     }
   ],
   "layout": {
-    "x": 0.0,
-    "y": -1.0,
+    "x": 0.00,
+    "y": 4.30,
     "size": 1.2,
     "style": "milestone"
   },

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:window_shutters",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Reinforced Sightlines",
+  "subtitle": "See what approaches without letting it in.",
+  "description": "Open gaps in a shelter invite arrows and worse. Glaze your watch slits with glass panes so you can track movement outside.",
+  "icon": {
+    "item": "minecraft:glass_pane"
+  },
+  "dependencies": [
+    "stillwatchingcore:shelter_with_a_pulse"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:place_block",
+      "block": "minecraft:glass_pane",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 10
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": 4.60,
+    "y": 2.60,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

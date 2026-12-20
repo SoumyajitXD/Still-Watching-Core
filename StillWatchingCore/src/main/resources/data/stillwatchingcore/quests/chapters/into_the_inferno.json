@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:into_the_inferno",
+  "order_index": 5,
+  "title": "Into the Inferno",
+  "subtitle": "Raid fortresses and bastions, brew for survival, and bring back the eyes.",
+  "icon": {
+    "item": "minecraft:blaze_rod"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_06.png"
+}

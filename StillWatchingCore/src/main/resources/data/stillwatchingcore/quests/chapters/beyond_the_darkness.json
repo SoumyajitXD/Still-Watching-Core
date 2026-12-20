@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:beyond_the_darkness",
+  "order_index": 1,
+  "title": "Beyond the Darkness",
+  "subtitle": "Descend for iron, arm up, and face what hunts at night.",
+  "icon": {
+    "item": "minecraft:iron_helmet"
+  },
+  "motif_texture": "stillwatchingcore:textures/backgrounds/archive_02.png"
+}

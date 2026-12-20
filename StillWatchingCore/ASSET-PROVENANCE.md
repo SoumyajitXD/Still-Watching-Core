@@ -1,6 +1,6 @@
 # Asset provenance
 
-The following PNGs were generated for this project by an offline procedural artwork generator script.
+The following PNGs were generated for this project by `tools/generate_original_art.py`.
 The generator uses primitive geometry and deterministic pseudo-random choices; it reads
 only the dimensions of previous files and does not read image pixels, fonts, game files,
 web images, or downloaded artwork. These new files supersede all 56 legacy migrated PNGs.

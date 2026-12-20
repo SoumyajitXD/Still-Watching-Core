@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:end_stone_bricks_fort",
+  "chapter": "stillwatchingcore:the_final_horizon",
+  "title": "Outer Island Outpost",
+  "subtitle": "Build a safe room beyond the gateway.",
+  "description": "Craft and place end stone bricks to anchor an outer-island shelter.",
+  "icon": {
+    "item": "minecraft:end_stone_bricks"
+  },
+  "dependencies": [
+    "stillwatchingcore:beyond_the_island"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:end_stone_bricks",
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 32
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 120
+    }
+  ],
+  "layout": {
+    "x": 3.45,
+    "y": -0.86,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:lapis_vein",
+  "chapter": "stillwatchingcore:overworld_control_room",
+  "title": "Lapis Reserve",
+  "subtitle": "Blue stone for future enchantment tables.",
+  "description": "Stockpile lapis lazuli while you are already working at diamond depth.",
+  "icon": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "dependencies": [
+    "stillwatchingcore:diamond_discovery"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:lapis_lazuli",
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:experience_bottle",
+      "count": 8
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 65
+    }
+  ],
+  "layout": {
+    "x": 2.30,
+    "y": 0.68,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

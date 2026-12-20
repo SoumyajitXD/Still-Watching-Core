@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:iron_golem_guard",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
+  "title": "Heavy Sentinel",
+  "subtitle": "Four blocks of iron to hold the courtyard.",
+  "description": "Assemble the iron blocks and carved pumpkin required to raise an outpost sentinel.",
+  "icon": {
+    "item": "minecraft:iron_block"
+  },
+  "dependencies": [
+    "stillwatchingcore:outpost_established"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:inventory_count",
+      "item": "minecraft:iron_block",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:emerald",
+      "count": 4
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 75
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": -4.96,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

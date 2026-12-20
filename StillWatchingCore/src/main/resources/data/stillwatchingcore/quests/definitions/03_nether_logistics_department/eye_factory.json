@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:eye_factory",
-  "chapter": "stillwatchingcore:nether_logistics_department",
+  "chapter": "stillwatchingcore:into_the_inferno",
   "title": "Eye Factory",
   "subtitle": "Twelve eyes to wake a buried ring.",
   "description": "Craft at least 12 Eyes of Ender from Blaze Powder and Ender Pearls.",
@@ -25,22 +25,27 @@
   ],
   "rewards": [
     {
-      "id": "reward_1",
+      "id": "r1",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_pearl",
-      "count": 8
+      "count": 6
     },
     {
-      "id": "reward_2",
+      "id": "r2",
       "type": "stillwatchingcore:item",
       "item": "minecraft:ender_chest",
       "count": 1
+    },
+    {
+      "id": "r3",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 130
     }
   ],
   "layout": {
-    "x": 2.8,
-    "y": 1.4,
-    "size": 1.45,
+    "x": -1.15,
+    "y": 4.54,
+    "size": 1.43,
     "style": "milestone"
   },
   "optional": false,

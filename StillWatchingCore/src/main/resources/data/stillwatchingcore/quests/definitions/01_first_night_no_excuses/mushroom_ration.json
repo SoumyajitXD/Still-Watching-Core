@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stillwatchingcore:mushroom_ration",
+  "chapter": "stillwatchingcore:first_night_no_excuses",
+  "title": "Rootcellar Broth",
+  "subtitle": "Foraged fungi sustain a siege.",
+  "description": "When crops are still sprouting, mushroom stew keeps hunger at bay. Prepare three bowls for the night shift.",
+  "icon": {
+    "item": "minecraft:mushroom_stew"
+  },
+  "dependencies": [
+    "stillwatchingcore:food_buffer"
+  ],
+  "dependency_mode": "all",
+  "objectives": [
+    {
+      "id": "o1",
+      "type": "stillwatchingcore:craft_item",
+      "item": "minecraft:mushroom_stew",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:bowl",
+      "count": 3
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:xp_points",
+      "amount": 35
+    }
+  ],
+  "layout": {
+    "x": 0.00,
+    "y": 1.72,
+    "size": 1.0,
+    "style": "standard"
+  },
+  "optional": true,
+  "hidden": false,
+  "major_milestone": false
+}

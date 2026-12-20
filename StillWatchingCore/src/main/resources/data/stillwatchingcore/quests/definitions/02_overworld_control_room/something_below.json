@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stillwatchingcore:something_below",
-  "chapter": "stillwatchingcore:overworld_control_room",
+  "chapter": "stillwatchingcore:fortress_of_the_living",
   "title": "Something Below",
   "subtitle": "Descend with spare torches and recover deep ore.",
   "description": "Gather evidence of a mining expedition: carry diamonds and torches.",
@@ -32,14 +32,26 @@
   ],
   "rewards": [
     {
-      "id": "xp",
+      "id": "r1",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:torch",
+      "count": 24
+    },
+    {
+      "id": "r2",
+      "type": "stillwatchingcore:item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    },
+    {
+      "id": "r3",
       "type": "stillwatchingcore:xp_points",
-      "amount": 25
+      "amount": 75
     }
   ],
   "layout": {
-    "x": 1.15,
-    "y": -0.12,
+    "x": -4.60,
+    "y": -7.30,
     "size": 1.0,
     "style": "standard"
   },
