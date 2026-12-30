@@ -26,7 +26,7 @@ Official native progression, quest engine, and survival-horror companion mod for
 - **11 Native Objective Types:** `inventory_count`, `equipment`, `kill_entity`, `craft_item`, `smelt_item`, `visit_dimension`, `advancement`, `place_block`, `break_block`, `interact_action`, and `survive`.
 - **The Survivor's Archive UI:** Press `J` (configurable) to open the custom quest book with pan/zoom graph viewport, off-screen culling, search bar, detail panel, tracked quest HUD, chapter navigation, and coalesced completion notifications.
 - **Protected Persistence & Migration:** Overworld `SavedData` (`stillwatchingcore_quests`, schema `v1`) with UUID isolation, idempotent migration across campaign revisions, future-schema read-only protection, and pre-delivery inventory-checked item/XP rewards.
-- **Stability & Compatibility:** Isolated integrated-server Stare `FEET` equipment-cache ownership for exact Forge `47.4.29` / Midnight Lurker `3.3.7` builds, explicit visual-effects accessibility acknowledgement, Voice Chat setup reminder handling, optional mod detection, and bounded snapshot-scoped caches.
+- **Stability & Compatibility:** Isolated integrated-server Stare `FEET` equipment-cache ownership for exact Forge `47.4.32` / Midnight Lurker `3.3.7` builds, explicit visual-effects accessibility acknowledgement, Voice Chat setup reminder handling, optional mod detection, and bounded snapshot-scoped caches.
 - **Admin Diagnostics:** `/stillwatchingcore status|quests|validate|detectors|player <target>` (permission level 2).
 
 ## Documentation
