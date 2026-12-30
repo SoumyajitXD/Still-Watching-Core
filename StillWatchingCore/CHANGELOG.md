@@ -2,7 +2,7 @@
 
 All notable changes to **Still Watching Core** are documented in this file.
 
-## [1.1.1] - 2026-12-29 ("Operation Nightfall" — Finalized Release)
+## [1.1.1] - 2026-12-30 ("Operation Nightfall" — Finalized Release)
 
 - **Target:** Minecraft `1.20.1` | Forge `47.4.32` | Java `17` | License: `Apache-2.0`
 - **CurseForge Release Type:** **Release** (not Beta)
