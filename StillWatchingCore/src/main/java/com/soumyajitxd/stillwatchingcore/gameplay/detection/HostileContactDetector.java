@@ -70,13 +70,12 @@ public final class HostileContactDetector {
     }
 
     public ProgressDelta onLivingDeathNative(LivingDeathEvent event, QuestRegistrySnapshot snapshot) {
-        ProgressDelta combined = new ProgressDelta();
         LivingEntity entity = event.getEntity();
         boolean server = !entity.level().isClientSide();
         boolean cancelled = event.isCanceled();
         ServerPlayer attacker = resolveAttacker(event.getSource());
         if (!server || cancelled || attacker == null || QuestStorageService.isReadOnly(attacker.server)) {
-            return combined;
+            return null;
         }
 
         var entityKey = NativeObjectiveEvaluator.resolveEntityKey(entity.getType());
@@ -84,16 +83,17 @@ public final class HostileContactDetector {
         List<QuestObjectiveRef> wildcard = snapshot.wildcardKillObjectives();
         OverwatchDiagnostics.recordQuestEvent(exact.size() + wildcard.size());
         if (exact.isEmpty() && wildcard.isEmpty()) {
-            return combined;
+            return null;
         }
         synchronized (recentKills) {
             if (!recentKills.add(entity.getUUID())) {
-                return combined;
+                return null;
             }
         }
 
         long timing = OverwatchDiagnostics.startTiming();
         try {
+            ProgressDelta combined = new ProgressDelta();
             PlayerQuestData data = QuestStorageService.getPlayerData(attacker);
             var evaluator = NativeObjectiveEvaluator.createStateEvaluator(attacker);
             evaluateKillRefs(attacker, entity, snapshot, data, evaluator, combined, exact);

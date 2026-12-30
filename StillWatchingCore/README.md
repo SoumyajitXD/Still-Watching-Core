@@ -1,22 +1,21 @@
 # Still Watching Core
 
-Official native progression, quest engine, and survival-horror companion mod for **Still Watching** (Minecraft `1.20.1`, Forge `47.4.29`) by **SoumyajitXD**.
+Official native progression, quest engine, and survival-horror companion mod for **Still Watching** (Minecraft `1.20.1`, Forge `47.4.32`) by **SoumyajitXD**.
 
 ## Current Release
 
-**Still Watching Core `1.1.0`** — Finalized and ready for publication.
+**Still Watching Core `1.1.1` ("Operation Nightfall")** — Finalized stable release.
 
-- **Public artifact:** `stillwatchingcore-1.1.0.jar` (`1,004,368` bytes, SHA-256 `20096ad0ab40818bca9c0b84a93fb726d5a0f9f34d7aeb80dbfe7c98b22a4778`)
-- **Behavioral baseline:** Manually approved `1.0.2-dev.7` candidate (503/505 archive entries byte-identical; only version metadata in `META-INF/MANIFEST.MF` and `META-INF/mods.toml` updated)
+- **Target:** Minecraft `1.20.1` | Forge `47.4.32` | Java `17` | License: `Apache-2.0`
+- **CurseForge Release Type:** **Release** (not Beta)
+- **Validation Note:** Manual runtime test passed cleanly on `1.1.1-rc.1`; `1.1.1` is a zero-functional-diff version promotion built and offline-verified cleanly.
 - **Campaign:** **256 quests across 8 chapters** (32 quests per chapter)
 - **Zero external runtime dependencies** (100% independent of FTB Quests, FTB Library, FTB Teams, and Architectury API)
-
-> **Version Promotion Note:** The development campaign used `1.0.2-dev.*` identifiers culminating in `1.0.2-dev.7`. Because the update doubles the quest catalogue (128 to 256 quests) and adds major stability, compatibility, and UI improvements, the final stable release was intentionally promoted to **`1.1.0`**.
 
 ## Environment & Requirements
 
 - **Minecraft:** `1.20.1`
-- **Mod Loader:** Minecraft Forge `[47,)` (built and verified against `47.4.29`)
+- **Mod Loader:** Minecraft Forge `[47,)` (built and verified against `47.4.32`)
 - **Java:** `17` (compiled to bytecode major version `61`)
 - **Side:** Required on both **client and server** (`swcore-1` protocol)
 - **External Runtime Dependencies:** None

@@ -22,6 +22,8 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.common.MinecraftForge;
@@ -45,6 +47,7 @@ public final class ClientBootstrap {
     private static long clientTickStartNs = 0L;
     private static long renderFrameStartNs = 0L;
     private static boolean offeredMenuAdvisory;
+    private static volatile long archiveTextRevision;
 
     private ClientBootstrap() {}
 
@@ -54,6 +57,7 @@ public final class ClientBootstrap {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(ClientBootstrap::onRegisterKeyMappings);
         modBus.addListener(ClientBootstrap::onRegisterGuiOverlays);
+        modBus.addListener(ClientBootstrap::onRegisterClientReloadListeners);
 
         MinecraftForge.EVENT_BUS.addListener(ClientBootstrap::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(ClientBootstrap::onRenderTick);
@@ -64,6 +68,14 @@ public final class ClientBootstrap {
 
     private static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_QUEST_BOOK);
+    }
+
+    public static long archiveTextRevision() {
+        return archiveTextRevision;
+    }
+
+    private static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> archiveTextRevision++);
     }
 
     private static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {

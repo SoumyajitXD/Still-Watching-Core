@@ -10,7 +10,7 @@ attribution is required for this generated artwork.
 
 | Resource path | Origin / rights | Status |
 | --- | --- | --- |
-| `src/main/resources/still-watching-core-logo.png` | Supplied by the user, who confirmed they created the original image and requested its inclusion as the mod logo. Converted from the supplied JPEG; no separate license was specified. | Included at the creator's request; do not infer a separate third-party license. |
+| `src/main/resources/still-watching-core-logo.png` | Official Still Watching Core brand icon (`01-project-icon.jpg`, 1024×1024 RGB JPEG, SHA-256 `0ce08bcbaf83ba5c43a26f18a99dca8486324a292ac31c1a7f8575a1e9147e6c`, matching `Branding/New/V1.1.0/Final/01-project-icon.jpg`), converted losslessly to 1024×1024 RGBA PNG for Forge `ModListScreen` / `NativeImage` compatibility. | Supplied by project owner; do not infer a separate third-party license. |
 | `src/main/resources/assets/stillwatchingcore/textures/backgrounds/ch01_banner.png` | Procedural project artwork, Apache-2.0 | Replaced; no third-party image attribution |
 | `src/main/resources/assets/stillwatchingcore/textures/backgrounds/ch01_motif.png` | Procedural project artwork, Apache-2.0 | Replaced; no third-party image attribution |
 | `src/main/resources/assets/stillwatchingcore/textures/backgrounds/ch02_banner.png` | Procedural project artwork, Apache-2.0 | Replaced; no third-party image attribution |

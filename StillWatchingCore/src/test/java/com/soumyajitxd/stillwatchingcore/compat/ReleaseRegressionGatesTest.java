@@ -62,8 +62,20 @@ class ReleaseRegressionGatesTest {
             assertTrue(Files.isRegularFile(Path.of(doc)), "Missing required licensing/provenance file: " + doc);
         }
 
-        // Logo and localization must exist
-        assertTrue(Files.isRegularFile(resources.resolve("still-watching-core-logo.png")));
+        // Logo must exist and be a valid PNG (not a renamed JPEG) for Forge ModListScreen / NativeImage
+        Path logo = resources.resolve("still-watching-core-logo.png");
+        assertTrue(Files.isRegularFile(logo));
+        byte[] logoBytes = Files.readAllBytes(logo);
+        assertTrue(logoBytes.length >= 8
+                        && (logoBytes[0] & 0xFF) == 0x89
+                        && logoBytes[1] == 'P'
+                        && logoBytes[2] == 'N'
+                        && logoBytes[3] == 'G'
+                        && (logoBytes[4] & 0xFF) == 0x0D
+                        && (logoBytes[5] & 0xFF) == 0x0A
+                        && (logoBytes[6] & 0xFF) == 0x1A
+                        && (logoBytes[7] & 0xFF) == 0x0A,
+                "still-watching-core-logo.png must start with a valid PNG signature");
         assertTrue(Files.isRegularFile(resources.resolve("assets/stillwatchingcore/lang/en_us.json")));
     }
 

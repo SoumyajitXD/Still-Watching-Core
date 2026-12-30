@@ -23,3 +23,12 @@ run
 
 # Files from Forge MDK
 forge*changelog.txt
+
+# Local artifacts, logs, caches, and OS junk
+logs/
+development/
+releases/
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini

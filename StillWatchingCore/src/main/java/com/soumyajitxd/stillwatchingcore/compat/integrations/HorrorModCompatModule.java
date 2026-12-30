@@ -35,6 +35,10 @@ public final class HorrorModCompatModule implements CompatibilityModule {
             "watching"
     );
 
+    public static List<String> getTrackedHorrorMods() {
+        return TRACKED_HORROR_MODS;
+    }
+
     @Override
     public String id() {
         return ID;

@@ -9,6 +9,7 @@ import com.soumyajitxd.stillwatchingcore.client.ObjectiveText;
 
 import com.mojang.math.Axis;
 import com.soumyajitxd.stillwatchingcore.client.ClientQuestCache;
+import com.soumyajitxd.stillwatchingcore.client.ClientBootstrap;
 import com.soumyajitxd.stillwatchingcore.client.render.ArchiveGraphCache;
 import com.soumyajitxd.stillwatchingcore.client.render.QuestGraphMath;
 import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
@@ -35,6 +36,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -46,6 +48,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Locale;
 
 /**
@@ -90,14 +94,22 @@ public final class QuestBookScreen extends Screen {
     private EditBox searchBox;
     private String searchQuery = "";
     private List<QuestDefinition> searchResults = List.of();
+    private QuestRegistrySnapshot searchSnapshot;
     private record PrerequisiteLink(ResourceLocation id, int top, int bottom) {}
     private final List<PrerequisiteLink> prerequisiteLinks = new ArrayList<>();
 
-    // Cached wrapped description lines for selected quest
-    @Nullable
-    private ResourceLocation cachedDescQuestId;
-    private int cachedDescWidth = -1;
+    // Bounded per-screen wrapping caches. The language/font reload counter invalidates measured text.
+    private QuestRegistrySnapshot textSnapshot;
+    private long textRevision = -1L;
+    private Language textLanguage;
+    private int cachedChapterWidth = -1;
+    private final Map<ResourceLocation, List<FormattedCharSequence>> wrappedChapterTitles = new HashMap<>();
+    private QuestDefinition cachedDetailQuest;
+    private int cachedDetailWidth = -1;
+    private List<FormattedCharSequence> cachedTitleLines = List.of();
+    private List<FormattedCharSequence> cachedSubtitleLines = List.of();
     private List<FormattedCharSequence> cachedDescLines = List.of();
+    private List<String> cachedObjectiveLabels = List.of();
 
     // Computed layout bounds
     private int chaptersW;
@@ -114,6 +126,7 @@ public final class QuestBookScreen extends Screen {
     @Override
     protected void init() {
         super.init();
+        textRevision = -1L;
         QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
         if (snapshot.isEmpty()) {
             StillWatchingNetwork.sendToServer(new C2SRequestSnapshotPacket(0));
@@ -172,12 +185,47 @@ public final class QuestBookScreen extends Screen {
 
     private void onSearchChanged(String raw) {
         this.searchQuery = raw == null ? "" : raw.trim().toLowerCase(Locale.ROOT);
-        if (this.searchQuery.isEmpty()) {
-            this.searchResults = List.of();
+        searchSnapshot = null;
+        refreshSearch(ClientQuestCache.getSnapshot());
+    }
+
+    private void refreshSearch(QuestRegistrySnapshot snapshot) {
+        if (searchSnapshot != snapshot) {
+            searchResults = archiveCache.search(snapshot, searchQuery, 8);
+            searchSnapshot = snapshot;
+        }
+    }
+
+    private void ensureTextCacheContext(QuestRegistrySnapshot snapshot) {
+        long revision = ClientBootstrap.archiveTextRevision();
+        Language language = Language.getInstance();
+        if (textSnapshot != snapshot || textRevision != revision || textLanguage != language) {
+            wrappedChapterTitles.clear();
+            cachedDetailQuest = null;
+            cachedTitleLines = List.of();
+            cachedSubtitleLines = List.of();
+            cachedDescLines = List.of();
+            cachedObjectiveLabels = List.of();
+            textSnapshot = snapshot;
+            textRevision = revision;
+            textLanguage = language;
+        }
+        if (cachedChapterWidth != chaptersW) {
+            wrappedChapterTitles.clear();
+            cachedChapterWidth = chaptersW;
+        }
+    }
+
+    private void ensureDetailText(QuestDefinition quest, int innerW) {
+        if (cachedDetailQuest == quest && cachedDetailWidth == innerW) {
             return;
         }
-        QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
-        this.searchResults = archiveCache.search(snapshot, this.searchQuery, 8);
+        cachedTitleLines = this.font.split(Component.literal(quest.title()), Math.max(40, innerW - 22));
+        cachedSubtitleLines = this.font.split(Component.literal(quest.subtitle()), innerW);
+        cachedDescLines = this.font.split(Component.literal(quest.description()), innerW);
+        cachedObjectiveLabels = quest.objectives().stream().map(ObjectiveText::describe).toList();
+        cachedDetailQuest = quest;
+        cachedDetailWidth = innerW;
     }
 
     @Override
@@ -186,6 +234,8 @@ public final class QuestBookScreen extends Screen {
 
         QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
         ensureValidSelection(snapshot);
+        refreshSearch(snapshot);
+        ensureTextCacheContext(snapshot);
 
         renderHeader(graphics, snapshot, mouseX, mouseY);
         if (showChapters) {
@@ -348,7 +398,11 @@ public final class QuestBookScreen extends Screen {
             int pct = QuestGraphMath.completionPercentage(chDone, chTotal);
 
             int titleW = chaptersW - 36;
-            List<FormattedCharSequence> titleLines = this.font.split(Component.literal(ch.title()), titleW);
+            List<FormattedCharSequence> titleLines = wrappedChapterTitles.get(ch.id());
+            if (titleLines == null) {
+                titleLines = this.font.split(Component.literal(ch.title()), titleW);
+                wrappedChapterTitles.put(ch.id(), titleLines);
+            }
             int maxTitleLines = rowH >= 43 ? Math.min(2, titleLines.size()) : 1;
             int ty = y + 4;
             for (int i = 0; i < maxTitleLines; i++) {
@@ -633,7 +687,8 @@ public final class QuestBookScreen extends Screen {
 
         // Title & icon (wrap up to 2 lines so long titles never truncate silently)
         renderIcon(graphics, quest.icon(), px + 8, y);
-        List<FormattedCharSequence> titleLines = this.font.split(Component.literal(quest.title()), Math.max(40, innerW - 22));
+        ensureDetailText(quest, innerW);
+        List<FormattedCharSequence> titleLines = cachedTitleLines;
         int titleLineCount = Math.min(2, titleLines.size());
         for (int i = 0; i < titleLineCount; i++) {
             graphics.drawString(this.font, titleLines.get(i), px + 28, y + i * 10, COL_TEXT, false);
@@ -660,7 +715,7 @@ public final class QuestBookScreen extends Screen {
         y = statusY + 13;
 
         if (!quest.subtitle().isBlank()) {
-            List<FormattedCharSequence> subLines = this.font.split(Component.literal(quest.subtitle()), innerW);
+            List<FormattedCharSequence> subLines = cachedSubtitleLines;
             int maxSubLines = Math.min(2, subLines.size());
             for (int i = 0; i < maxSubLines; i++) {
                 graphics.drawString(this.font, subLines.get(i), px + 8, y, COL_PARCHMENT, false);
@@ -677,11 +732,6 @@ public final class QuestBookScreen extends Screen {
         int curY = contentTop - (int) detailScrollY;
 
         // Description
-        if (!quest.id().equals(cachedDescQuestId) || cachedDescWidth != innerW) {
-            cachedDescQuestId = quest.id();
-            cachedDescWidth = innerW;
-            cachedDescLines = this.font.split(Component.literal(quest.description()), innerW);
-        }
         for (FormattedCharSequence line : cachedDescLines) {
             graphics.drawString(this.font, line, px + 8, curY, COL_TEXT, false);
             curY += 10;
@@ -717,9 +767,10 @@ public final class QuestBookScreen extends Screen {
         // Objectives
         graphics.drawString(this.font, "OBJECTIVES", px + 8, curY, COL_MUTED, false);
         curY += 11;
-        for (ObjectiveDefinition obj : quest.objectives()) {
+        for (int objectiveIndex = 0; objectiveIndex < quest.objectives().size(); objectiveIndex++) {
+            ObjectiveDefinition obj = quest.objectives().get(objectiveIndex);
             long cur = rec != null ? rec.getObjectiveProgress(obj.id()) : 0L;
-            String label = ObjectiveText.describe(obj);
+            String label = cachedObjectiveLabels.get(objectiveIndex);
             String prog = cur + "/" + obj.target();
             int progW = this.font.width(prog);
             int labelWidth = Math.max(1, innerW - progW - 6);
@@ -893,6 +944,8 @@ public final class QuestBookScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         QuestRegistrySnapshot snapshot = ClientQuestCache.getSnapshot();
+
+        refreshSearch(snapshot);
 
         // Search dropdown click
         if (!searchResults.isEmpty() && searchBox != null && searchBox.isFocused()) {

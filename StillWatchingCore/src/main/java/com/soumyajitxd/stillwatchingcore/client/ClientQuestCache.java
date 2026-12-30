@@ -13,6 +13,7 @@ import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressRecord;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressionEngine;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestState;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nullable;
@@ -34,6 +35,10 @@ public final class ClientQuestCache {
     private static QuestRegistrySnapshot snapshot = QuestRegistrySnapshot.EMPTY;
     private static PlayerQuestData playerData = new PlayerQuestData(new UUID(0L, 0L));
     private static long progressRevision = 0L;
+    private static long summaryRevision = -1L;
+    private static final Object2IntOpenHashMap<ResourceLocation> COMPLETED_BY_CHAPTER = new Object2IntOpenHashMap<>(8);
+    private static int completedTotal;
+    private static boolean anyUnclaimedRewards;
     private static final Map<ResourceLocation, ViewportState> CHAPTER_VIEWPORTS = new HashMap<>();
     @Nullable
     private static ResourceLocation lastSelectedChapterId;
@@ -49,6 +54,8 @@ public final class ClientQuestCache {
         snapshot = QuestRegistrySnapshot.EMPTY;
         playerData = new PlayerQuestData(new UUID(0L, 0L));
         progressRevision++;
+        COMPLETED_BY_CHAPTER.clear();
+        summaryRevision = -1L;
         CHAPTER_VIEWPORTS.clear();
         lastSelectedChapterId = null;
         lastSelectedQuestId = null;
@@ -134,36 +141,40 @@ public final class ClientQuestCache {
         return null;
     }
 
-    public static synchronized int countCompletedTotal() {
-        int count = 0;
-        for (QuestDefinition q : snapshot.quests()) {
-            QuestProgressRecord rec = playerData.getRecord(q.id());
+    /** A single campaign traversal per progress revision serves the Archive header and all chapter rows. */
+    private static void ensureProgressSummary() {
+        if (summaryRevision == progressRevision) {
+            return;
+        }
+        COMPLETED_BY_CHAPTER.clear();
+        completedTotal = 0;
+        anyUnclaimedRewards = false;
+        for (QuestDefinition quest : snapshot.quests()) {
+            QuestProgressRecord rec = playerData.getRecord(quest.id());
             if (rec != null && rec.isCompleted()) {
-                count++;
+                completedTotal++;
+                COMPLETED_BY_CHAPTER.addTo(quest.chapterId(), 1);
+            }
+            if (!anyUnclaimedRewards && QuestProgressionEngine.hasUnclaimedRewards(quest, rec)) {
+                anyUnclaimedRewards = true;
             }
         }
-        return count;
+        summaryRevision = progressRevision;
+    }
+
+    public static synchronized int countCompletedTotal() {
+        ensureProgressSummary();
+        return completedTotal;
     }
 
     public static synchronized int countCompletedInChapter(ResourceLocation chapterId) {
-        int count = 0;
-        for (QuestDefinition q : snapshot.questsInChapter(chapterId)) {
-            QuestProgressRecord rec = playerData.getRecord(q.id());
-            if (rec != null && rec.isCompleted()) {
-                count++;
-            }
-        }
-        return count;
+        ensureProgressSummary();
+        return COMPLETED_BY_CHAPTER.getInt(chapterId);
     }
 
     public static synchronized boolean hasAnyUnclaimedRewards() {
-        for (QuestDefinition q : snapshot.quests()) {
-            QuestProgressRecord rec = playerData.getRecord(q.id());
-            if (QuestProgressionEngine.hasUnclaimedRewards(q, rec)) {
-                return true;
-            }
-        }
-        return false;
+        ensureProgressSummary();
+        return anyUnclaimedRewards;
     }
 
     public static synchronized QuestState getQuestState(QuestDefinition quest) {

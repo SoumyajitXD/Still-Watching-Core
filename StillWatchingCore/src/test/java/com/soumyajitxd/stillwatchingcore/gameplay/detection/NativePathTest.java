@@ -51,6 +51,45 @@ class NativePathTest {
         registry.resetTags();
     }
 
+    @Test void emptyInventorySummaryReturnsZero() {
+        var inv = new Inventory(null);
+        var summary = new NativeObjectiveEvaluator.InventoryCounts(inv);
+        var stone = QualificationFixture.quest("empty", "", "\"item\":\"minecraft:stone\"", 64).objectives().get(0);
+        var any = QualificationFixture.quest("empty", "", "\"any_item\":true", 64).objectives().get(0);
+        assertEquals(0, summary.count(stone));
+        assertEquals(0, summary.count(any));
+    }
+
+    @Test void inventorySummaryPreservesTotalsAcrossSlotsAndMapGrowth() {
+        var inv = new Inventory(null);
+        Item[] varied = {Items.DIRT, Items.APPLE, Items.OAK_LOG, Items.TORCH,
+                Items.IRON_INGOT, Items.SAND, Items.GRAVEL, Items.SPRUCE_LOG,
+                Items.BIRCH_LOG, Items.COBBLESTONE, Items.COAL, Items.CHARCOAL,
+                Items.COPPER_INGOT, Items.GOLD_INGOT, Items.DIAMOND, Items.EMERALD};
+        for (int slot = 0; slot < varied.length; slot++) {
+            inv.setItem(slot, new ItemStack(varied[slot], 2));
+        }
+        inv.setItem(30, new ItemStack(Items.STONE, 64));
+        inv.setItem(31, new ItemStack(Items.STONE, 64));
+        inv.setItem(40, new ItemStack(Items.STONE, 16));
+        var summary = new NativeObjectiveEvaluator.InventoryCounts(inv);
+        String[] filters = {"\"item\":\"minecraft:stone\"", "\"item\":\"minecraft:diamond\"",
+                "\"item\":\"minecraft:bread\"", "\"any_item\":true",
+                "\"items\":[\"minecraft:stone\",\"minecraft:coal\"]"};
+        long[] expected = {144, 2, 0, 176, 146};
+        for (int index = 0; index < filters.length; index++) {
+            var objective = QualificationFixture.quest("probe", "", filters[index], 1000).objectives().get(0);
+            assertEquals(expected[index], summary.count(objective));
+            assertEquals(expected[index], NativeObjectiveEvaluator.countMatchingInventoryItems(inv, objective));
+            assertEquals(expected[index], summary.count(objective));
+        }
+        var capped = QualificationFixture.quest("probe", "", filters[0], 100).objectives().get(0);
+        assertEquals(100, summary.count(capped));
+        inv.setItem(40, ItemStack.EMPTY);
+        assertEquals(128, new NativeObjectiveEvaluator.InventoryCounts(inv).count(
+                QualificationFixture.quest("probe", "", filters[0], 1000).objectives().get(0)));
+    }
+
     @Test void finalSlotStateAndCascade() {
         var snapshot = QualificationFixture.snapshot(1);
         var data = new PlayerQuestData(UUID.randomUUID());

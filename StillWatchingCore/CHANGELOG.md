@@ -2,6 +2,18 @@
 
 All notable changes to **Still Watching Core** are documented in this file.
 
+## [1.1.1] - 2026-12-29 ("Operation Nightfall" — Finalized Release)
+
+- **Target:** Minecraft `1.20.1` | Forge `47.4.32` | Java `17` | License: `Apache-2.0`
+- **CurseForge Release Type:** **Release** (not Beta)
+- **Validation Note:** Manual runtime testing passed cleanly on `StillWatchingCore-1.1.1-rc.1.jar` (all 5 compat modules active, built-in `c2_watching` datapack enabled, native `swcore-1` quest registry loaded 8 chapters / 256 quests / 0 warnings, 2 config factories registered, RAM advisory functioning, clean world save and shutdown with zero Core errors/exceptions). `1.1.1` is a zero-functional-diff version promotion from `1.1.1-rc.1`, built and offline-verified cleanly.
+
+### Added / Changed
+- **Official Project Logo:** Replaced `still-watching-core-logo.png` with a lossless 1024×1024 RGBA PNG converted from `01-project-icon.jpg` (`SHA-256: 0ce08bcbaf83ba5c43a26f18a99dca8486324a292ac31c1a7f8575a1e9147e6c`), set `logoBlur=false` in `META-INF/mods.toml`, and added PNG magic-header verification in `ReleaseRegressionGatesTest`.
+- **Forge 47.4.32 Support & Midnight Lurker 3.3.7 Guard Extension:** Updated Forge dependency from `47.4.29` to `47.4.32` and extended the narrow Midnight Lurker `3.3.7` equipment-cache isolation guard to the inspected `47.4.32` ownership path with bytecode and handler verification (fail-closed diagnostic on unknown/malformed environments).
+- **Performance & Memory Hygiene:** Reused primitive inventory item totals for stateful inventory objectives, reused immutable NBT schema-validation key sets, cached completion totals / chapter counts / unclaimed reward availability per client progress revision, and cached chapter/selected quest text measurements/labels.
+- **Version Promotion:** Promoted `mod_version` from `1.1.1-rc.1` to `1.1.1` with zero functional runtime code changes.
+
 ## [1.1.0] - 2026-12-19 (Finalized, Ready for Publication)
 
 > **Version Promotion Note:** During development this campaign used `1.0.2-dev.*` identifiers, culminating in the manually approved `1.0.2-dev.7` candidate. Due to the scale of expansion—doubling the quest catalogue from 128 to 256 quests and introducing major stability, compatibility, and UI enhancements—the final stable release is intentionally versioned **`1.1.0`**. Historical development records retain their original `1.0.2-dev.*` identifiers.

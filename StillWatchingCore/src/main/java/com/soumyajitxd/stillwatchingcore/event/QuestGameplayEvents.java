@@ -260,7 +260,7 @@ public final class QuestGameplayEvents {
             return;
         }
         ProgressDelta delta = hostileContactDetector.onLivingDeathNative(event, snapshot);
-        if (event.getSource() != null && event.getSource().getEntity() instanceof ServerPlayer attacker) {
+        if (delta != null && delta.isDirty() && event.getSource() != null && event.getSource().getEntity() instanceof ServerPlayer attacker) {
             NativeQuestProgressSink.commitAndSync(attacker, snapshot, delta);
         }
     }

@@ -25,8 +25,12 @@ import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
+import org.spongepowered.asm.service.IClassBytecodeProvider;
 
 import java.util.ConcurrentModificationException;
 import java.util.List;
@@ -201,6 +205,9 @@ class LurkerEquipmentCacheIsolationTest {
     void unsupportedVersionsOtherEntitiesSlotsAndDedicatedServerRemainUnmodified() {
         ItemStack boots = new ItemStack(Items.IRON_BOOTS);
         assertTrue(LurkerEquipmentMixinPlugin.supports("47.4.29", "3.3.7"));
+        assertTrue(LurkerEquipmentMixinPlugin.supports("47.4.32", "3.3.7"));
+        assertFalse(LurkerEquipmentMixinPlugin.supports("47.4.33", "3.3.7"));
+        assertFalse(LurkerEquipmentMixinPlugin.supports(null, "3.3.7"));
         assertFalse(LurkerEquipmentMixinPlugin.supports("47.4.28", "3.3.7"));
         assertFalse(LurkerEquipmentMixinPlugin.supports("47.4.29", "3.3.8"));
         assertFalse(LurkerEquipmentMixinPlugin.supports("47.4.29", ""));
@@ -236,6 +243,7 @@ class LurkerEquipmentCacheIsolationTest {
             assertNotNull(input);
             new ClassReader(input).accept(target, 0);
         }
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(target));
         var setters = target.methods.stream().filter(LurkerEquipmentMixinPlugin::isCacheSetter).toList();
         assertEquals(1, setters.size());
         MethodNode setter = setters.get(0);
@@ -249,6 +257,107 @@ class LurkerEquipmentCacheIsolationTest {
                         && call.name.equals("set")));
     }
 
+    @Test
+    void acceptsVerifiedNamedAndSrgCacheSetterShapes() {
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(cacheSetterFixture(true)));
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(cacheSetterFixture(false)));
+    }
+
+    @Test
+    void loadTargetClassNodeRequestsTransformedBytecodeForModLauncherCompatibility() throws Exception {
+        ClassNode namedFixture = cacheSetterFixture(true);
+        ClassNode srgFixture = cacheSetterFixture(false);
+        IClassBytecodeProvider modLauncherLikeProvider = new IClassBytecodeProvider() {
+            @Override
+            public ClassNode getClassNode(String name) {
+                return namedFixture;
+            }
+
+            @Override
+            public ClassNode getClassNode(String name, boolean runTransformers) {
+                if (!runTransformers) {
+                    throw new IllegalArgumentException(
+                            "ModLauncher service does not currently support retrieval of untransformed bytecode");
+                }
+                return "srg.LivingEntity".equals(name) ? srgFixture : namedFixture;
+            }
+        };
+
+        ClassNode named = LurkerEquipmentMixinPlugin.loadTargetClassNode(
+                "net.minecraft.world.entity.LivingEntity", modLauncherLikeProvider);
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(named));
+
+        ClassNode srg = LurkerEquipmentMixinPlugin.loadTargetClassNode("srg.LivingEntity", modLauncherLikeProvider);
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(srg));
+    }
+
+    @Test
+    void loadTargetClassNodeFallsBackToResourceBytesWhenProviderRejectsInspection() throws Exception {
+        IClassBytecodeProvider rejectingProvider = new IClassBytecodeProvider() {
+            @Override
+            public ClassNode getClassNode(String name) {
+                throw new IllegalArgumentException("provider unavailable");
+            }
+
+            @Override
+            public ClassNode getClassNode(String name, boolean runTransformers) {
+                throw new IllegalArgumentException("provider unavailable");
+            }
+        };
+
+        ClassNode loaded = LurkerEquipmentMixinPlugin.loadTargetClassNode(
+                "net.minecraft.world.entity.LivingEntity", rejectingProvider);
+        assertTrue(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(loaded));
+    }
+
+    @Test
+    void rejectsMissingAmbiguousOrChangedCacheSetterShapes() {
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(null));
+        ClassNode missing = cacheSetterFixture(true);
+        missing.methods.clear();
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(missing));
+
+        ClassNode duplicate = cacheSetterFixture(true);
+        duplicate.methods.add(cacheSetterFixture(false).methods.get(0));
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(duplicate));
+
+        ClassNode wrongField = cacheSetterFixture(true);
+        ((FieldInsnNode) wrongField.methods.get(0).instructions.get(1)).name = "lastHandItemStacks";
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(wrongField));
+
+        ClassNode wrongArgument = cacheSetterFixture(false);
+        ((VarInsnNode) wrongArgument.methods.get(0).instructions.get(4)).var = 3;
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(wrongArgument));
+
+        ClassNode wrongWrite = cacheSetterFixture(true);
+        ((MethodInsnNode) wrongWrite.methods.get(0).instructions.get(5)).name = "add";
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(wrongWrite));
+
+        ClassNode changedBody = cacheSetterFixture(true);
+        changedBody.methods.get(0).instructions.insert(new InsnNode(Opcodes.NOP));
+        assertFalse(LurkerEquipmentMixinPlugin.hasExpectedCacheSetter(changedBody));
+    }
+
+    private static ClassNode cacheSetterFixture(boolean named) {
+        ClassNode target = new ClassNode();
+        target.name = "net/minecraft/world/entity/LivingEntity";
+        MethodNode setter = new MethodNode(Opcodes.ACC_PRIVATE, named ? "setLastArmorItem" : "m_21128_",
+                SETTER_DESC, null, null);
+        setter.maxLocals = 3;
+        setter.instructions.add(new VarInsnNode(Opcodes.ALOAD, 0));
+        setter.instructions.add(new FieldInsnNode(Opcodes.GETFIELD, target.name,
+                named ? "lastArmorItemStacks" : "f_20947_", "Lnet/minecraft/core/NonNullList;"));
+        setter.instructions.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        setter.instructions.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/world/entity/EquipmentSlot",
+                named ? "getIndex" : "m_20749_", "()I", false));
+        setter.instructions.add(new VarInsnNode(Opcodes.ALOAD, 2));
+        setter.instructions.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, "net/minecraft/core/NonNullList",
+                "set", "(ILjava/lang/Object;)Ljava/lang/Object;", false));
+        setter.instructions.add(new InsnNode(Opcodes.POP));
+        setter.instructions.add(new InsnNode(Opcodes.RETURN));
+        target.methods.add(setter);
+        return target;
+    }
     private static ClientboundSetEquipmentPacket packet(ItemStack stack) {
         return new ClientboundSetEquipmentPacket(24051, List.of(Pair.of(EquipmentSlot.FEET, stack)));
     }

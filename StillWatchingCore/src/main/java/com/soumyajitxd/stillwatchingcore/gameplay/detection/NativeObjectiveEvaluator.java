@@ -17,6 +17,7 @@ import com.soumyajitxd.stillwatchingcore.quest.progression.PlayerQuestData;
 import com.soumyajitxd.stillwatchingcore.quest.progression.ProgressDelta;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressRecord;
 import com.soumyajitxd.stillwatchingcore.quest.progression.QuestProgressionEngine;
+import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -49,6 +50,10 @@ public final class NativeObjectiveEvaluator {
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
+
+    private static final java.util.function.Function<Item, ResourceLocation> ITEM_KEY_LOADER = ForgeRegistries.ITEMS::getKey;
+    private static final java.util.function.Function<EntityType<?>, ResourceLocation> ENTITY_KEY_LOADER = ForgeRegistries.ENTITY_TYPES::getKey;
+    private static final java.util.function.Function<Block, ResourceLocation> BLOCK_KEY_LOADER = ForgeRegistries.BLOCKS::getKey;
 
     private static final BoundedLookupCache<ResourceLocation, TagKey<Item>> ITEM_TAG_CACHE =
             CacheLifecycleRegistry.register(new BoundedLookupCache<>(256), CacheLifecycleRegistry.CacheScope.TAG_AND_DATAPACK);
@@ -114,7 +119,8 @@ public final class NativeObjectiveEvaluator {
 
     static final class InventoryCounts {
         private final List<ItemStack> stacks = new ArrayList<>(16);
-        private final Map<ResourceLocation, Long> items = new HashMap<>(24);
+        // Primitive totals avoid allocating boxed values and map nodes for each distinct item.
+        private Object2LongOpenHashMap<ResourceLocation> items;
         private Map<ResourceLocation, Long> tags;
         private long total;
 
@@ -129,7 +135,10 @@ public final class NativeObjectiveEvaluator {
                 total += stack.getCount();
                 ResourceLocation item = resolveItemKey(stack.getItem());
                 if (item != null) {
-                    items.merge(item, (long) stack.getCount(), Long::sum);
+                    if (items == null) {
+                        items = new Object2LongOpenHashMap<>(8);
+                    }
+                    items.addTo(item, stack.getCount());
                 }
             }
         }
@@ -139,7 +148,7 @@ public final class NativeObjectiveEvaluator {
             if (objective.anyItem()) {
                 matches = total;
             } else if (isSimpleItemCountObjective(objective)) {
-                matches = items.getOrDefault(objective.item(), 0L);
+                matches = items == null ? 0L : items.getLong(objective.item());
             } else if (objective.itemTag() != null && objective.item() == null && objective.items().isEmpty()
                     && objective.minEnchantLevel() <= 0 && objective.potion() == null) {
                 if (tags == null) {
@@ -346,15 +355,15 @@ public final class NativeObjectiveEvaluator {
     }
 
     public static ResourceLocation resolveItemKey(Item item) {
-        return ITEM_KEY_CACHE.getOrCompute(item, ForgeRegistries.ITEMS::getKey);
+        return ITEM_KEY_CACHE.getOrCompute(item, ITEM_KEY_LOADER);
     }
 
     public static ResourceLocation resolveEntityKey(EntityType<?> type) {
-        return ENTITY_KEY_CACHE.getOrCompute(type, ForgeRegistries.ENTITY_TYPES::getKey);
+        return ENTITY_KEY_CACHE.getOrCompute(type, ENTITY_KEY_LOADER);
     }
 
     public static ResourceLocation resolveBlockKey(Block block) {
-        return BLOCK_KEY_CACHE.getOrCompute(block, ForgeRegistries.BLOCKS::getKey);
+        return BLOCK_KEY_CACHE.getOrCompute(block, BLOCK_KEY_LOADER);
     }
 
     private static EquipmentSlot parseSlot(String raw) {

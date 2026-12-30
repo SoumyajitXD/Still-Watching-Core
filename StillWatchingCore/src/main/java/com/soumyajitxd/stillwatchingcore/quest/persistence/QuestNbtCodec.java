@@ -43,6 +43,12 @@ public final class QuestNbtCodec {
     private static final String KEY_COMPLETED_AT = "completed_at";
     private static final String KEY_CLAIMED_REWARDS = "claimed_rewards";
 
+    private static final Set<String> ROOT_KEYS = Set.of(
+            KEY_SCHEMA_VERSION, KEY_CAMPAIGN_REVISION, KEY_QUEST_FINGERPRINTS, KEY_PLAYERS);
+    private static final Set<String> PLAYER_KEYS = Set.of(KEY_TRACKED_QUEST, KEY_QUESTS);
+    private static final Set<String> RECORD_KEYS = Set.of(
+            KEY_COMPLETED, KEY_COMPLETED_AT, KEY_OBJECTIVES, KEY_CLAIMED_REWARDS);
+
     private QuestNbtCodec() {}
 
     public static CompoundTag saveAll(Map<UUID, PlayerQuestData> players) {
@@ -204,7 +210,7 @@ public final class QuestNbtCodec {
     private static boolean hasMalformedData(CompoundTag root) {
         // Unknown fields cannot be round-tripped by this schema. Treat them as
         // unrecognized data, not as permission to discard them on the next save.
-        if (!hasOnlyKeys(root, Set.of(KEY_SCHEMA_VERSION, KEY_CAMPAIGN_REVISION, KEY_QUEST_FINGERPRINTS, KEY_PLAYERS))) return true;
+        if (!hasOnlyKeys(root, ROOT_KEYS)) return true;
         if (root.contains(KEY_SCHEMA_VERSION) && !root.contains(KEY_SCHEMA_VERSION, Tag.TAG_INT)) return true;
         if (root.contains(KEY_SCHEMA_VERSION, Tag.TAG_INT) && root.getInt(KEY_SCHEMA_VERSION) < 0) return true;
         if (root.contains(KEY_CAMPAIGN_REVISION)) {
@@ -233,7 +239,7 @@ public final class QuestNbtCodec {
             try { UUID.fromString(id); } catch (IllegalArgumentException ex) { return true; }
             if (!players.contains(id, Tag.TAG_COMPOUND)) return true;
             CompoundTag player = players.getCompound(id);
-            if (!hasOnlyKeys(player, Set.of(KEY_TRACKED_QUEST, KEY_QUESTS))) return true;
+            if (!hasOnlyKeys(player, PLAYER_KEYS)) return true;
             if (player.contains(KEY_TRACKED_QUEST)) {
                 if (!player.contains(KEY_TRACKED_QUEST, Tag.TAG_STRING)) return true;
                 String trackedStr = player.getString(KEY_TRACKED_QUEST);
@@ -247,7 +253,7 @@ public final class QuestNbtCodec {
                 // Unparseable IDs are retained verbatim by loadPlayer.
                 if (ResourceLocation.tryParse(quest) == null) continue;
                 CompoundTag rec = quests.getCompound(quest);
-                if (!hasOnlyKeys(rec, Set.of(KEY_COMPLETED, KEY_COMPLETED_AT, KEY_OBJECTIVES, KEY_CLAIMED_REWARDS))) return true;
+                if (!hasOnlyKeys(rec, RECORD_KEYS)) return true;
                 if (rec.contains(KEY_COMPLETED) && !rec.contains(KEY_COMPLETED, Tag.TAG_BYTE)) return true;
                 if (rec.contains(KEY_COMPLETED_AT) && (!rec.contains(KEY_COMPLETED_AT, Tag.TAG_LONG) || rec.getLong(KEY_COMPLETED_AT) < 0L)) return true;
                 if (rec.contains(KEY_OBJECTIVES) && !rec.contains(KEY_OBJECTIVES, Tag.TAG_COMPOUND)) return true;

@@ -11,10 +11,15 @@ import com.soumyajitxd.stillwatchingcore.StillWatchingCore;
 import com.soumyajitxd.stillwatchingcore.compat.CompatibilityDecision;
 import com.soumyajitxd.stillwatchingcore.compat.CompatibilityManager;
 import com.soumyajitxd.stillwatchingcore.compat.CompatibilityReport;
+import com.soumyajitxd.stillwatchingcore.compat.equipment.LurkerEquipmentMixinPlugin;
+import com.soumyajitxd.stillwatchingcore.compat.integrations.HorrorModCompatModule;
+import com.soumyajitxd.stillwatchingcore.compat.pack.PackGuardrails;
 import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
 import com.soumyajitxd.stillwatchingcore.diagnostics.DiagnosticsExporter;
 import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
+import com.soumyajitxd.stillwatchingcore.gameplay.detection.NativeObjectiveEvaluator;
 import com.soumyajitxd.stillwatchingcore.network.StillWatchingNetwork;
+import com.soumyajitxd.stillwatchingcore.performance.CacheLifecycleRegistry;
 import com.soumyajitxd.stillwatchingcore.quest.QuestProgressSink;
 import com.soumyajitxd.stillwatchingcore.quest.definition.ChapterDefinition;
 import com.soumyajitxd.stillwatchingcore.quest.definition.QuestDefinition;
@@ -32,13 +37,18 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Supplier;
 
 /**
@@ -85,6 +95,9 @@ public final class StillWatchingCommands {
                 )
                 .then(Commands.literal("health")
                         .executes(ctx -> executeHealth(ctx.getSource()))
+                )
+                .then(Commands.literal("perf")
+                        .executes(ctx -> executePerf(ctx.getSource()))
                 )
                 .then(Commands.literal("diagnostics")
                         .then(Commands.literal("status")
@@ -241,6 +254,59 @@ public final class StillWatchingCommands {
                         snap.serverTick().p95Ms(), snap.serverTick().overrunCount())
         ), false);
         return reloadErrs == 0 ? 1 : 0;
+    }
+
+    private static int executePerf(CommandSourceStack source) {
+        OverwatchDiagnostics.DiagnosticSnapshot s = OverwatchDiagnostics.captureSnapshot();
+        long hits = CacheLifecycleRegistry.totalHits();
+        long misses = CacheLifecycleRegistry.totalMisses();
+        long total = hits + misses;
+        double hitRate = total > 0L ? (hits * 100.0D) / total : 0.0D;
+
+        List<String> trackedMods = HorrorModCompatModule.getTrackedHorrorMods();
+        Map<String, Integer> activeHorrorCounts = new TreeMap<>();
+        int totalEntities = 0;
+        int totalHorror = 0;
+        for (ServerLevel level : source.getServer().getAllLevels()) {
+            for (Entity entity : level.getAllEntities()) {
+                totalEntities++;
+                ResourceLocation key = NativeObjectiveEvaluator.resolveEntityKey(entity.getType());
+                if (key != null && trackedMods.contains(key.getNamespace())) {
+                    totalHorror++;
+                    activeHorrorCounts.merge(key.getNamespace(), 1, Integer::sum);
+                }
+            }
+        }
+
+        int simDist = source.getServer().getPlayerList().getSimulationDistance();
+        PackGuardrails.Advisory advisory = PackGuardrails.evaluate(simDist);
+        boolean stareActive = LurkerEquipmentMixinPlugin.isIsolationInstalled();
+
+        final int fTotalEntities = totalEntities;
+        final int fTotalHorror = totalHorror;
+        source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT,
+                "[SWCore Perf] stareIsolation=%s | sampling=%s | serverTickP95=%.2fms | questEvalP95=%.3fms | lookupCache=%d/%d (%.1f%% hit) | entities=%d (horror=%d) | simDist=%d | heap=%d/%dMB",
+                stareActive ? "ACTIVE" : "INACTIVE",
+                s.active() ? "ON" : "OFF",
+                s.serverTick().p95Ms(),
+                s.questEval().p95Ms(),
+                hits, total, hitRate,
+                fTotalEntities, fTotalHorror,
+                simDist,
+                s.heapUsedMb(), s.heapMaxMb()
+        )), false);
+
+        if (!activeHorrorCounts.isEmpty()) {
+            source.sendSuccess(() -> Component.literal("[SWCore Perf] Horror entities by mod: " + activeHorrorCounts), false);
+        }
+        if (advisory.hasWarnings()) {
+            for (String w : advisory.warnings()) {
+                source.sendSuccess(() -> Component.literal("[SWCore Perf Advisory] " + w), false);
+            }
+        } else {
+            source.sendSuccess(() -> Component.literal("[SWCore Perf Advisory] Host guardrails OK (no warnings)."), false);
+        }
+        return 1;
     }
 
     private static int executeDiagnosticsStatus(CommandSourceStack source) {

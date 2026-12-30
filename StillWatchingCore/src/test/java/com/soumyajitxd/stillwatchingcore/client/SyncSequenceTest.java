@@ -48,6 +48,8 @@ class SyncSequenceTest {
         var data = new PlayerQuestData(UUID.randomUUID());
         definitions(1);
         full(1,data);
+        assertEquals(0, ClientQuestCache.countCompletedTotal());
+        assertFalse(ClientQuestCache.hasAnyUnclaimedRewards());
         for (int value : new int[]{1,4,8}) {
             var change = QuestProgressionEngine.setObjectiveProgress(snapshot,data,id,"obj",value,null);
             var packet = S2CProgressDeltaPacket.fromDeltaBatches(1,change).get(0);
@@ -58,15 +60,26 @@ class SyncSequenceTest {
             assertEquals(value,ClientQuestCache.getPlayerData().getRecord(id).getObjectiveProgress("obj"));
         }
         assertTrue(ClientQuestCache.getPlayerData().getRecord(id).isCompleted());
+        assertEquals(1, ClientQuestCache.countCompletedTotal());
+        assertEquals(1, ClientQuestCache.countCompletedInChapter(snapshot.quests().get(0).chapterId()));
+        assertTrue(ClientQuestCache.hasAnyUnclaimedRewards());
         delta(new S2CProgressDeltaPacket(1,List.of(),List.of(),List.of(),List.of(),List.of(),true,id));
         assertEquals(id,ClientQuestCache.getPlayerData().getTrackedQuestId());
         var claim = S2CProgressDeltaPacket.fromClaimBatches(1,List.of(new QuestRewardService.ClaimedReward(id,"p"))).get(0);
         delta(claim);
+        assertTrue(ClientQuestCache.hasAnyUnclaimedRewards());
+        assertEquals(1, ClientQuestCache.countCompletedTotal());
         delta(claim);
+        assertTrue(ClientQuestCache.hasAnyUnclaimedRewards());
         client.onRewardClaimResult(wire(new S2CRewardClaimResultPacket(RewardClaimResult.SUCCESS,id,1),
                 S2CRewardClaimResultPacket::encode,S2CRewardClaimResultPacket::decode));
         assertTrue(ClientQuestCache.getActiveFeedback().contains("Claimed"));
         assertEquals(Set.of("p"),ClientQuestCache.getPlayerData().getRecord(id).getClaimedRewardIdsView());
+        delta(S2CProgressDeltaPacket.fromClaimBatches(1, List.of(
+                new QuestRewardService.ClaimedReward(id, "i"),
+                new QuestRewardService.ClaimedReward(id, "l"))).get(0));
+        assertFalse(ClientQuestCache.hasAnyUnclaimedRewards());
+        assertEquals(1, ClientQuestCache.countCompletedTotal());
         for (int i=0;i<1000;i++) assertTrue(S2CProgressDeltaPacket.fromDeltaBatches(1,
                 QuestProgressionEngine.setObjectiveProgress(snapshot,data,id,"obj",8,null)).isEmpty());
     }
@@ -93,6 +106,30 @@ class SyncSequenceTest {
         definitions(2);
         full(2,new PlayerQuestData(UUID.randomUUID()));
         assertNull(ClientQuestCache.getPlayerData().getRecord(id));
+    }
+
+    @Test void progressSummaryRebuildsOnFullSyncAndReset() {
+        var snapshot = QualificationFixture.snapshot(1);
+        var quest = snapshot.quests().get(0);
+        definitions(1);
+        assertEquals(0, ClientQuestCache.countCompletedTotal());
+        assertEquals(0, ClientQuestCache.countCompletedInChapter(quest.chapterId()));
+        assertFalse(ClientQuestCache.hasAnyUnclaimedRewards());
+        var progressed = new PlayerQuestData(UUID.randomUUID());
+        progressed.getOrCreateRecord(quest.id()).markCompleted(42L);
+        full(1, progressed);
+        assertEquals(1, ClientQuestCache.countCompletedTotal());
+        assertEquals(1, ClientQuestCache.countCompletedInChapter(quest.chapterId()));
+        assertTrue(ClientQuestCache.hasAnyUnclaimedRewards());
+        full(1, new PlayerQuestData(UUID.randomUUID()));
+        assertEquals(0, ClientQuestCache.countCompletedTotal());
+        assertFalse(ClientQuestCache.hasAnyUnclaimedRewards());
+        full(1, progressed);
+        assertTrue(ClientQuestCache.hasAnyUnclaimedRewards());
+        ClientQuestCache.reset();
+        assertEquals(0, ClientQuestCache.countCompletedTotal());
+        assertEquals(0, ClientQuestCache.countCompletedInChapter(quest.chapterId()));
+        assertFalse(ClientQuestCache.hasAnyUnclaimedRewards());
     }
 
     @Test void rejectAmbiguousClaimAll() {

@@ -9,6 +9,7 @@ import com.mojang.logging.LogUtils;
 import com.soumyajitxd.stillwatchingcore.command.StillWatchingCommands;
 import com.soumyajitxd.stillwatchingcore.compat.CompatBuiltInPacks;
 import com.soumyajitxd.stillwatchingcore.compat.CompatibilityManager;
+import com.soumyajitxd.stillwatchingcore.compat.pack.PackGuardrails;
 import com.soumyajitxd.stillwatchingcore.config.StillWatchingConfig;
 import com.soumyajitxd.stillwatchingcore.diagnostics.OverwatchDiagnostics;
 import com.soumyajitxd.stillwatchingcore.event.QuestGameplayEvents;
@@ -21,6 +22,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
@@ -53,6 +55,7 @@ public class StillWatchingCore {
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(this::onAddReloadListeners);
         MinecraftForge.EVENT_BUS.addListener(this::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStopping);
 
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ClientBootstrapProxy::registerClient);
@@ -89,6 +92,17 @@ public class StillWatchingCore {
         } else if (event.phase == TickEvent.Phase.END && serverTickStartNs > 0L) {
             OverwatchDiagnostics.recordServerTick(System.nanoTime() - serverTickStartNs);
             serverTickStartNs = 0L;
+        }
+    }
+
+    private void onServerStarted(final ServerStartedEvent event) {
+        if (!StillWatchingConfig.packHostGuardrailAdvisoryEnabled) {
+            return;
+        }
+        int simDistance = event.getServer().getPlayerList().getSimulationDistance();
+        PackGuardrails.Advisory advisory = PackGuardrails.evaluate(simDistance);
+        for (String warning : advisory.warnings()) {
+            LOGGER.warn("[Still Watching Core Advisory] {}", warning);
         }
     }
 

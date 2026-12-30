@@ -5,20 +5,23 @@
 
 package com.soumyajitxd.stillwatchingcore.event;
 
-import java.util.HashMap;
-import java.util.Map;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+
 import java.util.UUID;
 
 /**
  * Server-thread inventory invalidation. The inventory version is a fast signal,
  * and periodic reconciliation covers mutations that bypass it.
+ * Uses a primitive-valued fastutil map to avoid Integer boxing on per-tick checks.
  */
 final class InventoryEvaluationSchedule {
-    private final Map<UUID, Integer> evaluatedVersions = new HashMap<>();
+    private final Object2IntOpenHashMap<UUID> evaluatedVersions = new Object2IntOpenHashMap<>();
 
     boolean isDue(UUID playerId, int inventoryVersion, boolean periodic) {
-        Integer previous = evaluatedVersions.get(playerId);
-        return periodic || previous == null || previous != inventoryVersion;
+        if (periodic) {
+            return true;
+        }
+        return !evaluatedVersions.containsKey(playerId) || evaluatedVersions.getInt(playerId) != inventoryVersion;
     }
 
     void evaluated(UUID playerId, int inventoryVersion) {
@@ -26,11 +29,11 @@ final class InventoryEvaluationSchedule {
     }
 
     void invalidate(UUID playerId) {
-        evaluatedVersions.remove(playerId);
+        evaluatedVersions.removeInt(playerId);
     }
 
     void evict(UUID playerId) {
-        evaluatedVersions.remove(playerId);
+        evaluatedVersions.removeInt(playerId);
     }
 
     void clear() {

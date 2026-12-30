@@ -104,6 +104,22 @@ class QuestNbtCodecTest {
     }
 
     @Test
+    void unrecognizedRootAndPlayerFieldsStillEnterReadOnlyMode() {
+        UUID player = UUID.randomUUID();
+        CompoundTag root = QuestNbtCodec.saveAll(Map.of(player, new PlayerQuestData(player)));
+        CompoundTag withUnknownRoot = root.copy();
+        withUnknownRoot.putString("future_extension", "root");
+        CompoundTag withUnknownPlayer = root.copy();
+        withUnknownPlayer.getCompound("players").getCompound(player.toString())
+                .putString("future_extension", "player");
+        for (CompoundTag modified : java.util.List.of(withUnknownRoot, withUnknownPlayer)) {
+            QuestSavedData loaded = QuestSavedData.load(modified);
+            assertTrue(loaded.isReadOnlyFutureSchema());
+            assertEquals(modified, loaded.save(new CompoundTag()));
+        }
+    }
+
+    @Test
     void unversionedPlayerDataSurvivesAddingANewQuest() {
         UUID player = UUID.randomUUID();
         ResourceLocation oldQuest = new ResourceLocation("stillwatchingcore", "old_quest");

@@ -47,7 +47,8 @@ public final class LurkerEquipmentCacheIsolation {
             }
             return packetStack;
         }
-        return cacheEntry(packetStack, slot, STARE_CLASS, true, RuntimeSupport.SUPPORTED);
+        return cacheEntry(packetStack, slot, STARE_CLASS, true,
+                LurkerEquipmentMixinPlugin.isIsolationInstalled() && RuntimeSupport.SUPPORTED);
     }
 
     static ItemStack cacheEntry(ItemStack packetStack, EquipmentSlot slot, String entityClass,

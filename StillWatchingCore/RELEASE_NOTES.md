@@ -1,4 +1,20 @@
-# Still Watching Core V1.1.0 — Release Notes
+# Still Watching Core V1.1.1 ("Operation Nightfall") — Release Notes
+
+**Still Watching Core `1.1.1`** ("Operation Nightfall") is finalized for **Minecraft `1.20.1` | Forge `47.4.32` | Java `17` | Apache-2.0**.
+
+- **CurseForge Release Type:** **Release** (not Beta)
+- **Validation Note:** Manual runtime testing passed cleanly on `StillWatchingCore-1.1.1-rc.1.jar` in the full Still Watching Next modpack (Compilium `1.1.0-rc.3`, Oculus `1.8.0`, 11 horror mods, Xaero's, FancyMenu, JEI, TaCZ, Simple Voice Chat). `1.1.1` is a zero-functional-diff version promotion from `1.1.1-rc.1`, built and offline-verified cleanly.
+
+## Highlights
+
+- **Official Project Logo:** Replaced `still-watching-core-logo.png` with a crisp lossless 1024×1024 RGBA PNG (`logoBlur=false` in `META-INF/mods.toml`) with regression coverage in `ReleaseRegressionGatesTest`.
+- **Forge `47.4.32` & Midnight Lurker `3.3.7` Isolation Guard:** Updated Forge dependency from `47.4.29` to `47.4.32` and extended the bytecode/handler-verified equipment-cache isolation guard (fail-closed diagnostic on unknown environments).
+- **Performance & Memory Hygiene:** Primitive inventory totals for stateful inventory objectives, reused immutable NBT schema-validation key sets, revision-cached completion totals / chapter counts / unclaimed reward availability, and cached chapter/quest text measurements.
+- **Full Campaign Preserved:** 256 quests across 8 chapters (`swcore-1`), built-in `c2_watching` datapack, 5 compat modules, zero external FTB/Architectury dependencies.
+
+---
+
+# Still Watching Core V1.1.0 — Release Notes (Previous Release)
 
 **Still Watching Core `1.1.0`** is finalized and ready for publication for **Minecraft 1.20.1 (Forge)**.
 

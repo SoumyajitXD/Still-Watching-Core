@@ -95,6 +95,10 @@ public final class StillWatchingConfig {
             .comment("Opt-in: enable the C1 built-in datapack overriding minecraft:enchantable/durability for the_knocker 1.5.x.")
             .define("compatKnockerTagOverrideEnabled", false);
 
+    private static final ForgeConfigSpec.BooleanValue PACK_HOST_GUARDRAIL_ADVISORY = COMMON_BUILDER
+            .comment("Log a one-time read-only advisory on server start when constrained hosts (<= 8 GB RAM) use high simulation distance or -Xmx ratio.")
+            .define("packHostGuardrailAdvisoryEnabled", true);
+
     public static final ForgeConfigSpec COMMON_SPEC = COMMON_BUILDER.build();
 
     private static final ForgeConfigSpec.Builder CLIENT_BUILDER = new ForgeConfigSpec.Builder();
@@ -186,6 +190,7 @@ public final class StillWatchingConfig {
     public static volatile boolean compatHudCoordinationEnabled = true;
     public static volatile boolean compatBuiltInPacksEnabled = true;
     public static volatile boolean compatKnockerTagOverrideEnabled = false;
+    public static volatile boolean packHostGuardrailAdvisoryEnabled = true;
 
     // Client cached values
     public static volatile boolean notificationsEnabled = true;
@@ -231,6 +236,7 @@ public final class StillWatchingConfig {
             compatHudCoordinationEnabled = COMPAT_HUD_COORDINATION.get();
             compatBuiltInPacksEnabled = COMPAT_BUILTIN_PACKS.get();
             compatKnockerTagOverrideEnabled = COMPAT_KNOCKER_TAG_OVERRIDE.get();
+            packHostGuardrailAdvisoryEnabled = PACK_HOST_GUARDRAIL_ADVISORY.get();
             OverwatchDiagnostics.setActive(overwatchDiagnosticsEnabled);
             CacheLifecycleRegistry.invalidateAll("config_reload");
         } else if (event.getConfig().getSpec() == CLIENT_SPEC) {
