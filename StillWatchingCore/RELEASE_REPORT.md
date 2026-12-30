@@ -1,52 +1,74 @@
-# Release Engineering Report — Still Watching Core V1.1.0
+# Release Engineering Report — Still Watching Core V1.1.1
 
-**Verdict:** **FINALIZED, QUALIFIED AND READY FOR PUBLICATION**
+**Operation:** Nightfall  
+**Release date:** 2026-12-30  
+**Verdict:** **PUBLISHED STABLE RELEASE — OFFLINE QUALIFICATION COMPLETE**
 
 ## 1. Executive Summary
 
-Operation Iron Crown has finalized **Still Watching Core `1.1.0`** from the manually approved **`V1.0.2-dev.7`** behavioral baseline. The developer intentionally promoted the release version from `1.0.2` to `1.1.0` to reflect the doubled quest catalogue (128 to 256 quests across 8 chapters) and accumulated stability, compatibility, and UI improvements.
+Still Watching Core `1.1.1` is the stable Minecraft `1.20.1` / Forge `47.4.32` / Java `17` release. It is a zero-functional-runtime-code-diff version promotion from `1.1.1-rc.1`, carrying forward the manually tested behavior while adding the official project logo, Forge `47.4.32` support with an extended Midnight Lurker `3.3.7` equipment-cache isolation guard, and targeted client/server allocation reductions.
 
-Minecraft was **never launched** during this release engineering operation, and **no remote publication** (GitHub push, release, or CurseForge upload) was performed.
+The release was published on GitHub on 2026-12-30. The final JAR was compiled and offline-verified. It was **not separately launched in Minecraft**; manual runtime qualification is inherited from the behavior-equivalent `1.1.1-rc.1` candidate.
 
 ## 2. Final Artifact Metadata
 
-- **Public JAR:** `releases/V1.1.0/stillwatchingcore-1.1.0.jar`
-- **Gradle output JAR:** `build/libs/StillWatchingCore-1.1.0.jar` (identical bytes)
-- **Size:** `1,004,368` bytes
-- **SHA-256:** `20096ad0ab40818bca9c0b84a93fb726d5a0f9f34d7aeb80dbfe7c98b22a4778`
+- **GitHub Release:** [Still Watching Core V1.1.1](https://github.com/SoumyajitXD/Still-Watching-Core/releases/tag/v1.1.1)
+- **Artifact:** `StillWatchingCore-1.1.1.jar`
+- **Size:** `862,091` bytes
+- **SHA-256:** `3dc34ca0f449896275d32fe5456a41bb9b905c57294ecf545c8b3a507f7a666a`
 - **Mod ID:** `stillwatchingcore`
-- **Product Version:** `1.1.0`
-- **Minecraft / Forge / Java:** `1.20.1` / `47.4.29` (`[47,)`) / Java `17` (class major `61`)
-- **License:** `Apache-2.0` (original code and procedural artwork; see `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md`, `ASSET-PROVENANCE.md`)
+- **Minecraft / Forge / Java:** `1.20.1` / `47.4.32` / `17`
+- **License:** `Apache-2.0` for original project code and procedural assets; third-party components retain their own terms.
 
-## 3. Baseline & Equivalence Traceability
+**Source provenance:** The release metadata records that the final artifact was built from an archived release tree outside Git `HEAD`. No source commit SHA was recorded for the artifact. Do not treat the published JAR as a commit-addressed or reproducible-from-current-HEAD build.
 
-- **Preserved Dev.7 Baseline:** `development/V1.0.2-dev.7/StillWatchingCore-1.0.2-dev.7.jar` (`1,004,379` bytes, SHA-256 `a6c9c16fbec8e5633afb4d8000209303e887c46b4a07b0d1e61bd83931b9e33b`)
-- **Equivalence Result:** **503 / 505 entries byte-for-byte identical.** Only `META-INF/MANIFEST.MF` and `META-INF/mods.toml` changed (`1.0.2-dev.7` -> `1.1.0`). Zero unexpected runtime or resource differences.
-- **Note on Gameplay Approval:** The developer manually gameplay-tested `V1.0.2-dev.7`. `V1.1.0` inherits that approval through demonstrated entry-level equivalence; `V1.1.0` itself was not manually launched in Minecraft.
+## 3. Release Changes
 
-## 4. Build, Test & Reproducibility
+- **Official Project Logo:** Replaced the project logo with a lossless 1024×1024 RGBA PNG converted from the approved project icon; `logoBlur=false` keeps the logo crisp in Forge's mod list. A PNG magic-header regression check was added.
+- **Forge Compatibility:** Updated the build/dependency target from Forge `47.4.29` to `47.4.32` and extended the narrow Midnight Lurker `3.3.7` `FEET` equipment-cache isolation guard to the inspected `47.4.32` ownership path.
+- **Fail-Closed Guarding:** The compatibility path verifies the expected armor-cache setter bytecode and installed handler before enabling the detached stack copy. Unknown or malformed environments do not activate the workaround and receive a concise diagnostic.
+- **Allocation Hygiene:** Reuses primitive inventory item totals for stateful inventory objectives and immutable NBT schema-validation key sets across player and quest records.
+- **Client UI Caching:** Caches completion totals, chapter completion counts, unclaimed reward availability, and chapter/selected-quest text measurements with revision and lifecycle-aware invalidation.
+- **Regression Coverage:** Added focused offline tests for inventory aggregation, schema retention, client progress/reward invalidation, and equipment compatibility fixtures.
 
-- Two independent clean builds (`clean check --no-daemon --no-configuration-cache --no-build-cache --rerun-tasks --max-workers=2`) under Eclipse Adoptium JDK `17.0.17+10` completed with exit code `0` (`52s` and `54s`).
-- **Tests:** `122/122` passed across `41` JUnit 5 suites (`0` failed, `0` errors, `0` skipped).
-- **Reproducibility:** Build 1 and Build 2 are **byte-for-byte identical** (`20096ad0ab40818bca9c0b84a93fb726d5a0f9f34d7aeb80dbfe7c98b22a4778`).
-- **Campaign Lock:** `:verifyCampaignLock` PASSED (338 locked campaign files unchanged).
-- **FTB Independence:** `:verifyNoFtbReferences` PASSED (0 references).
-- **Packaging & Licensing:** `:verifyPackagingAndLicensing` PASSED (8 chapters, 256 quests, Java 17 max class major `61`, zero duplicate/test/C4/C5 entries).
+The native Survivor's Archive campaign remains unchanged at **8 chapters / 256 quests**. The `swcore-1` wire protocol, Overworld `SavedData` schema `v1`, and internal campaign revision are preserved.
 
-## 5. Quest Catalogue Summary
+## 4. Build & Test Qualification
 
-- **8 chapters**, **256 quests** (32 per chapter)
-- **128/128** V1.0.1 quests preserved, **0** removed, **128** added
-- **0** duplicates, **0** unresolved references, **0** cycles, **0** unreachable quests, **0** malformed objectives/rewards, **0** missing localization keys
+- **Automated tests:** **133/133 passed** across **42 JUnit suites**.
+- **Failures / errors / skipped:** `0 / 0 / 0`.
+- **Final artifact status:** Compiled and offline-verified.
+- **Direct gameplay test of final `1.1.1` JAR:** Not performed separately; no claim of direct final-JAR runtime testing is made.
 
-## 6. Licensing & Third-Party Provenance
+## 5. Manual Runtime Evidence Inherited from RC.1
 
-- Original code and procedural artwork are Apache-2.0 licensed (`LICENSE`, `NOTICE`, `ASSET-PROVENANCE.md`).
-- Disputed C4/C5 compatibility packs omitted in V1.0.1 remain omitted in V1.1.0.
-- Third-party tools and runtime references retain their respective terms (`THIRD-PARTY-NOTICES.md`).
-- `still-watching-core-logo.png` is included per creator request as documented in `ASSET-PROVENANCE.md`.
+The release notes record a clean manual runtime session using `StillWatchingCore-1.1.1-rc.1.jar` in the full Still Watching Next modpack with Compilium `1.1.0-rc.3`, Oculus `1.8.0`, 11 horror mods, Xaero's, FancyMenu, JEI, TaCZ, and Simple Voice Chat.
 
-## 7. Known Limitations
+Recorded checks included:
 
-See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). No release-blocking defects remain.
+- All five compatibility modules active.
+- Built-in `c2_watching` datapack enabled.
+- Native `swcore-1` quest registry loaded **8 chapters / 256 quests / 0 warnings**.
+- Two config factories registered and the RAM advisory functioning.
+- Clean world save and shutdown with zero Core errors or exceptions.
+
+This evidence qualifies the behavior-equivalent RC.1 candidate. It does not convert into a direct runtime test of the final version-promoted JAR.
+
+## 6. Upgrade & Compatibility Notes
+
+- Upgrades from `1.0.0`, `1.0.1`, `1.0.2-dev.*`, and `1.1.0` preserve completed quests and prevent duplicate reward claims.
+- `1.1.0` → `1.1.1` retains the same Overworld `SavedData` schema `v1` and campaign revision; no campaign migration or quest reset is intended.
+- Install matching Core versions on both client and server in multiplayer.
+- Back up the world, especially `world/data/stillwatchingcore_quests.dat`, before upgrading.
+
+The Midnight Lurker compatibility guard only activates on its inspected Forge `47.4.32` / Midnight Lurker `3.3.7` path. It fails closed on unknown or mismatched environments. Third-party warnings and defects remain outside Core's control; see [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+## 7. Campaign, Licensing & Source Integrity
+
+- **Campaign:** 8 chapters, 256 quests, 32 quests per chapter.
+- **External quest framework dependencies:** None (no FTB Quests, FTB Library, FTB Teams, or Architectury API runtime dependency).
+- **Persistence and network compatibility:** `SavedData` schema `v1` and `swcore-1` preserved.
+- **Licensing:** Original project code and procedural assets are Apache-2.0; third-party software and assets retain their respective licenses. See [NOTICE](NOTICE), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md).
+
+---
+Report scope: release metadata and qualification evidence documented for V1.1.1. This report does not claim the final JAR was manually launched, nor that the artifact can be reproduced from the current Git HEAD.
