@@ -14,7 +14,7 @@ All notable changes to **Still Watching Core** are documented in this file.
 - **Performance & Memory Hygiene:** Reused primitive inventory item totals for stateful inventory objectives, reused immutable NBT schema-validation key sets, cached completion totals / chapter counts / unclaimed reward availability per client progress revision, and cached chapter/selected quest text measurements/labels.
 - **Version Promotion:** Promoted `mod_version` from `1.1.1-rc.1` to `1.1.1` with zero functional runtime code changes.
 
-## [1.1.0] - 2026-12-19 (Finalized, Ready for Publication)
+## [1.1.0] - 2026-12-20 (Published Stable Release)
 
 > **Version Promotion Note:** During development this campaign used `1.0.2-dev.*` identifiers, culminating in the manually approved `1.0.2-dev.7` candidate. Due to the scale of expansion—doubling the quest catalogue from 128 to 256 quests and introducing major stability, compatibility, and UI enhancements—the final stable release is intentionally versioned **`1.1.0`**. Historical development records retain their original `1.0.2-dev.*` identifiers.
 
