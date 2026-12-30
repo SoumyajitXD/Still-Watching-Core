@@ -16,7 +16,7 @@
 
 # Still Watching Core V1.1.0 — Release Notes (Previous Release)
 
-**Still Watching Core `1.1.0`** is finalized and ready for publication for **Minecraft 1.20.1 (Forge)**.
+**Still Watching Core `1.1.0`** was published as a stable release on 2026-12-20 for **Minecraft 1.20.1 (Forge)**.
 
 ## Why V1.1.0 Instead of V1.0.2?
 
